@@ -1,0 +1,44 @@
+﻿id,name,source,link,data_format,method,frequency,status,note
+K-001,Foreign Direct Investment (FDI) [Actual],GASTAT,https://database.stats.gov.sa/Build_Reports/main/home/build-report?reportData=9514900&fetchSavedSlice=true,JSON API (GASTAT database),API: flexmonster select on DSD_FDI_Q_BIIT_V_MV,Quarterly,automated,"Approved report 9514900 is 'Quarterly Outflow'. Per decision, Inflow, Outflow and Net inflow are all extracted."
+K-001-B,Foreign Direct Investment (FDI) [Forecasting],MISA (E-Views),OneDrive (internal),Internal Excel,Manual upload,Quarterly,manual,
+K-002,Gross Fixed Capital Formation (GFCF) [Actual],GASTAT,https://www.stats.gov.sa/ar/statistics?index=119021&subindex=120034,Landing page; data in the quarterly GDP publication (Excel + PDF),Excel: newest 'GDP Qn YYYY' workbook on category 120038,Quarterly,automated,"Approved link is the National Accounts landing page, not a file."
+K-002-B,Gross Fixed Capital Formation (GFCF) [Forecasting],MISA (E-Views),OneDrive (internal),Internal Excel,Manual upload,Quarterly,manual,
+K-003,Yamama Cement (cement sales),Yamama Cement,https://www.yamamacement.com/ar/Reports/FullReport,HTML table,HTML scrape: sum of companies per month,Monthly,automated,Unit is thousand tonnes (Golden List says Billion Riyals).
+K-004,Bank Credit to the Private Sector (12a),DataSaudi (SAMA),https://datasaudi.sa/ar#lending-to-the-private-sector,JSON API (DataSaudi),"API: cube lending_private_sector, Grand Total",Monthly,automated,Same series as K-027.
+K-005,Total Imports,GASTAT,https://database.stats.gov.sa/Build_Reports/main/home/build-report?reportData=9516309&fetchSavedSlice=true,JSON API (GASTAT database),"API: DPV_IMP_CP21_EFFT020101, monthly sum of all CPC sections",Monthly,automated,
+K-006,Private Sector Imports,SAMA,https://www.sama.gov.sa/en-US/Statistics/Pages/MonthlyStatistics.aspx,Excel (Monthly Statistical Bulletin),"Excel: bulletin tables 20 and 21, Grand Total",Monthly,automated,
+K-007,Capital Goods Imports,GASTAT,https://database.stats.gov.sa/Build_Reports/main/home/build-report?reportData=9516309&fetchSavedSlice=true,JSON API (GASTAT database),"API: DPV_IMP_ENDU_EFFT020101 (report 9516308), end use 'Gross Fixed Capital Formation'",Monthly,automated,"Owner link is 9516309 (CPC sections), which has no capital-goods split; 9516308 is used."
+K-008,Non-oil Exports,GASTAT,https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481,Excel + PDF (monthly ITR),"Excel: newest ITR workbook, table 1.2 (national non-oil + re-exports)",Monthly,automated,
+K-009,Monthly Average SAIBOR Interest Rate,DataSaudi (SAMA),https://datasaudi.sa/ar#lending-rates,JSON API (DataSaudi),API: cube sama_interest_rates_month,Monthly,automated,
+K-010,Number of Investment Registrations,MISA (SAP BW),Internal integration,Internal database,Database connector (not in this script),Daily,manual,
+K-011,Oil Exports,GASTAT,https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481,Excel + PDF (monthly ITR),"Excel: newest ITR workbook, table 1.2 oil exports",Monthly,automated,
+K-012,Exports,GASTAT,https://database.stats.gov.sa/Build_Reports/main/home/build-report?reportData=9516298&fetchSavedSlice=true,JSON API (GASTAT database),"API: DPV_EXP_ENDU_EFFT010101, monthly sum of all end uses",Monthly,automated,
+K-013,Building Permits Issued,GASTAT,https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123342,Excel + PDF (monthly STS),"Excel: newest STS workbook, table 7",Monthly,automated,
+K-014,CDS Spreads,Bloomberg,Subscription needed,Paid terminal,-,Monthly,no_source,
+K-015,Stock Market Index Performance (TASI),Saudi Exchange,https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports,HTML page with embedded JSON,HTML scrape of the TASI performance table,Daily,automated,Saudi Exchange answers HTTP 403 to GitHub-hosted runners; failures are logged and history is kept.
+K-016,Government Capital Expenditures,MoF + DataSaudi,https://www.mof.gov.sa/ar/budget-performance-reports | https://datasaudi.sa/ar/#public-finances,MoF: Excel + PDF quarterly reports; DataSaudi: JSON API,"Excel: MoF 'Expenditures' sheet, Non-financial assets (CAPEX); API: DataSaudi public finances",Quarterly,automated,Two series: 'MoF actual' and 'DataSaudi'. GASTAT source has no link.
+K-017,Purchasing Managers Index (Non-oil),DataSaudi (Riyad Bank / S&P Global),https://datasaudi.sa/en/#purchasing-manager-index,JSON API (DataSaudi),API: cube pmi,Monthly,automated,
+K-018,Point of Sale (POS),SAMA,https://www.sama.gov.sa/en-US/Statistics/Indices/Pages/POS.aspx,PDF only (weekly reports),PDF: page-1 'Total' row of each weekly report,Weekly,automated,Page lists the latest 10 reports; older weeks come from stored history.
+K-019,Composite Investment Environment Index,Unknown,-,-,-,Half Year,no_source,
+K-020,Investor Confidence Index,Unknown,-,-,-,Half Year,no_source,
+K-021,Business Confidence Index,GASTAT,https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=1340144,Excel + PDF (monthly BCI),"Excel: newest BCI workbook, tables 2 and 3",Monthly,automated,GASTAT now publishes monthly (Golden List says Half Year).
+K-022,PIF Capital Expenditures,PIF,Email,Excel by email,Manual upload,Quarterly,manual,
+K-023,Shareek Program Capital Expenditures,Shareek,Email,Excel by email,Manual upload,Quarterly,manual,
+K-024,Corporate Bond Issuances,Unknown,-,-,-,Monthly,no_source,
+K-025,Operating Surplus Value,GASTAT,https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123038,Excel + PDF (yearly SBS),"Excel: newest Structural Business Statistics workbook, total operating surplus",Yearly,automated,
+K-026,Credit Facilities to SMEs (% Share),SAMA,https://www.sama.gov.sa/en-US/Publications/EconomicReports/Pages/report.aspx?cid=55,Interactive report (ASP.NET) with Excel/PDF export,Headless browser: export the MSME category,Quarterly,automated,
+K-027,Bank Lending to Private Sector,DataSaudi (SAMA),https://datasaudi.sa/ar/#lending-to-the-private-sector,JSON API (DataSaudi),"API: cube lending_private_sector, Grand Total",Monthly,automated,Same series as K-004.
+K-028,Machinery and Equipment Imports,-,Excluded,-,-,Monthly,excluded,
+K-029,Planned and Completed Deals in KSA,HEAM office,NA,-,-,-,on_hold,
+K-030,Value of Bankable Opportunities,HEAM office,NA,-,-,-,on_hold,
+K-031,Number of Bankable Opportunities,HEAM office,NA,-,-,-,on_hold,
+K-032,Opportunity-to-Deal Conversion Rate,HEAM office,NA,-,-,-,on_hold,
+K-033,Drop-off Rate Between Registration and Actual Investment,MISA + external,Integration,Internal + external integration,-,Quarterly,manual,
+K-034,FDI Announcements,fDi Markets / fDi Monitor,Subscription needed,-,-,-,no_source,
+K-035,Total Number of Commercial Registrations,Ministry of Commerce,https://mc.gov.sa/nl,PDF only (quarterly business-sector bulletin),PDF: newest bulletin text,Quarterly,automated,Bulletin is quarterly (Golden List says Monthly).
+K-036,Capital Expenditure Budget Announcement,MoF,https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx,Approved link returns 404; MoF quarterly reports are Excel + PDF,"Excel: MoF quarterly report, budgeted CAPEX",Yearly,automated,Approved link is broken; budget figure is read from the MoF quarterly budget-performance workbook.
+K-037,Domestic Investment Flow Series,Unknown,-,-,-,-,no_source,
+K-038,Committed Capex Plan - National Center for Privatization,-,Excluded,-,-,-,excluded,
+K-039,Gross Domestic Savings Rate,GASTAT,https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038,Excel + PDF (annual national accounts),Excel: newest Annual National Accounts workbook,Yearly,automated,
+K-040,Committed Capital in Commercial Registrations,Unknown,-,-,-,-,no_source,
+K-041,Committed Capex for Deals of VROs and NIC,Unknown,-,-,-,-,no_source,

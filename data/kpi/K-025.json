@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-12-01T15:16:22+03:00",
+ "kpi": {
+  "id": "K-025",
+  "name": "Operating Surplus Value",
+  "source": "GASTAT",
+  "link": "https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123038",
+  "data_format": "Excel + PDF (yearly SBS)",
+  "method": "Excel: newest Structural Business Statistics workbook, total operating surplus",
+  "frequency": "Yearly",
+  "status": "automated",
+  "note": ""
+ },
+ "observations": [
+  {
+   "kpi_id": "K-025",
+   "series": "Total operating surplus",
+   "period": "2025",
+   "frequency": "Yearly",
+   "period_start": "2025-01-01",
+   "period_end": "2025-12-31",
+   "value": 2542193.135010106,
+   "unit": "SAR million",
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881",
+   "note": "GASTAT Structural Business Statistics 2025.xlsx; thousand SAR converted to SAR million."
+  }
+ ]
+}

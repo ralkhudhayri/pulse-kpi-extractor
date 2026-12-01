@@ -1,0 +1,865 @@
+FILE Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477
+https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802
+sheets (27): ['Introduction', 'Home Page', '1', '2', '3', '4.1', '4.2', '5', '6', '7', '8', '9.1', '9.2', '9.3', '9.4', '9.5', '9.6', '9.7', '10', '11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '11.7', '12']
+
+===== sheet 'Introduction' =====
+  1| Introduction | 
+  2| The General Authority for Statistics ( | 
+  3| Terms and concepts related to the Annu | 
+  4| GDP at market prices (Production appro | 
+  7| General Authority for Statistics (GAST | 
+
+===== sheet 'Home Page' =====
+  1|  | Annual National Accounts Publication 2 |  |  |  |  | 
+  2|  | Tables |  |  |  |  | 
+  3| 1 | Gross Domestic Product By Main Economi |  |  |  |  | 
+  4| 2 | Domestic Factor Income By Kind of Econ |  |  |  |  | 
+  5| 3 | Nominal Gross Domestic Product by inco |  |  |  |  | 
+  6| 4 | Final Consumption at Current Prices |  |  |  |  | 
+  7| 4.1 | Household Final Consumption Expenditur |  |  |  |  | 
+  8| 4.2 | Government Final Consumption Expenditu |  |  |  |  | 
+  9| 5 | Gross Fixed Capital Formation By Type  |  |  |  |  | 
+ 10| 6 | Gross National Income |  |  |  |  | 
+ 11| 7 | External Transactions |  |  |  |  | 
+ 12| 8 | National Accounts Aggregates |  |  |  |  | 
+ 13| 9 | Total Economy Account |  |  |  |  | 
+ 14| 9.1 | Total Economy Account 2018 |  |  |  |  | 
+ 15| 9.2 | Total Economy Account 2019 |  |  |  |  | 
+ 16| 9.3 | Total Economy Account 2020 |  |  |  |  | 
+ 17| 9.4 | Total Economy Account 2021 |  |  |  |  | 
+ 18| 9.5 | Total Economy Account 2022 |  |  |  |  | 
+ 19| 9.6 | Total Economy Account 2023 |  |  |  |  | 
+ 20| 9.7 | Total Economy Account 2024 |  |  |  |  | 
+ 21| 10 | Account 0 : Goods and Services Account |  |  |  |  | 
+ 22| 11 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 23| 11.1 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 24| 11.2 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 25| 11.3 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 26| 11.4 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 27| 11.5 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 28| 11.6 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 29| 11.7 | Consolidated SNA matrix with sub-accou |  |  |  |  | 
+ 30| 12 | Various Economic Indicators |  |  |  |  | 
+ 31| Values have been rounded; therefore, t |  |  |  |  |  | 
+
+===== sheet '1' =====
+  0|  |  |  |  |  |  |  |  | Home Page |  |  |  |  |  |  | 
+  1| GDP by Economic Activity Sections at C |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Economic Activity | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | *2024 |  |  |  |  |  |  | 
+  4| A | Agriculture, forestry and fishing | 80256 | 81795 | 85116 | 90214 | 102912 | 112308 | 117893 |  |  |  |  |  |  | 
+  5| 01 | Crop and animal production, hunting an | 77582 | 79007 | 82210 | 87101 | 99346 | 108434 | 113836 |  |  |  |  |  |  | 
+  6| 02 | Forestry and logging | 246 | 257 | 270 | 291 | 332 | 363 | 376 |  |  |  |  |  |  | 
+  7| 03 | Fishing and aquaculture | 2427 | 2531 | 2635 | 2822 | 3234 | 3512 | 3681 |  |  |  |  |  |  | 
+  8| B | Mining and quarrying | 981134 | 849291 | 477136 | 900673 | 1404388 | 1047126 | 931659 |  |  |  |  |  |  | 
+  9| 05 | Mining of coal and lignite | 12 | 14 | 14 | 15 | 15 | 17 | 17 |  |  |  |  |  |  | 
+ 10| 06 | Extraction of crude petroleum and natu | 967887 | 834516 | 461895 | 884412 | 1387459 | 1028626 | 911641 |  |  |  |  |  |  | 
+ 11| 07 | Mining of metal ores | 2521 | 2767 | 2934 | 3389 | 3476 | 3989 | 4249 |  |  |  |  |  |  | 
+ 12| 08 | Other mining and quarrying activities | 7616 | 8561 | 8728 | 9201 | 9539 | 10133 | 11027 |  |  |  |  |  |  | 
+ 13| 09 | Mining support service activities | 3098 | 3433 | 3565 | 3656 | 3898 | 4362 | 4726 |  |  |  |  |  |  | 
+ 14| C | Manufacturing | 419622 | 428972 | 385497 | 521034 | 702350 | 726201 | 757390 |  |  |  |  |  |  | 
+ 15| 10 | Manufacture of food products | 58886 | 66981 | 65865 | 70553 | 83262 | 93562 | 98210 |  |  |  |  |  |  | 
+ 16| 11 | Manufacture of beverages | 5537 | 6318 | 6362 | 6428 | 7187 | 8648 | 9190 |  |  |  |  |  |  | 
+ 17| 13 | Manufacture of textiles | 8541 | 9660 | 9440 | 10202 | 11257 | 12528 | 13085 |  |  |  |  |  |  | 
+ 18| 14 | Manufacture of wearing apparel | 4657 | 5413 | 5377 | 6288 | 7786 | 10604 | 11599 |  |  |  |  |  |  | 
+ 19| 15 | Manufacture of leather and related pro | 674 | 707 | 689 | 706 | 780 | 921 | 939 |  |  |  |  |  |  | 
+ 20| 16 | Manufacture of woods, wood products an | 3249 | 4082 | 3882 | 4985 | 5830 | 6700 | 7147 |  |  |  |  |  |  | 
+ 21| 17 | Manufacture of paper and paper product | 9349 | 10378 | 10317 | 11872 | 13573 | 15895 | 16331 |  |  |  |  |  |  | 
+ 22| 18 | Printing and reproduction of recorded  | 2466 | 2871 | 2891 | 3544 | 4675 | 5946 | 6060 |  |  |  |  |  |  | 
+ 23| 19 | Manufacture of coke and refined petrol | 119340 | 106742 | 72504 | 149273 | 256734 | 250707 | 246479 |  |  |  |  |  |  | 
+ 24| 20 | Manufacture of chemicals and chemical  | 107339 | 104121 | 98045 | 133040 | 160263 | 153917 | 168786 |  |  |  |  |  |  | 
+ 25| 21 | Manufacture of basic pharmaceutical pr | 1219 | 1387 | 1958 | 2636 | 2993 | 3482 | 4042 |  |  |  |  |  |  | 
+ 26| 22 | Manufacture of rubber and plastics pro | 10425 | 11447 | 11493 | 14192 | 16377 | 18547 | 19666 |  |  |  |  |  |  | 
+ 27| 23 | Manufacture of other non-metallic mine | 19917 | 23565 | 23395 | 25742 | 33111 | 33059 | 36106 |  |  |  |  |  |  | 
+ 28| 24 | Manufacture of basic metals | 16473 | 18107 | 18317 | 19424 | 20985 | 22876 | 25113 |  |  |  |  |  |  | 
+ 29| 25 | Manufacture of fabricated metal produc | 14533 | 15898 | 15941 | 17477 | 21934 | 24717 | 26211 |  |  |  |  |  |  | 
+ 30| 26 | Manufacture of computer, electronic an | 582 | 654 | 667 | 725 | 890 | 1008 | 1083 |  |  |  |  |  |  | 
+ 31| 27 | Manufacture of electrical equipment | 11270 | 12352 | 12479 | 12969 | 15374 | 17588 | 19064 |  |  |  |  |  |  | 
+ 32| 28 | Manufacture of machinery and equipment | 4617 | 5069 | 5060 | 5523 | 7041 | 8187 | 8449 |  |  |  |  |  |  | 
+ 33| 29 | Manufacture of motor vehicles, trailer | 3066 | 3976 | 3079 | 3665 | 4161 | 4555 | 4781 |  |  |  |  |  |  | 
+ 34| 30 | Manufacture of other transport equipme | 1669 | 1866 | 1523 | 1813 | 2088 | 2507 | 2680 |  |  |  |  |  |  | 
+ 35| 31 | Manufacture of furniture | 6306 | 6921 | 5818 | 7973 | 10465 | 12164 | 12953 |  |  |  |  |  |  | 
+ 36| 32 | Other manufacturing | 2606 | 2927 | 2987 | 3245 | 3981 | 4510 | 4919 |  |  |  |  |  |  | 
+ 37| 33 | Repair and installation of machinery a | 6902 | 7530 | 7409 | 8756 | 11604 | 13575 | 14499 |  |  |  |  |  |  | 
+ 38| D | Electricity, gas, steam and air condit | 44753 | 46750 | 46310 | 48074 | 49240 | 51062 | 58715 |  |  |  |  |  |  | 
+ 39| 35 | Electricity, gas, steam and air condit | 44753 | 46750 | 46310 | 48074 | 49240 | 51062 | 58715 |  |  |  |  |  |  | 
+ 40| E | Water supply; sewerage, waste manageme | 11693 | 12672 | 12878 | 14008 | 16110 | 17382 | 18677 |  |  |  |  |  |  | 
+ 41| 36 | Water collection, treatment and supply | 8437 | 8990 | 9404 | 10029 | 11106 | 11999 | 13033 |  |  |  |  |  |  | 
+ 42| 37 | Sewerage | 1437 | 1493 | 1453 | 1928 | 2924 | 3236 | 3399 |  |  |  |  |  |  | 
+ 43| 38 | Waste collection, treatment and dispos | 1234 | 1595 | 1457 | 1486 | 1508 | 1567 | 1650 |  |  |  |  |  |  | 
+ 44| 39 | Remediation activities and other waste | 584 | 593 | 564 | 565 | 571 | 580 | 595 |  |  |  |  |  |  | 
+ 45| F | Construction | 175494 | 189921 | 185211 | 214071 | 300330 | 338275 | 362616 |  |  |  |  |  |  | 
+ 46| 41 | Construction of buildings | 100376 | 108402 | 106065 | 123736 | 174697 | 192253 | 204950 |  |  |  |  |  |  | 
+ 47| 42 | Civil engineering | 15336 | 16519 | 15682 | 17820 | 29800 | 32453 | 34458 |  |  |  |  |  |  | 
+ 48| 43 | Specialized construction activities | 59782 | 65000 | 63464 | 72515 | 95833 | 113569 | 123208 |  |  |  |  |  |  | 
+ 49| G | Wholesale and retail trade; repair of  | 281758 | 306859 | 292572 | 319215 | 361193 | 402875 | 433664 |  |  |  |  |  |  | 
+ 50| 45 | Wholesale and retail trade and repair  | 81659 | 87003 | 77689 | 87753 | 96561 | 106474 | 113461 |  |  |  |  |  |  | 
+ 51| 46 | Wholesale trade, except of motor vehic | 80389 | 87553 | 84876 | 91643 | 102755 | 118260 | 126420 |  |  |  |  |  |  | 
+ 52| 47 | Retail trade, except of motor vehicles | 119710 | 132302 | 130007 | 139819 | 161877 | 178141 | 193783 |  |  |  |  |  |  | 
+ 53| H | Transportation and storage | 98113 | 110464 | 74252 | 95293 | 121576 | 140271 | 146236 |  |  |  |  |  |  | 
+ 54| 49 | Land transport and transport via pipel | 52403 | 59934 | 31758 | 45901 | 65457 | 74667 | 77872 |  |  |  |  |  |  | 
+ 55| 50 | Water transport | 4819 | 5678 | 4362 | 4813 | 5633 | 6432 | 6501 |  |  |  |  |  |  | 
+ 56| 51 | Air transport | 13429 | 14277 | 8924 | 9432 | 13500 | 16664 | 17524 |  |  |  |  |  |  | 
+ 57| 52 | Warehousing and support activities for | 23268 | 26068 | 24409 | 30470 | 32026 | 37212 | 38640 |  |  |  |  |  |  | 
+ 58| 53 | Postal and courier activities | 4193 | 4508 | 4800 | 4677 | 4961 | 5296 | 5700 |  |  |  |  |  |  | 
+ 59| I | Accommodation and food service activit | 48006 | 56083 | 39480 | 69889 | 83948 | 98739 | 110138 |  |  |  |  |  |  | 
+
+===== sheet '2' =====
+  0|  |  |  |  |  |  |  |  |  |  |  |  |  |  | Home Page | 
+  1| Domestic Factor Income By Kind of Econ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Economic Activity |  |  | 2021 |  |  | 2022 |  |  | 2023 |  |  | 2024* |  |  | 
+  4|  |  |  | (A) Gross Domestic Factors Income | (B) Compensation of Employees | (C) = (A) - (B) Gross Operating Surplu | (A) Gross Domestic Factors Income | (B) Compensation of Employees | (C) = (A) - (B) Gross Operating Surplu | (A) Gross Domestic Factors Income | (B) Compensation of Employees | (C) = (A) - (B) Gross Operating Surplu | (A) Gross Domestic Factors Income | (B) Compensation of Employees | (C) = (A) - (B) Gross Operating Surplu | 
+  5| 1- | Agriculture, Forestry & Fishing |  | 93570 | 8517 | 85054 | 106949 | 9715 | 97234 | 114754 | 10603 | 104151 | 119186 | 11086 | 108100 | 
+  6| 2- | Mining & Quarrying |  | 882084 | 47911 | 834173 | 1380945 | 48157 | 1332788 | 1029606 | 49816 | 979789 | 913264 | 54662 | 858602 | 
+  7|  | a) | Crude Petroleum & Natural Gas | 865828 | 44917 | 820911 | 1364086 | 45017 | 1319068 | 1011270 | 46355 | 964915 | 893395 | 50996 | 842399 | 
+  8|  | b) | Other Mining & Quarrying | 16256 | 2994 | 13262 | 16860 | 3140 | 13720 | 18336 | 3461 | 14875 | 19869 | 3666 | 16203 | 
+  9| 3- | Manufacturing |  | 518325 | 96488 | 421836 | 697032 | 113825 | 583207 | 715038 | 123176 | 591862 | 749229 | 129929 | 619299 | 
+ 10|  | a) | Petroleum Refining | 146136 | 12302 | 133834 | 252410 | 12626 | 239784 | 244165 | 14113 | 230052 | 241546 | 16572 | 224973 | 
+ 11|  | b) | Manufacturing excluding petroleum refi | 372188 | 84187 | 288002 | 444622 | 101199 | 343423 | 470873 | 109063 | 361810 | 507683 | 113357 | 394326 | 
+ 12| 4- | Electricity, Gas and Water |  | 56742 | 20390 | 36352 | 60490 | 22113 | 38376 | 63080 | 22977 | 40102 | 71536 | 24458 | 47078 | 
+ 13| 5- | Construction |  | 209459 | 45873 | 163587 | 295118 | 64940 | 230178 | 331952 | 72747 | 259205 | 355087 | 77857 | 277230 | 
+ 14| 6- | Wholesale & Retail Trade, Restaurants  |  | 389477 | 72324 | 317153 | 444043 | 83301 | 360742 | 496595 | 93535 | 403060 | 540113 | 100532 | 439581 | 
+ 15| 7- | Transport, Storage & Communication |  | 184975 | 47384 | 137591 | 219237 | 54372 | 164865 | 242200 | 60175 | 182025 | 254743 | 63721 | 191021 | 
+ 16| 8- | Finance, Insurance, Real Estate & Busi |  | 402894 | 58460 | 344433 | 449125 | 65805 | 383321 | 502982 | 71816 | 431166 | 564287 | 80791 | 483495 | 
+ 17|  | a) | Real Estate | 207788 | 8452 | 199336 | 212631 | 8687 | 203945 | 234401 | 9610 | 224792 | 262424 | 10596 | 251828 | 
+ 18|  | b) | Finance , Insurance and Business servi | 195106 | 50008 | 145097 | 236494 | 57118 | 179376 | 268581 | 62207 | 206374 | 301862 | 70195 | 231667 | 
+ 19| 9- | Community, Social & Personal Services |  | 125086 | 74735 | 50351 | 143402 | 85571 | 57831 | 162506 | 98277 | 64229 | 179127 | 103030 | 76097 | 
+ 20| 10- | Government Services |  | 577095 | 500190 | 76904 | 602572 | 524712 | 77860 | 621772 | 541106 | 80666 | 653797 | 570100 | 83696 | 
+ 21| Gross Domestic Factors Income |  |  | 3439707 | 972272 | 2467435 | 4398911 | 1072511 | 3326400 | 4280483 | 1144228 | 3136255 | 4400368 | 1216167 | 3184201 | 
+ 22| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '3' =====
+  0|  |  |  |  |  |  |  |  | Home Page |  |  |  |  | 
+  1| Nominal Gross Domestic Product by inco |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  | 
+  4| 1- | Compensation of Employees | 872937 | 929155 | 919645 | 972272 | 1072511 | 1144228 | 1216167 |  |  |  |  | 
+  5| 2- | Net Taxes on Production | 150573 | 168270 | 162546 | 245272 | 247621 | 289210 | 302660 |  |  |  |  | 
+  6| 3- | Consumption of Fixed Capital | 287563 | 305204 | 323683 | 347463 | 373846 | 388649 | 415402 |  |  |  |  | 
+  7| 4- | Net Operating Surplus | 2013545 | 1930708 | 1473943 | 2119972 | 2952555 | 2747606 | 2768799 |  |  |  |  | 
+  8| Gross Domestic Product |  | 3324619 | 3333338 | 2879817 | 3684979 | 4646532 | 4569693 | 4703029 |  |  |  |  | 
+  9| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '4.1' =====
+  0|  |  |  |  |  |  |  |  | Home Page |  |  |  |  |  | 
+  1| Household Final Consumption Expenditur |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  |  | 
+  4| 1- | Food and beverages | 266466 | 286509 | 296461 | 328712 | 382524 | 431073 | 451093 |  |  |  |  |  | 
+  5| 2- | Tobacco | 9997 | 10928 | 10920 | 12486 | 14508 | 15651 | 15991 |  |  |  |  |  | 
+  6| 3- | Clothing and footware | 62674 | 65002 | 61448 | 66233 | 73102 | 75741 | 77633 |  |  |  |  |  | 
+  7| 4- | Housing, water and electricity | 310916 | 296553 | 294859 | 308248 | 328940 | 349185 | 379062 |  |  |  |  |  | 
+  8| 5- | Home furnishings | 108840 | 116313 | 108396 | 126517 | 136159 | 139575 | 141981 |  |  |  |  |  | 
+  9| 6- | Health | 54002 | 64547 | 63501 | 76034 | 95937 | 114146 | 118914 |  |  |  |  |  | 
+ 10| 7- | Transportation | 191629 | 200411 | 180643 | 234395 | 273231 | 295546 | 305408 |  |  |  |  |  | 
+ 11| 8- | Information and communication | 79703 | 83543 | 85123 | 92124 | 97660 | 103294 | 109281 |  |  |  |  |  | 
+ 12| 9- | Recreation, sport and culture | 46718 | 49560 | 34843 | 40743 | 54909 | 62743 | 66443 |  |  |  |  |  | 
+ 13| 10- | Education services | 36622 | 39389 | 27916 | 33282 | 39526 | 43133 | 45167 |  |  |  |  |  | 
+ 14| 11- | Restaurants and accommodation services | 93679 | 103809 | 76827 | 102618 | 138201 | 163703 | 173680 |  |  |  |  |  | 
+ 15| 12- | Insurance, financial services, persona | 136433 | 157728 | 152807 | 182758 | 213283 | 233532 | 251689 |  |  |  |  |  | 
+ 16| Total |  | 1397679 | 1474292 | 1393744 | 1604150 | 1847981 | 2027322 | 2136342 |  |  |  |  |  | 
+ 17| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '4.2' =====
+  1| Government Final Consumption Expenditu |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Millions ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| COFOG |  | 2021 |  |  |  |  |  | 2022 |  |  |  |  |  | 2023 | 
+  4|  |  | (A) | (B) | (C) | (D) | (E) | (F) = (A)+(B)+(C)+(D)-(E) | (A) | (B) | (C) | (D) | (E) | (F) = (A)+(B)+(C)+(D)-(E) | (A) | (B)
+  5|  |  | Compensation of Employees | Intermediate Consumption | Govt. Depreciation | Social transfers in kind | Govt. Sales | Final Consumption Expenditure | Compensation of Employees | Intermediate Consumption | Govt. Depreciation | Social transfers in kind | Govt. Sales | Final Consumption Expenditure | Compensation of Employees | Intermediate Consumption
+  6| 1- | General public services | 54266 | 47295 | 10904 | 4081 | 3593 | 112952 | 55466 | 58477 | 11109 | 3887 | 4131 | 124808 | 62125 | 79224
+  7| 2- | Defence | 97858 | 35885 | 14300 | 1764 | 997 | 148811 | 100108 | 53976 | 14950 | 1891 | 869 | 170057 | 103908 | 60901
+  8| 3- | Public order and safety | 90931 | 16797 | 11491 | 1074 | 223 | 120069 | 94951 | 20793 | 11173 | 1272 | 285 | 127904 | 98538 | 20012
+  9| 4- | Economic affairs** | 19299 | 31914 | 5274 | 805 | 12662 | 51675 | 27229 | 46699 | 6185 | 948 | 10701 | 77309 | 23064 | 53362
+ 10| 5- | Environmental protection | 0 | 787 | 85 | 0 | 2 | 871 | 419 | 1413 | 180 | 0 | 2 | 2010 | 1271 | 2969
+ 11| 6- | Housing and community amenities | 3071 | 15530 | 2013 | 385 | 3783 | 17216 | 3392 | 10590 | 1373 | 38 | 5794 | 9600 | 4215 | 8292
+ 12| 7- | Health | 75925 | 41318 | 12558 | 8234 | 818 | 137216 | 82135 | 49291 | 12761 | 7875 | 1672 | 150389 | 83717 | 44910
+ 13| 8- | Recreation, culture and religion | 8331 | 12016 | 2190 | 0 | 52 | 22486 | 9678 | 24073 | 3310 | 0 | 99 | 36963 | 10733 | 37440
+ 14| 9- | Education | 150364 | 19141 | 18064 | 77 | 529 | 187117 | 151159 | 23063 | 16794 | 82 | 1109 | 189990 | 153315 | 27997
+ 15| 10- | Social protection | 145 | 83 | 24 | 0 | 0 | 253 | 175 | 76 | 24 | 0 | 0 | 275 | 219 | 193
+ 16| Total |  | 500190 | 220766 | 76904 | 16419 | 22658 | 798667 | 524712 | 288451 | 77860 | 15993 | 24662 | 889304 | 541106 | 335298
+ 17| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 18| **The value of non-market services pro |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '5' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  |  |  | 
+  1| Gross Fixed Capital Formation By Type  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Type of Assets by sectors |  |  | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  |  | 
+  4| Residential Building Construction |  |  | 139497 | 141238 | 143154 | 197850 | 243225 | 279809 | 293387 |  |  |  |  |  | 
+  5| 1- | Government |  | 9971 | 12715 | 9340 | 2326 | 5409 | 1800 | 2297 |  |  |  |  |  | 
+  6| 2- | Non-Government |  | 129526 | 128522 | 133815 | 195523 | 237816 | 278008 | 291090 |  |  |  |  |  | 
+  7|  | a) | Non-oil | 128215 | 126413 | 131647 | 192384 | 235279 | 274852 | 286948 |  |  |  |  |  | 
+  8|  | b) | Oil | 1310 | 2109 | 2168 | 3139 | 2537 | 3156 | 4143 |  |  |  |  |  | 
+  9| Non- Residential Building and Other Co |  |  | 192121 | 191208 | 188439 | 211507 | 282043 | 353931 | 389768 |  |  |  |  |  | 
+ 10| 1- | Government |  | 96284 | 96111 | 86128 | 60412 | 97899 | 144060 | 166597 |  |  |  |  |  | 
+ 11| 2- | Non-Government |  | 95837 | 95098 | 102310 | 151095 | 184144 | 209871 | 223171 |  |  |  |  |  | 
+ 12|  | a) | Non-oil | 94336 | 93010 | 96861 | 140483 | 173110 | 199140 | 209510 |  |  |  |  |  | 
+ 13|  | b) | Oil | 1501 | 2088 | 5449 | 10611 | 11035 | 10731 | 13662 |  |  |  |  |  | 
+ 14| Transport Equipment |  |  | 130426 | 162974 | 131111 | 130580 | 169647 | 162368 | 156628 |  |  |  |  |  | 
+ 15| 1- | Government |  | 48608 | 37927 | 39758 | 24842 | 25323 | 31060 | 19171 |  |  |  |  |  | 
+ 16| 2- | Non-Government |  | 81818 | 125047 | 91353 | 105738 | 144324 | 131309 | 137457 |  |  |  |  |  | 
+ 17|  | a) | Non-oil | 76407 | 125096 | 86664 | 102408 | 140215 | 126481 | 131091 |  |  |  |  |  | 
+ 18|  | b) | Oil | 5411 | -49 | 4689 | 3330 | 4109 | 4828 | 6366 |  |  |  |  |  | 
+ 19| Machinery and Equipment |  |  | 216980 | 196938 | 175789 | 231861 | 321575 | 344519 | 443813 |  |  |  |  |  | 
+ 20| 1- | Government |  | 20981 | 11056 | 11776 | 13249 | 9754 | 11745 | 8514 |  |  |  |  |  | 
+ 21| 2- | Non-Government |  | 195999 | 185882 | 164013 | 218612 | 311821 | 332774 | 435299 |  |  |  |  |  | 
+ 22|  | a) | Non-oil | 95044 | 88840 | 93006 | 168030 | 225986 | 251484 | 302583 |  |  |  |  |  | 
+ 23|  | b) | Oil | 100956 | 97042 | 71007 | 50582 | 85835 | 81290 | 132716 |  |  |  |  |  | 
+ 24| Capital Goods not elsewhere Classified |  |  | 34704 | 56417 | 65369 | 95061 | 112205 | 133548 | 156928 |  |  |  |  |  | 
+ 25| 1- | Government |  | 3269 | 4664 | 7357 | 7493 | 13632 | 15678 | 13673 |  |  |  |  |  | 
+ 26| 2- | Non-Government |  | 31436 | 51754 | 58012 | 87569 | 98573 | 117870 | 143255 |  |  |  |  |  | 
+ 27|  | a) | Non-oil | 25924 | 24231 | 25368 | 45831 | 61638 | 73219 | 85293 |  |  |  |  |  | 
+ 28|  | b) | Oil | 5512 | 27522 | 32644 | 41737 | 36934 | 44651 | 57962 |  |  |  |  |  | 
+ 29| All Capital Goods |  |  | 713729 | 748775 | 703861 | 866859 | 1128695 | 1274175 | 1440524 |  |  |  |  |  | 
+ 30| 1- | Government |  | 179113 | 162472 | 154359 | 108323 | 152017 | 204343 | 210251 |  |  |  |  |  | 
+ 31| 2- | Non-Government |  | 534616 | 586302 | 549503 | 758536 | 976678 | 1069832 | 1230273 |  |  |  |  |  | 
+ 32|  | a) | Non-oil | 419926 | 457590 | 433545 | 649137 | 836228 | 925176 | 1015425 |  |  |  |  |  | 
+ 33|  | b) | Oil | 114690 | 128712 | 115957 | 109399 | 140450 | 144656 | 214848 |  |  |  |  |  | 
+ 34| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '6' =====
+  0|  |  |  |  |  |  |  |  | Home Page |  |  |  |  |  | 
+  1| Gross National Income |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  |  | 
+  4| 1- | Compensation of Employees | 872937 | 929155 | 919645 | 972272 | 1072511 | 1144228 | 1216167 |  |  |  |  |  | 
+  5| 2- | Consumption of Fixed Capital | 287563 | 305204 | 323683 | 347463 | 373846 | 388649 | 415402 |  |  |  |  |  | 
+  6| 3- | Net Operating Surplus | 2013545 | 1930708 | 1473943 | 2119972 | 2952555 | 2747606 | 2768799 |  |  |  |  |  | 
+  7| Domestic Factor Income |  | 3174045 | 3165068 | 2717271 | 3439707 | 4398911 | 4280483 | 4400368 |  |  |  |  |  | 
+  8| 4- | Compensation of Employees from the Res | -2163 | -2163 | 167 | -2326 | -921 | -968 | -2040 |  |  |  |  |  | 
+  9| 5- | Property and Entrepreneurial Income fr | 32817 | 32743 | 41890 | 50684 | 36953 | 29885 | 34701 |  |  |  |  |  | 
+ 10| 6- | Net Taxes on Production | 150573 | 168270 | 162546 | 245272 | 247621 | 289210 | 302660 |  |  |  |  |  | 
+ 11|  | Gross National Income | 3355273 | 3363918 | 2921875 | 3733337 | 4682564 | 4598610 | 4735689 |  |  |  |  |  | 
+ 12| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '7' =====
+  0|  |  |  |  |  |  |  |  | Home Page |  |  |  |  | 
+  1| External Transactions |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  | 
+  4| A) | Current Receipts |  |  |  |  |  |  |  |  |  |  |  | 
+  5|  | Exports of Merchandise F.O.B | 1103952 | 981064 | 651990 | 1035744 | 1542051 | 1200825 | 1146664 |  |  |  |  | 
+  6|  | Direct Purchases in the Domestic Marke | 51714 | 61618 | 15135 | 14315 | 94512 | 134959 | 153611 |  |  |  |  | 
+  7|  | Other Services Exports | 25271 | 29293 | 18555 | 24322 | 35491 | 69669 | 81852 |  |  |  |  | 
+  8| Total Exports of goods & Services |  | 1180937 | 1071975 | 685680 | 1074381 | 1672054 | 1405453 | 1382127 |  |  |  |  | 
+  9|  | Compensation of employees | 1256 | 1253 | 1133 | 1106 | 1076 | 1171 | 1269 |  |  |  |  | 
+ 10|  | Property & enterpreneurial income | 71738 | 76076 | 80336 | 98241 | 96271 | 127167 | 147107 |  |  |  |  | 
+ 11| Total Current receipts |  | 1253931 | 1149303 | 767150 | 1173728 | 1769402 | 1533791 | 1530503 |  |  |  |  | 
+ 12| B) | Current Payments |  |  |  |  |  |  |  |  |  |  |  | 
+ 13|  | Imports of Merchandise | 513993 | 574361 | 517491 | 573185 | 712038 | 776024 | 873024 |  |  |  |  | 
+ 14|  | Direct Purchases Abroad Resident House | 62443 | 56774 | 33163 | 45660 | 59676 | 88790 | 103357 |  |  |  |  | 
+ 15|  | Other Services Imports | 207572 | 190020 | 132536 | 181838 | 196585 | 279506.42262887 | 294232.639659951 |  |  |  |  | 
+ 16| Total Imports of goods & services |  | 784008 | 821155 | 683189 | 800683 | 968298 | 1144322 | 1270613 |  |  |  |  | 
+ 17|  | Compensation of employees | 3419 | 3416 | 966 | 3432 | 1997 | 2139 | 3309 |  |  |  |  | 
+ 18|  | Property & enterpreneurial income | 38920 | 43333 | 38446 | 47557 | 59319 | 97282 | 112406 |  |  |  |  | 
+ 19|  | Other Current Transfers to the rest of | 153998 | 137208 | 140351 | 165612 | 171593 | 192744 | 205127 |  |  |  |  | 
+ 20| Total current payments |  | 980346 | 1005111 | 862952 | 1017285 | 1201208 | 1436487 | 1591455 |  |  |  |  | 
+ 21| Surplus on Current Transactions |  | 273585 | 144192 | -95802 | 156443 | 568195 | 97304 | -60953 |  |  |  |  | 
+ 22| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '8' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  |  | 
+  1| National Accounts Aggregates |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account |  | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  | 
+  4| 1- | Gross Domestic Product |  | 3324619 | 3333338 | 2879817 | 3684979 | 4646532 | 4569693 | 4703029 |  |  |  |  | 
+  5| 2- | Net Factor Income From the rest of the |  | 30654 | 30580 | 42058 | 48358 | 36032 | 28917 | 32661 |  |  |  |  | 
+  6|  | a) | Factor Income from the Rest of the Wor | 72993 | 77328 | 81470 | 99347 | 97348 | 128338 | 148376 |  |  |  |  | 
+  7|  | b) | Factor Income to the Rest of the World | 42339 | 46749 | 39412 | 50989 | 61316 | 99421 | 115715 |  |  |  |  | 
+  8| Gross National Income |  |  | 3355273 | 3363918 | 2921875 | 3733337 | 4682564 | 4598610 | 4735689 |  |  |  |  | 
+  9| 3- | Consumption of Fixed Capital |  | 287563 | 305204 | 323683 | 347463 | 373846 | 388649 | 415402 |  |  |  |  | 
+ 10| Net National Income |  |  | 3067710 | 3058714 | 2598191 | 3385874 | 4308718 | 4209961 | 4320287 |  |  |  |  | 
+ 11| 4- | Net Current Transfers from the Rest of |  | -153998 | -137208 | -140351 | -165612 | -171593 | -192744 | -205127 |  |  |  |  | 
+ 12|  | a) | Current Transfers from the Rest of the |  |  |  |  |  |  |  |  |  |  |  | 
+ 13|  | b) | Current Transfers to the Rest of the W | 153998 | 137208 | 140351 | 165612 | 171593 | 192744 | 205127 |  |  |  |  | 
+ 14| Disposable Income, Net |  |  | 2913712 | 2921506 | 2457841 | 3220262 | 4137125 | 4017216 | 4115160 |  |  |  |  | 
+ 15| 5- | Final Consumption |  | 2183882 | 2230774 | 2205873 | 2440560 | 2710702 | 2948495 | 3101793 |  |  |  |  | 
+ 16| Gross Saving |  |  | 1017392 | 995936 | 575651 | 1127164 | 1800268 | 1457371 | 1428770 |  |  |  |  | 
+ 17| Net Saving |  |  | 729829 | 690732 | 251968 | 779702 | 1426423 | 1068721 | 1013367 |  |  |  |  | 
+ 18| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '9.1' =====
+  1| Total Economy Account 2018 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1180937
+  7|  | P.7 | Imports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  8| Account I : Production account | P.1 | Output | 0 | 3201309 | 0 | 123606 | 0 | 770824 | 0 | 836414 | 0 | 5181 | 0 | 4937334 | 0
+  9|  | P.2 | Intermediate consumption | 1189062 | 0 | 24438 | 0 | 211886 | 0 | 270906 | 0 | 1167 | 0 | 1697459 | 0 | 0
+ 10|  | D.21-D.31 | Taxes less subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 84744 | 0
+ 11|  | B.1g | Gross domestic product/ Value added, G | 2012247 | 0 | 99168 | 0 | 558938 | 0 | 565509 | 0 | 4014 | 0 | 3239875 | 0 | 0
+ 12|  | P.51c | Consumption of fixed capital | 167678 | 0 | 5397 | 0 | 73176 | 0 | 40985 | 0 | 326 | 0 | 287563 | 0 | 0
+ 13|  | B.1n | Net domestic product/Value added, Net | 1844569 | 0 | 93771 | 0 | 485761 | 0 | 524523 | 0 | 3688 | 0 | 2952312 | 0 | 0
+ 14|  | B.1*g | Gross Domestic Product | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3324619 | 0 | 0
+ 15|  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -396929
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 17|  | B.1g | Value added, Gross/Gross domestic prod | 0 | 2012247 | 0 | 99168 | 0 | 558938 | 0 | 565509 | 0 | 4014 | 0 | 3239875 | 0
+ 18|  | B.1n | Net domestic product/ Value added, Net | 0 | 1844569 | 0 | 93771 | 0 | 485761 | 0 | 524523 | 0 | 3688 | 0 | 2952312 | 0
+ 19|  | D.1 | Compensation of employees | 293541 | 0 | 19407 | 0 | 485761 | 0 | 70540 | 0 | 3688 | 0 | 872937 | 0 | 0
+ 20|  | D.11 | Wages and salaries | 282810 | 0 | 18437 | 0 | 452943 | 0 | 68451 | 0 | 3510 | 0 | 826150 | 0 | 0
+ 21|  | D.12 | Employers social contributions | 10731 | 0 | 970 | 0 | 32818 | 0 | 2089 | 0 | 178 | 0 | 46787 | 0 | 0
+ 22|  | D.2 | Taxes on production and imports | 64529 | 0 | 1230 | 0 | 0 | 0 | 3132 | 0 | 0 | 0 | 162060 | 0 | 0
+ 23|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 93169 | 0 | 0
+ 24|  | D.29 | Other taxes on production | 64529 | 0 | 1230 | 0 | 0 | 0 | 3132 | 0 | 0 | 0 | 68891 | 0 | 0
+ 25|  | D.3 | Subsidies | -2400 | 0 | 0 | 0 | 0 | 0 | -662 | 0 | 0 | 0 | -11487 | 0 | 0
+ 26|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -8425 | 0 | 0
+ 27|  | D.39 | Other subsidies on production | -2400 | 0 | 0 | 0 | 0 | 0 | -662 | 0 | 0 | 0 | -3062 | 0 | 0
+ 28|  | B.2g | Operating surplus, Gross | 1656576 | 0 | 78531 | 0 | 73176 | 0 | 0 | 0 | 326 | 0 | 1808609 | 0 | 0
+ 29|  | B.2n | Operating surplus, Net | 1488898 | 0 | 73134 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1562032 | 0 | 0
+ 30|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 492499 | 0 | 0 | 0 | 492499 | 0 | 0
+ 31|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 451514 | 0 | 0 | 0 | 451514 | 0 | 0
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross | 0 | 1656576 | 0 | 78531 | 0 | 73176 | 0 | 0 | 0 | 326 | 0 | 1808609 | 0
+ 33|  | B.2n | Operating surplus, Net | 0 | 1488898 | 0 | 73134 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1562032 | 0
+ 34|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 492499 | 0 | 0 | 0 | 492499 | 0
+ 35|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 451514 | 0 | 0 | 0 | 451514 | 0
+ 36|  | D.1 | Compensation of employees | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 870774 | 0 | 0 | 0 | 870774 | 1256
+ 37|  | D.11 | Wages and salaries | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 823987 | 0 | 0 | 0 | 823987 | 1256
+ 38|  | D.12 | Employers social contributions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46787 | 0 | 0 | 0 | 46787 | 0
+ 39|  | D.2 | Taxes on production and imports | 0 | 0 | 0 | 0 | 0 | 162060 | 0 | 0 | 0 | 0 | 0 | 162060 | 0
+ 40|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 93169 | 0 | 0 | 0 | 0 | 0 | 93169 | 0
+ 41|  | D.29 | Other taxes on production | 0 | 0 | 0 | 0 | 0 | 68891 | 0 | 0 | 0 | 0 | 0 | 68891 | 0
+ 42|  | D.3 | Subsidies | 0 | 0 | 0 | 0 | 0 | -11487 | 0 | 0 | 0 | 0 | 0 | -11487 | 0
+ 43|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | -8425 | 0 | 0 | 0 | 0 | 0 | -8425 | 0
+ 44|  | D.39 | Other subsidies on production | 0 | 0 | 0 | 0 | 0 | -3062 | 0 | 0 | 0 | 0 | 0 | -3062 | 0
+ 45|  | D.4 | Property income | 1001652 | 62101 | 111528 | 128372 | 25400 | 689694 | 8261 | 299446 | 0 | 45 | 1146840 | 1179658 | 71738
+ 46|  | D.41 | Interest | 44014 | 20860 | 16771 | 52790 | 15876 | 0 | 8261 | 31144 | 0 | 0 | 84922 | 104794 | 29816
+ 47|  | D.42 | Distributed income of corporations | 739886 | 8697 | 40534 | 75582 | 0 | 453512 | 0 | 255529 | 0 | 45 | 780420 | 793365 | 41922
+ 48|  | D.43 | Reinvested earnings on foreign direct  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 49|  | D.44 | Investment income disbursements | 0 | 32545 | 54222 | 0 | 0 | 8905 | 0 | 12772 | 0 | 0 | 54222 | 54222 | 0
+ 50|  | D.45 | Rent | 217752 | 0 | 0 | 0 | 9524 | 227276 | 0 | 0 | 0 | 0 | 227276 | 227276 | 0
+ 51|  | B.5g | Balance of primary incomes, Gross | 717026 | 0 | 95375 | 0 | 888043 | 0 | 1654458 | 0 | 371 | 0 | 3355273 | 0 | 0
+ 52|  | B.5n | Balance of primary incomes, Net | 549348 | 0 | 89978 | 0 | 814867 | 0 | 1613472 | 0 | 45 | 0 | 3067710 | 0 | 0
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross | 0 | 717026 | 0 | 95375 | 0 | 888043 | 0 | 1654458 | 0 | 371 | 0 | 3355273 | 0
+ 54|  | B.5n | Balance of primary incomes, Net | 0 | 549348 | 0 | 89978 | 0 | 814867 | 0 | 1613472 | 0 | 45 | 0 | 3067710 | 0
+ 55|  | D.5 | Current taxes on income, wealth, etc | 414917 | 0 | 7493 | 0 | 0 | 422410 | 0 | 0 | 0 | 0 | 422410 | 422410 | 0
+ 56|  | D.51 | Taxes on income | 399224 | 0 | 347 | 0 | 0 | 399571 | 0 | 0 | 0 | 0 | 399571 | 399571 | 0
+ 57|  | D.59 | Other current taxes | 15693 | 0 | 7146 | 0 | 0 | 22839 | 0 | 0 | 0 | 0 | 22839 | 22839 | 0
+ 58|  | D.61 | Net social contributions | 0 | 0 | 0 | 93877 | 0 | 0 | 93877 | 0 | 0 | 0 | 93877 | 93877 | 0
+ 59|  | D.62 | Social benefits other than social tran | 0 | 0 | 102504 | 0 | 69565 | 0 | 0 | 172069 | 0 | 0 | 172069 | 172069 | 0
+
+===== sheet '9.2' =====
+  1| Total Economy Account 2019 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1071975
+  7|  | P.7 | Imports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  8| Account I : Production account | P.1 | Output | 0 | 3206804 | 0 | 135363 | 0 | 753750 | 0 | 890170 | 0 | 5433 | 0 | 4991519 | 0
+  9|  | P.2 | Intermediate consumption | 1260758 | 0 | 27242 | 0 | 170455 | 0 | 290419 | 0 | 1260 | 0 | 1750135 | 0 | 0
+ 10|  | D.21-D.31 | Taxes less subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 91953 | 0
+ 11|  | B.1g | Gross domestic product/ Value added, G | 1946045 | 0 | 108121 | 0 | 583295 | 0 | 599751 | 0 | 4173 | 0 | 3241384 | 0 | 0
+ 12|  | P.51c | Consumption of fixed capital | 180481 | 0 | 5699 | 0 | 75395 | 0 | 43279 | 0 | 351 | 0 | 305204 | 0 | 0
+ 13|  | B.1n | Net domestic product/Value added, Net | 1765564 | 0 | 102422 | 0 | 507900 | 0 | 556472 | 0 | 3822 | 0 | 2936180 | 0 | 0
+ 14|  | B.1*g | Gross Domestic Product | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3333338 | 0 | 0
+ 15|  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -250820
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 17|  | B.1g | Value added, Gross/Gross domestic prod | 0 | 1946045 | 0 | 108121 | 0 | 583295 | 0 | 599751 | 0 | 4173 | 0 | 3241384 | 0
+ 18|  | B.1n | Net domestic product/ Value added, Net | 0 | 1765564 | 0 | 102422 | 0 | 507900 | 0 | 556472 | 0 | 3822 | 0 | 2936180 | 0
+ 19|  | D.1 | Compensation of employees | 317422 | 0 | 22978 | 0 | 507900 | 0 | 77034 | 0 | 3822 | 0 | 929155 | 0 | 0
+ 20|  | D.11 | Wages and salaries | 305908 | 0 | 21829 | 0 | 468032 | 0 | 74633 | 0 | 3630 | 0 | 874032 | 0 | 0
+ 21|  | D.12 | Employers social contributions | 11514 | 0 | 1149 | 0 | 39867 | 0 | 2400 | 0 | 192 | 0 | 55123 | 0 | 0
+ 22|  | D.2 | Taxes on production and imports | 94047 | 0 | 806 | 0 | 0 | 0 | 6237 | 0 | 0 | 0 | 199749 | 0 | 0
+ 23|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 98658 | 0 | 0
+ 24|  | D.29 | Other taxes on production | 94047 | 0 | 806 | 0 | 0 | 0 | 6237 | 0 | 0 | 0 | 101091 | 0 | 0
+ 25|  | D.3 | Subsidies | -19972 | 0 | 0 | 0 | 0 | 0 | -4802 | 0 | 0 | 0 | -31478 | 0 | 0
+ 26|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -6705 | 0 | 0
+ 27|  | D.39 | Other subsidies on production | -19972 | 0 | 0 | 0 | 0 | 0 | -4802 | 0 | 0 | 0 | -24774 | 0 | 0
+ 28|  | B.2g | Operating surplus, Gross | 1554548 | 0 | 84337 | 0 | 75395 | 0 | 0 | 0 | 351 | 0 | 1714631 | 0 | 0
+ 29|  | B.2n | Operating surplus, Net | 1374067 | 0 | 78638 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1452705 | 0 | 0
+ 30|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 521282 | 0 | 0 | 0 | 521282 | 0 | 0
+ 31|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 478003 | 0 | 0 | 0 | 478003 | 0 | 0
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross | 0 | 1554548 | 0 | 84337 | 0 | 75395 | 0 | 0 | 0 | 351 | 0 | 1714631 | 0
+ 33|  | B.2n | Operating surplus, Net | 0 | 1374067 | 0 | 78638 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1452705 | 0
+ 34|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 521282 | 0 | 0 | 0 | 521282 | 0
+ 35|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 478003 | 0 | 0 | 0 | 478003 | 0
+ 36|  | D.1 | Compensation of employees | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 926992 | 0 | 0 | 0 | 926992 | 1253
+ 37|  | D.11 | Wages and salaries | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 871869 | 0 | 0 | 0 | 871869 | 1253
+ 38|  | D.12 | Employers social contributions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 55123 | 0 | 0 | 0 | 55123 | 0
+ 39|  | D.2 | Taxes on production and imports | 0 | 0 | 0 | 0 | 0 | 199749 | 0 | 0 | 0 | 0 | 0 | 199749 | 0
+ 40|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 98658 | 0 | 0 | 0 | 0 | 0 | 98658 | 0
+ 41|  | D.29 | Other taxes on production | 0 | 0 | 0 | 0 | 0 | 101091 | 0 | 0 | 0 | 0 | 0 | 101091 | 0
+ 42|  | D.3 | Subsidies | 0 | 0 | 0 | 0 | 0 | -31478 | 0 | 0 | 0 | 0 | 0 | -31478 | 0
+ 43|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | -6705 | 0 | 0 | 0 | 0 | 0 | -6705 | 0
+ 44|  | D.39 | Other subsidies on production | 0 | 0 | 0 | 0 | 0 | -24774 | 0 | 0 | 0 | 0 | 0 | -24774 | 0
+ 45|  | D.4 | Property income | 883778 | 64135 | 101712 | 144348 | 25101 | 540263 | 9859 | 304398 | 0 | 49 | 1020450 | 1053193 | 76076
+ 46|  | D.41 | Interest | 41033 | 14459 | 17235 | 68319 | 21364 | 0 | 9859 | 33423 | 0 | 0 | 89491 | 116201 | 35853
+ 47|  | D.42 | Distributed income of corporations | 667823 | 18440 | 30629 | 76029 | 0 | 351843 | 0 | 258125 | 0 | 49 | 698453 | 704486 | 40223
+ 48|  | D.43 | Reinvested earnings on foreign direct  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 49|  | D.44 | Investment income disbursements | 0 | 31236 | 53847 | 0 | 0 | 9761 | 0 | 12850 | 0 | 0 | 53847 | 53847 | 0
+ 50|  | D.45 | Rent | 174921 | 0 | 0 | 0 | 3737 | 178659 | 0 | 0 | 0 | 0 | 178659 | 178659 | 0
+ 51|  | B.5g | Balance of primary incomes, Gross | 734905 | 0 | 126973 | 0 | 758827 | 0 | 1742812 | 0 | 400 | 0 | 3363918 | 0 | 0
+ 52|  | B.5n | Balance of primary incomes, Net | 554424 | 0 | 121274 | 0 | 683432 | 0 | 1699534 | 0 | 49 | 0 | 3058714 | 0 | 0
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross | 0 | 734905 | 0 | 126973 | 0 | 758827 | 0 | 1742812 | 0 | 400 | 0 | 3363918 | 0
+ 54|  | B.5n | Balance of primary incomes, Net | 0 | 554424 | 0 | 121274 | 0 | 683432 | 0 | 1699534 | 0 | 49 | 0 | 3058714 | 0
+ 55|  | D.5 | Current taxes on income, wealth, etc | 360937 | 0 | 7387 | 0 | 0 | 368324 | 0 | 0 | 0 | 0 | 368324 | 368324 | 0
+ 56|  | D.51 | Taxes on income | 338905 | 0 | 383 | 0 | 0 | 339288 | 0 | 0 | 0 | 0 | 339288 | 339288 | 0
+ 57|  | D.59 | Other current taxes | 22032 | 0 | 7004 | 0 | 0 | 29036 | 0 | 0 | 0 | 0 | 29036 | 29036 | 0
+ 58|  | D.61 | Net social contributions | 0 | 0 | 0 | 101973 | 0 | 0 | 101973 | 0 | 0 | 0 | 101973 | 101973 | 0
+ 59|  | D.62 | Social benefits other than social tran | 0 | 0 | 81578 | 0 | 65913 | 0 | 0 | 147491 | 0 | 0 | 147491 | 147491 | 0
+
+===== sheet '9.3' =====
+  1| Total Economy Account 2020 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 685680
+  7|  | P.7 | Imports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  8| Account I : Production account | P.1 | Output | 0 | 2607697 | 0 | 144571 | 0 | 791039 | 0 | 855559 | 0 | 5863 | 0 | 4404729 | 0
+  9|  | P.2 | Intermediate consumption | 1126606 | 0 | 27215 | 0 | 214555 | 0 | 274878 | 0 | 1359 | 0 | 1644613 | 0 | 0
+ 10|  | D.21-D.31 | Taxes less subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 119700 | 0
+ 11|  | B.1g | Gross domestic product/ Value added, G | 1481091 | 0 | 117356 | 0 | 576484 | 0 | 580681 | 0 | 4504 | 0 | 2760117 | 0 | 0
+ 12|  | P.51c | Consumption of fixed capital | 193943 | 0 | 6116 | 0 | 76796 | 0 | 46449 | 0 | 379 | 0 | 323683 | 0 | 0
+ 13|  | B.1n | Net domestic product/Value added, Net | 1287149 | 0 | 111240 | 0 | 499688 | 0 | 534232 | 0 | 4125 | 0 | 2436433 | 0 | 0
+ 14|  | B.1*g | Gross Domestic Product | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2879817 | 0 | 0
+ 15|  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -2491
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 17|  | B.1g | Value added, Gross/Gross domestic prod | 0 | 1481091 | 0 | 117356 | 0 | 576484 | 0 | 580681 | 0 | 4504 | 0 | 2760117 | 0
+ 18|  | B.1n | Net domestic product/ Value added, Net | 0 | 1287149 | 0 | 111240 | 0 | 499688 | 0 | 534232 | 0 | 4125 | 0 | 2436433 | 0
+ 19|  | D.1 | Compensation of employees | 314007 | 0 | 23818 | 0 | 499688 | 0 | 78007 | 0 | 4125 | 0 | 919645 | 0 | 0
+ 20|  | D.11 | Wages and salaries | 301894 | 0 | 22627 | 0 | 468499 | 0 | 75808 | 0 | 3943 | 0 | 872770 | 0 | 0
+ 21|  | D.12 | Employers social contributions | 12113 | 0 | 1191 | 0 | 31189 | 0 | 2199 | 0 | 182 | 0 | 46874 | 0 | 0
+ 22|  | D.2 | Taxes on production and imports | 56890 | 0 | 8617 | 0 | 0 | 0 | 3968 | 0 | 0 | 0 | 197996 | 0 | 0
+ 23|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 128522 | 0 | 0
+ 24|  | D.29 | Other taxes on production | 56890 | 0 | 8617 | 0 | 0 | 0 | 3968 | 0 | 0 | 0 | 69474 | 0 | 0
+ 25|  | D.3 | Subsidies | -20821 | 0 | 0 | 0 | 0 | 0 | -5807 | 0 | 0 | 0 | -35450 | 0 | 0
+ 26|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -8821 | 0 | 0
+ 27|  | D.39 | Other subsidies on production | -20821 | 0 | 0 | 0 | 0 | 0 | -5807 | 0 | 0 | 0 | -26629 | 0 | 0
+ 28|  | B.2g | Operating surplus, Gross | 1131016 | 0 | 84922 | 0 | 76796 | 0 | 0 | 0 | 379 | 0 | 1293113 | 0 | 0
+ 29|  | B.2n | Operating surplus, Net | 937073 | 0 | 78806 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1015879 | 0 | 0
+ 30|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 504513 | 0 | 0 | 0 | 504513 | 0 | 0
+ 31|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 458064 | 0 | 0 | 0 | 458064 | 0 | 0
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross | 0 | 1131016 | 0 | 84922 | 0 | 76796 | 0 | 0 | 0 | 379 | 0 | 1293113 | 0
+ 33|  | B.2n | Operating surplus, Net | 0 | 937073 | 0 | 78806 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1015879 | 0
+ 34|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 504513 | 0 | 0 | 0 | 504513 | 0
+ 35|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 458064 | 0 | 0 | 0 | 458064 | 0
+ 36|  | D.1 | Compensation of employees | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 919813 | 0 | 0 | 0 | 919813 | 1133
+ 37|  | D.11 | Wages and salaries | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 872938 | 0 | 0 | 0 | 872938 | 1133
+ 38|  | D.12 | Employers social contributions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46874 | 0 | 0 | 0 | 46874 | 0
+ 39|  | D.2 | Taxes on production and imports | 0 | 0 | 0 | 0 | 0 | 197996 | 0 | 0 | 0 | 0 | 0 | 197996 | 0
+ 40|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 128522 | 0 | 0 | 0 | 0 | 0 | 128522 | 0
+ 41|  | D.29 | Other taxes on production | 0 | 0 | 0 | 0 | 0 | 69474 | 0 | 0 | 0 | 0 | 0 | 69474 | 0
+ 42|  | D.3 | Subsidies | 0 | 0 | 0 | 0 | 0 | -35450 | 0 | 0 | 0 | 0 | 0 | -35450 | 0
+ 43|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | -8821 | 0 | 0 | 0 | 0 | 0 | -8821 | 0
+ 44|  | D.39 | Other subsidies on production | 0 | 0 | 0 | 0 | 0 | -26629 | 0 | 0 | 0 | 0 | 0 | -26629 | 0
+ 45|  | D.4 | Property income | 664319 | 59149 | 124719 | 137130 | 28819 | 436194 | 6561 | 233782 | 0 | 52 | 824418 | 866308 | 80336
+ 46|  | D.41 | Interest | 41425 | 9831 | 13778 | 61727 | 24528 | 0 | 6561 | 36159 | 0 | 0 | 86292 | 107717 | 34995
+ 47|  | D.42 | Distributed income of corporations | 535118 | 16134 | 51076 | 75404 | 0 | 333627 | 0 | 181442 | 0 | 52 | 586193 | 606659 | 45341
+ 48|  | D.43 | Reinvested earnings on foreign direct  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 49|  | D.44 | Investment income disbursements | 0 | 33184 | 59865 | 0 | 0 | 10500 | 0 | 16181 | 0 | 0 | 59865 | 59865 | 0
+ 50|  | D.45 | Rent | 87776 | 0 | 0 | 0 | 4291 | 92067 | 0 | 0 | 0 | 0 | 92067 | 92067 | 0
+ 51|  | B.5g | Balance of primary incomes, Gross | 525847 | 0 | 97333 | 0 | 646718 | 0 | 1651547 | 0 | 431 | 0 | 2921875 | 0 | 0
+ 52|  | B.5n | Balance of primary incomes, Net | 331904 | 0 | 91216 | 0 | 569922 | 0 | 1605097 | 0 | 52 | 0 | 2598192 | 0 | 0
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross | 0 | 525847 | 0 | 97333 | 0 | 646718 | 0 | 1651547 | 0 | 431 | 0 | 2921875 | 0
+ 54|  | B.5n | Balance of primary incomes, Net | 0 | 331904 | 0 | 91216 | 0 | 569922 | 0 | 1605097 | 0 | 52 | 0 | 2598192 | 0
+ 55|  | D.5 | Current taxes on income, wealth, etc | 213563 | 0 | 6596 | 0 | 0 | 220159 | 0 | 0 | 0 | 0 | 220159 | 220159 | 0
+ 56|  | D.51 | Taxes on income | 193366 | 0 | 566 | 0 | 0 | 193932 | 0 | 0 | 0 | 0 | 193932 | 193932 | 0
+ 57|  | D.59 | Other current taxes | 20197 | 0 | 6030 | 0 | 0 | 26226 | 0 | 0 | 0 | 0 | 26226 | 26226 | 0
+ 58|  | D.61 | Net social contributions | 0 | 0 | 0 | 109558 | 0 | 0 | 109558 | 0 | 0 | 0 | 109558 | 109558 | 0
+ 59|  | D.62 | Social benefits other than social tran | 0 | 0 | 117006 | 0 | 56762 | 0 | 0 | 173768 | 0 | 0 | 173768 | 173768 | 0
+
+===== sheet '9.4' =====
+  1| Total Economy Account 2021 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1074381
+  7|  | P.7 | Imports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  8| Account I : Production account | P.1 | Output | 0 | 3552929 | 0 | 148059 | 0 | 797861 | 0 | 911228 | 0 | 6397 | 0 | 5416475 | 0
+  9|  | P.2 | Intermediate consumption | 1400625 | 0 | 27627 | 0 | 220766 | 0 | 294452 | 0 | 1483 | 0 | 1944954 | 0 | 0
+ 10|  | D.21-D.31 | Taxes less subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 213458 | 0
+ 11|  | B.1g | Gross domestic product/ Value added, G | 2152304 | 0 | 120432 | 0 | 577095 | 0 | 616776 | 0 | 4914 | 0 | 3471521 | 0 | 0
+ 12|  | P.51c | Consumption of fixed capital | 215149 | 0 | 6399 | 0 | 76904 | 0 | 48597 | 0 | 414 | 0 | 347463 | 0 | 0
+ 13|  | B.1n | Net domestic product/Value added, Net | 1937155 | 0 | 114033 | 0 | 500190 | 0 | 568179 | 0 | 4501 | 0 | 3124058 | 0 | 0
+ 14|  | B.1*g | Gross Domestic Product | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3684979 | 0 | 0
+ 15|  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -273698
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 17|  | B.1g | Value added, Gross/Gross domestic prod | 0 | 2152304 | 0 | 120432 | 0 | 577095 | 0 | 616776 | 0 | 4914 | 0 | 3471521 | 0
+ 18|  | B.1n | Net domestic product/ Value added, Net | 0 | 1937155 | 0 | 114033 | 0 | 500190 | 0 | 568179 | 0 | 4501 | 0 | 3124058 | 0
+ 19|  | D.1 | Compensation of employees | 353356 | 0 | 26176 | 0 | 500190 | 0 | 88049 | 0 | 4501 | 0 | 972272 | 0 | 0
+ 20|  | D.11 | Wages and salaries | 340995 | 0 | 24867 | 0 | 470733 | 0 | 85393 | 0 | 4274 | 0 | 926262 | 0 | 0
+ 21|  | D.12 | Employers social contributions | 12361 | 0 | 1309 | 0 | 29457 | 0 | 2657 | 0 | 226 | 0 | 46010 | 0 | 0
+ 22|  | D.2 | Taxes on production and imports | 63839 | 0 | 820 | 0 | 0 | 0 | 3654 | 0 | 0 | 0 | 289408 | 0 | 0
+ 23|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 221096 | 0 | 0
+ 24|  | D.29 | Other taxes on production | 63839 | 0 | 820 | 0 | 0 | 0 | 3654 | 0 | 0 | 0 | 68312 | 0 | 0
+ 25|  | D.3 | Subsidies | -31206 | 0 | 0 | 0 | 0 | 0 | -5292 | 0 | 0 | 0 | -44136 | 0 | 0
+ 26|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -7637 | 0 | 0
+ 27|  | D.39 | Other subsidies on production | -31206 | 0 | 0 | 0 | 0 | 0 | -5292 | 0 | 0 | 0 | -36499 | 0 | 0
+ 28|  | B.2g | Operating surplus, Gross | 1766315 | 0 | 93436 | 0 | 76904 | 0 | 0 | 0 | 414 | 0 | 1937070 | 0 | 0
+ 29|  | B.2n | Operating surplus, Net | 1551166 | 0 | 87037 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1638204 | 0 | 0
+ 30|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 530365 | 0 | 0 | 0 | 530365 | 0 | 0
+ 31|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 481768 | 0 | 0 | 0 | 481768 | 0 | 0
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross | 0 | 1766315 | 0 | 93436 | 0 | 76904 | 0 | 0 | 0 | 414 | 0 | 1937070 | 0
+ 33|  | B.2n | Operating surplus, Net | 0 | 1551166 | 0 | 87037 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1638204 | 0
+ 34|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 530365 | 0 | 0 | 0 | 530365 | 0
+ 35|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 481768 | 0 | 0 | 0 | 481768 | 0
+ 36|  | D.1 | Compensation of employees | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 969946 | 0 | 0 | 0 | 969946 | 1106
+ 37|  | D.11 | Wages and salaries | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 923936 | 0 | 0 | 0 | 923936 | 1106
+ 38|  | D.12 | Employers social contributions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 46010 | 0 | 0 | 0 | 46010 | 0
+ 39|  | D.2 | Taxes on production and imports | 0 | 0 | 0 | 0 | 0 | 289408 | 0 | 0 | 0 | 0 | 0 | 289408 | 0
+ 40|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 221096 | 0 | 0 | 0 | 0 | 0 | 221096 | 0
+ 41|  | D.29 | Other taxes on production | 0 | 0 | 0 | 0 | 0 | 68312 | 0 | 0 | 0 | 0 | 0 | 68312 | 0
+ 42|  | D.3 | Subsidies | 0 | 0 | 0 | 0 | 0 | -44136 | 0 | 0 | 0 | 0 | 0 | -44136 | 0
+ 43|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | -7637 | 0 | 0 | 0 | 0 | 0 | -7637 | 0
+ 44|  | D.39 | Other subsidies on production | 0 | 0 | 0 | 0 | 0 | -36499 | 0 | 0 | 0 | 0 | 0 | -36499 | 0
+ 45|  | D.4 | Property income | 1196480 | 113074 | 131154 | 151393 | 31383 | 722043 | 11694 | 434829 | 0 | 57 | 1370711 | 1421396 | 98241
+ 46|  | D.41 | Interest | 110685 | 42455 | 11311 | 73192 | 27546 | 0 | 8996 | 50181 | 0 | 0 | 158538 | 165828 | 23539
+ 47|  | D.42 | Distributed income of corporations | 829492 | 46692 | 61053 | 78201 | 0 | 449869 | 2698 | 361818 | 0 | 57 | 893243 | 936638 | 74702
+ 48|  | D.43 | Reinvested earnings on foreign direct  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 49|  | D.44 | Investment income disbursements | 110752 | 23927 | 58791 | 0 | 0 | 122786 | 0 | 22830 | 0 | 0 | 169543 | 169543 | 0
+ 50|  | D.45 | Rent | 145550 | 0 | 0 | 0 | 3837 | 149388 | 0 | 0 | 0 | 0 | 149388 | 149388 | 0
+ 51|  | B.5g | Balance of primary incomes, Gross | 682909 | 0 | 113676 | 0 | 1012836 | 0 | 1923445 | 0 | 471 | 0 | 3733337 | 0 | 0
+ 52|  | B.5n | Balance of primary incomes, Net | 467760 | 0 | 107277 | 0 | 935932 | 0 | 1874848 | 0 | 57 | 0 | 3385874 | 0 | 0
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross | 0 | 682909 | 0 | 113676 | 0 | 1012836 | 0 | 1923445 | 0 | 471 | 0 | 3733337 | 0
+ 54|  | B.5n | Balance of primary incomes, Net | 0 | 467760 | 0 | 107277 | 0 | 935932 | 0 | 1874848 | 0 | 57 | 0 | 3385874 | 0
+ 55|  | D.5 | Current taxes on income, wealth, etc | 398610 | 0 | 7843 | 0 | 0 | 406453 | 0 | 0 | 0 | 0 | 406453 | 406453 | 0
+ 56|  | D.51 | Taxes on income | 376832 | 0 | 468 | 0 | 0 | 377301 | 0 | 0 | 0 | 0 | 377301 | 377301 | 0
+ 57|  | D.59 | Other current taxes | 21778 | 0 | 7374 | 0 | 0 | 29152 | 0 | 0 | 0 | 0 | 29152 | 29152 | 0
+ 58|  | D.61 | Net social contributions | 0 | 0 | 0 | 106261 | 0 | 0 | 106261 | 0 | 0 | 0 | 106261 | 106261 | 0
+ 59|  | D.62 | Social benefits other than social tran | 0 | 0 | 107979 | 0 | 53355 | 0 | 0 | 161334 | 0 | 0 | 161334 | 161334 | 0
+
+===== sheet '9.5' =====
+  1| Total Economy Account 2022 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1672054
+  7|  | P.7 | Imports of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+  8| Account I : Production account | P.1 | Output | 0 | 4660881 | 0 | 175674 | 0 | 891023 | 0 | 1067715 | 0 | 8254 | 0 | 6803546 | 0
+  9|  | P.2 | Intermediate consumption | 1691483 | 0 | 29722 | 0 | 288451 | 0 | 352434 | 0 | 1913 | 0 | 2364004 | 0 | 0
+ 10|  | D.21-D.31 | Taxes less subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 206990 | 0
+ 11|  | B.1g | Gross domestic product/ Value added, G | 2969397 | 0 | 145951 | 0 | 602572 | 0 | 715281 | 0 | 6340 | 0 | 4439541 | 0 | 0
+ 12|  | P.51c | Consumption of fixed capital | 234995 | 0 | 7034 | 0 | 77860 | 0 | 53423 | 0 | 534 | 0 | 373846 | 0 | 0
+ 13|  | B.1n | Net domestic product/Value added, Net | 2734402 | 0 | 138917 | 0 | 524712 | 0 | 661858 | 0 | 5807 | 0 | 4065696 | 0 | 0
+ 14|  | B.1*g | Gross Domestic Product | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4646532 | 0 | 0
+ 15|  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -703756
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 17|  | B.1g | Value added, Gross/Gross domestic prod | 0 | 2969397 | 0 | 145951 | 0 | 602572 | 0 | 715281 | 0 | 6340 | 0 | 4439541 | 0
+ 18|  | B.1n | Net domestic product/ Value added, Net | 0 | 2734402 | 0 | 138917 | 0 | 524712 | 0 | 661858 | 0 | 5807 | 0 | 4065696 | 0
+ 19|  | D.1 | Compensation of employees | 410936 | 0 | 28705 | 0 | 524712 | 0 | 102352 | 0 | 5807 | 0 | 1072511 | 0 | 0
+ 20|  | D.11 | Wages and salaries | 396963 | 0 | 27269 | 0 | 491897 | 0 | 99264 | 0 | 5499 | 0 | 1020892 | 0 | 0
+ 21|  | D.12 | Employers social contributions | 13973 | 0 | 1435 | 0 | 32815 | 0 | 3088 | 0 | 307 | 0 | 51619 | 0 | 0
+ 22|  | D.2 | Taxes on production and imports | 64808 | 0 | 825 | 0 | 0 | 0 | 4938 | 0 | 0 | 0 | 285930 | 0 | 0
+ 23|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 215359 | 0 | 0
+ 24|  | D.29 | Other taxes on production | 64808 | 0 | 825 | 0 | 0 | 0 | 4938 | 0 | 0 | 0 | 70571 | 0 | 0
+ 25|  | D.3 | Subsidies | -21459 | 0 | 0 | 0 | 0 | 0 | -8481 | 0 | 0 | 0 | -38310 | 0 | 0
+ 26|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | -8369 | 0 | 0
+ 27|  | D.39 | Other subsidies on production | -21459 | 0 | 0 | 0 | 0 | 0 | -8481 | 0 | 0 | 0 | -29941 | 0 | 0
+ 28|  | B.2g | Operating surplus, Gross | 2515112 | 0 | 116422 | 0 | 77860 | 0 | 0 | 0 | 534 | 0 | 2709927 | 0 | 0
+ 29|  | B.2n | Operating surplus, Net | 2280117 | 0 | 109388 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2389505 | 0 | 0
+ 30|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 616473 | 0 | 0 | 0 | 616473 | 0 | 0
+ 31|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 563050 | 0 | 0 | 0 | 563050 | 0 | 0
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross | 0 | 2515112 | 0 | 116422 | 0 | 77860 | 0 | 0 | 0 | 534 | 0 | 2709927 | 0
+ 33|  | B.2n | Operating surplus, Net | 0 | 2280117 | 0 | 109388 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2389505 | 0
+ 34|  | B.3g | Mixed income, Gross | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 616473 | 0 | 0 | 0 | 616473 | 0
+ 35|  | B.3n | Mixed income, Net | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 563050 | 0 | 0 | 0 | 563050 | 0
+ 36|  | D.1 | Compensation of employees | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1071589 | 0 | 0 | 0 | 1071589 | 1076
+ 37|  | D.11 | Wages and salaries | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1019970 | 0 | 0 | 0 | 1019970 | 1076
+ 38|  | D.12 | Employers social contributions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 51619 | 0 | 0 | 0 | 51619 | 0
+ 39|  | D.2 | Taxes on production and imports | 0 | 0 | 0 | 0 | 0 | 285930 | 0 | 0 | 0 | 0 | 0 | 285930 | 0
+ 40|  | D.21 | Taxes on products | 0 | 0 | 0 | 0 | 0 | 215359 | 0 | 0 | 0 | 0 | 0 | 215359 | 0
+ 41|  | D.29 | Other taxes on production | 0 | 0 | 0 | 0 | 0 | 70571 | 0 | 0 | 0 | 0 | 0 | 70571 | 0
+ 42|  | D.3 | Subsidies | 0 | 0 | 0 | 0 | 0 | -38310 | 0 | 0 | 0 | 0 | 0 | -38310 | 0
+ 43|  | D.31 | Subsidies on products | 0 | 0 | 0 | 0 | 0 | -8369 | 0 | 0 | 0 | 0 | 0 | -8369 | 0
+ 44|  | D.39 | Other subsidies on production | 0 | 0 | 0 | 0 | 0 | -29941 | 0 | 0 | 0 | 0 | 0 | -29941 | 0
+ 45|  | D.4 | Property income | 1879916 | 174995 | 162080 | 172136 | 34258 | 1326057 | 12578 | 452525 | 0 | 74 | 2088833 | 2125787 | 96272
+ 46|  | D.41 | Interest | 124906 | 75014 | 35290 | 75335 | 30597 | 0 | 9091 | 52894 | 0 | 0 | 199884 | 203243 | 18018
+ 47|  | D.42 | Distributed income of corporations | 1089760 | 74455 | 69785 | 96801 | 0 | 655054 | 3488 | 370244 | 0 | 74 | 1163033 | 1196628 | 78254
+ 48|  | D.43 | Reinvested earnings on foreign direct  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+ 49|  | D.44 | Investment income disbursements | 306138 | 25526 | 57006 | 0 | 0 | 308230 | 0 | 29388 | 0 | 0 | 363144 | 363144 | 0
+ 50|  | D.45 | Rent | 359112 | 0 | 0 | 0 | 3661 | 362773 | 0 | 0 | 0 | 0 | 362773 | 362773 | 0
+ 51|  | B.5g | Balance of primary incomes, Gross | 810191 | 0 | 126478 | 0 | 1617280 | 0 | 2128008 | 0 | 608 | 0 | 4682564 | 0 | 0
+ 52|  | B.5n | Balance of primary incomes, Net | 575196 | 0 | 119444 | 0 | 1539420 | 0 | 2074585 | 0 | 74 | 0 | 4308718 | 0 | 0
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross | 0 | 810191 | 0 | 126478 | 0 | 1617280 | 0 | 2128008 | 0 | 608 | 0 | 4682564 | 0
+ 54|  | B.5n | Balance of primary incomes, Net | 0 | 575196 | 0 | 119444 | 0 | 1539420 | 0 | 2074585 | 0 | 74 | 0 | 4308718 | 0
+ 55|  | D.5 | Current taxes on income, wealth, etc | 600905 | 0 | 10323 | 0 | 0 | 611229 | 0 | 0 | 0 | 0 | 611229 | 611229 | 0
+ 56|  | D.51 | Taxes on income | 582662 | 0 | 637 | 0 | 0 | 583299 | 0 | 0 | 0 | 0 | 583299 | 583299 | 0
+ 57|  | D.59 | Other current taxes | 18244 | 0 | 9686 | 0 | 0 | 27930 | 0 | 0 | 0 | 0 | 27930 | 27930 | 0
+ 58|  | D.61 | Net social contributions | 0 | 0 | 0 | 119263 | 0 | 0 | 119263 | 0 | 0 | 0 | 119263 | 119263 | 0
+ 59|  | D.62 | Social benefits other than social tran | 0 | 0 | 125480 | 0 | 66857 | 0 | 0 | 192337 | 0 | 0 | 192337 | 192337 | 0
+
+===== sheet '9.6' =====
+  1| Total Economy Account 2023 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 1405453
+  7|  | P.7 | Imports of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 
+  8| Account I : Production account | P.1 | Output |  | 4534216 |  | 198753 |  | 957070 |  | 1142798 |  | 10735 |  | 6843572 | 
+  9|  | P.2 | Intermediate consumption | 1771346 |  | 31249 |  | 335298 |  | 370302 |  | 2488 |  | 2510682 |  | 
+ 10|  | D.21-D.31 | Taxes less subsidies on products |  |  |  |  |  |  |  |  |  |  |  | 236804 | 
+ 11|  | B.1g | Gross domestic product/ Value added, G | 2762870 |  | 167504 |  | 621772 |  | 772496 |  | 8247 |  | 4332889 |  | 
+ 12|  | P.51c | Consumption of fixed capital | 245203 |  | 7224 |  | 80666 |  | 54862 |  | 694 |  | 388649 |  | 
+ 13|  | B.1n | Net domestic product/Value added, Net | 2517667 |  | 160280 |  | 541106 |  | 717633 |  | 7553 |  | 3944240 |  | 
+ 14|  | B.1*g | Gross Domestic Product |  |  |  |  |  |  |  |  |  |  | 4569693 |  | 
+ 15|  | B.11 | External balance of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | -261131
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 17|  | B.1g | Value added, Gross/Gross domestic prod |  | 2762870 |  | 167504 |  | 621772 |  | 772496 |  | 8247 |  | 4332889 | 
+ 18|  | B.1n | Net domestic product/ Value added, Net |  | 2517667 |  | 160280 |  | 541106 |  | 717633 |  | 7553 |  | 3944240 | 
+ 19|  | D.1 | Compensation of employees | 450897 |  | 30255 |  | 541106 |  | 114417 |  | 7553 |  | 1144228 |  | 
+ 20|  | D.11 | Wages and salaries | 436393 |  | 28743 |  | 503040 |  | 110948 |  | 7173 |  | 1086296 |  | 
+ 21|  | D.12 | Employers social contributions | 14504 |  | 1513 |  | 38066 |  | 3469 |  | 379 |  | 57932 |  | 
+ 22|  | D.2 | Taxes on production and imports | 67402 |  | 3162 |  |  |  | 5080 |  |  |  | 317527 |  | 
+ 23|  | D.21 | Taxes on products |  |  |  |  |  |  |  |  |  |  | 241883 |  | 
+ 24|  | D.29 | Other taxes on production | 67402 |  | 3162 |  |  |  | 5080 |  |  |  | 75644 |  | 
+ 25|  | D.3 | Subsidies | -15497 |  |  |  |  |  | -7741 |  |  |  | -28317 |  | 
+ 26|  | D.31 | Subsidies on products |  |  |  |  |  |  |  |  |  |  | -5079 |  | 
+ 27|  | D.39 | Other subsidies on production | -15497 |  |  |  |  |  | -7741 |  |  |  | -23238 |  | 
+ 28|  | B.2g | Operating surplus, Gross | 2260068 |  | 134087 |  | 80666 |  |  |  | 694 |  | 2475515 |  | 
+ 29|  | B.2n | Operating surplus, Net | 2014865 |  | 126863 |  | 0 |  |  |  | 0 |  | 2141728 |  | 
+ 30|  | B.3g | Mixed income, Gross |  |  |  |  |  |  | 660740 |  |  |  | 660740 |  | 
+ 31|  | B.3n | Mixed income, Net |  |  |  |  |  |  | 605878 |  |  |  | 605878 |  | 
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross |  | 2260068 |  | 134087 |  | 80666 |  |  |  | 694 |  | 2475515 | 
+ 33|  | B.2n | Operating surplus, Net |  | 2014865 |  | 126863 |  | 0 |  |  |  | 0 |  | 2141728 | 
+ 34|  | B.3g | Mixed income, Gross |  |  |  |  |  |  |  | 660740 |  |  |  | 660740 | 
+ 35|  | B.3n | Mixed income, Net |  |  |  |  |  |  |  | 605878 |  |  |  | 605878 | 
+ 36|  | D.1 | Compensation of employees |  |  |  |  |  |  |  | 1143260 |  |  |  | 1143260 | 1171
+ 37|  | D.11 | Wages and salaries |  |  |  |  |  |  |  | 1085328 |  |  |  | 1085328 | 1171
+ 38|  | D.12 | Employers social contributions |  |  |  |  |  |  |  | 57932 |  |  |  | 57932 | 
+ 39|  | D.2 | Taxes on production and imports |  |  |  |  |  | 317527 |  |  |  |  |  | 317527 | 
+ 40|  | D.21 | Taxes on products |  |  |  |  |  | 241883 |  |  |  |  |  | 241883 | 
+ 41|  | D.29 | Other taxes on production |  |  |  |  |  | 75644 |  |  |  |  |  | 75644 | 
+ 42|  | D.3 | Subsidies |  |  |  |  |  | -28317 |  |  |  |  |  | -28317 | 
+ 43|  | D.31 | Subsidies on products |  |  |  |  |  | -5079 |  |  |  |  |  | -5079 | 
+ 44|  | D.39 | Other subsidies on production |  |  |  |  |  | -23238 |  |  |  |  |  | -23238 | 
+ 45|  | D.4 | Property income | 1243195 | 170125 | 224707 | 197795 | 25846 | 689788 | 12046 | 477875 |  | 96 | 1505794 | 1535678 | 127167
+ 46|  | D.41 | Interest | 77968 | 75640 | 98089 | 99703 | 23116 |  | 8412 | 41684 |  |  | 207585 | 217026 | 30057
+ 47|  | D.42 | Distributed income of corporations | 852956 | 87694 | 77132 | 98089 |  | 363067 | 3634 | 405220 |  | 96 | 933722 | 954165 | 97110
+ 48|  | D.43 | Reinvested earnings on foreign direct  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 49|  | D.44 | Investment income disbursements | 71240 | 6792 | 49486 |  |  | 82963 |  | 30971 |  |  | 120726 | 120726 | 
+ 50|  | D.45 | Rent | 241031 |  |  | 3 | 2730 | 243758 |  |  |  |  | 243761 | 243761 | 
+ 51|  | B.5g | Balance of primary incomes, Gross | 1186998 |  | 107174 |  | 1033819 |  | 2269829 |  | 790 |  | 4598610 |  | 
+ 52|  | B.5n | Balance of primary incomes, Net | 941795 |  | 99950 |  | 953152 |  | 2214967 |  | 96 |  | 4209961 |  | 
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross |  | 1186998 |  | 107174 |  | 1033819 |  | 2269829 |  | 790 |  | 4598610 | 
+ 54|  | B.5n | Balance of primary incomes, Net |  | 941795 |  | 99950 |  | 953152 |  | 2214967 |  | 96 |  | 4209961 | 
+ 55|  | D.5 | Current taxes on income, wealth, etc | 500377 |  | 10558 |  |  | 510934 |  |  |  |  | 510934 | 510934 | 
+ 56|  | D.51 | Taxes on income | 477380 |  | 930 |  |  | 478310 |  |  |  |  | 478310 | 478310 | 
+ 57|  | D.59 | Other current taxes | 22996 |  | 9628 |  |  | 32624 |  |  |  |  | 32624 | 32624 | 
+ 58|  | D.61 | Net social contributions |  |  |  | 133652 |  |  | 133652 |  |  |  | 133652 | 133652 | 
+ 59|  | D.62 | Social benefits other than social tran |  |  | 132273 |  | 79211 |  |  | 211484 |  |  | 211484 | 211484 | 
+
+===== sheet '9.7' =====
+  1| Total Economy Account 2024* |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Account | Code | Transaction | Non-financial |  | Financial |  | Government |  | Households |  | Non-profit institutions serving househ |  | Total Economy |  | Rest of the world
+  4|  |  |  | S.11 |  | S.12 |  | S.13 |  | S.14 |  | S.15 |  | S.1 |  | S.2
+  5|  |  |  | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses ) | Creditor ( Resources ) | Debtor ( Uses )
+  6| External Account of Goods and Services | P.6 | Exports of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 1382127
+  7|  | P.7 | Imports of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 
+  8| Account I : Production account | P.1 | Output |  | 4703401 |  | 235045 |  | 1014150 |  | 1218845 |  | 11614 |  | 7183055 | 
+  9|  | P.2 | Intermediate consumption | 1930057 |  | 41089 |  | 360353 |  | 402279 |  | 2872 |  | 2736650 |  | 
+ 10|  | D.21-D.31 | Taxes less subsidies on products |  |  |  |  |  |  |  |  |  |  |  | 256623 | 
+ 11|  | B.1g | Gross domestic product/ Value added, G | 2773344 |  | 193956 |  | 653797 |  | 816567 |  | 8742 |  | 4446405 |  | 
+ 12|  | P.51c | Consumption of fixed capital | 263825 |  | 8053 |  | 83696 |  | 59080 |  | 748 |  | 415402 |  | 
+ 13|  | B.1n | Net domestic product/Value added, Net | 2509519 |  | 185903 |  | 570100 |  | 757487 |  | 7994 |  | 4031003 |  | 
+ 14|  | B.1*g | Gross Domestic Product |  |  |  |  |  |  |  |  |  |  | 4703029 |  | 
+ 15|  | B.11 | External balance of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | -111514
+ 16| Account II.1.1 : Generation of income  | B.11 | External balance of goods and services |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 17|  | B.1g | Value added, Gross/Gross domestic prod |  | 2773344 |  | 193956 |  | 653797 |  | 816567 |  | 8742 |  | 4446405 | 
+ 18|  | B.1n | Net domestic product/ Value added, Net |  | 2509519 |  | 185903 |  | 570100 |  | 757487 |  | 7994 |  | 4031003 | 
+ 19|  | D.1 | Compensation of employees | 482158 |  | 36714 |  | 570100 |  | 119200 |  | 7994 |  | 1216167 |  | 
+ 20|  | D.11 | Wages and salaries | 466154 |  | 35147 |  | 528277 |  | 115586 |  | 7664 |  | 1152827 |  | 
+ 21|  | D.12 | Employers social contributions | 16005 |  | 1567 |  | 41824 |  | 3614 |  | 330 |  | 63340 |  | 
+ 22|  | D.2 | Taxes on production and imports | 73362 |  | 871 |  |  |  | 8099 |  |  |  | 345247 |  | 
+ 23|  | D.21 | Taxes on products |  |  |  |  |  |  |  |  |  |  | 262915 |  | 
+ 24|  | D.29 | Other taxes on production | 73362 |  | 871 |  |  |  | 8099 |  |  |  | 82332 |  | 
+ 25|  | D.3 | Subsidies | -26230 |  |  |  |  |  | -10066 |  |  |  | -42587 |  | 
+ 26|  | D.31 | Subsidies on products |  |  |  |  |  |  |  |  |  |  | -6292 |  | 
+ 27|  | D.39 | Other subsidies on production | -26230 |  |  |  |  |  | -10066 |  |  |  | -36295 |  | 
+ 28|  | B.2g | Operating surplus, Gross | 2244054 |  | 156371 |  | 83696 |  |  |  | 748 |  | 2484869 |  | 
+ 29|  | B.2n | Operating surplus, Net | 1980228 |  | 148318 |  |  |  |  |  | 0 |  | 2128546 |  | 
+ 30|  | B.3g | Mixed income, Gross |  |  |  |  |  |  | 699333 |  |  |  | 699333 |  | 
+ 31|  | B.3n | Mixed income, Net |  |  |  |  |  |  | 640253 |  |  |  | 640253 |  | 
+ 32| Account II.1.2 : Allocation of primary | B.2g | Operating surplus, Gross |  | 2244054 |  | 156371 |  | 83696 |  |  |  | 748 |  | 2484869 | 
+ 33|  | B.2n | Operating surplus, Net |  | 1980228 |  | 148318 |  |  |  |  |  | 0 |  | 2128546 | 
+ 34|  | B.3g | Mixed income, Gross |  |  |  |  |  |  |  | 699333 |  |  |  | 699333 | 
+ 35|  | B.3n | Mixed income, Net |  |  |  |  |  |  |  | 640253 |  |  |  | 640253 | 
+ 36|  | D.1 | Compensation of employees |  |  |  |  |  |  |  | 1214127 |  |  |  | 1214127 | 1269
+ 37|  | D.11 | Wages and salaries |  |  |  |  |  |  |  | 1150788 |  |  |  | 1150788 | 1269
+ 38|  | D.12 | Employers social contributions |  |  |  |  |  |  |  | 63340 |  |  |  | 63340 | 
+ 39|  | D.2 | Taxes on production and imports |  |  |  |  |  | 345247 |  |  |  |  |  | 345247 | 
+ 40|  | D.21 | Taxes on products |  |  |  |  |  | 262915 |  |  |  |  |  | 262915 | 
+ 41|  | D.29 | Other taxes on production |  |  |  |  |  | 82332 |  |  |  |  |  | 82332 | 
+ 42|  | D.3 | Subsidies |  |  |  |  |  | -42587 |  |  |  |  |  | -42587 | 
+ 43|  | D.31 | Subsidies on products |  |  |  |  |  | -6292 |  |  |  |  |  | -6292 | 
+ 44|  | D.39 | Other subsidies on production |  |  |  |  |  | -36295 |  |  |  |  |  | -36295 | 
+ 45|  | D.4 | Property income | 1200066 | 97229 | 225464 | 270827 | 30903 | 652932 | 13882 | 483925 |  | 102 | 1470315 | 1505015 | 147107
+ 46|  | D.41 | Interest | 61971 | 58192 | 110377 | 118799 | 28020 |  | 8819 | 41170 |  |  | 209187 | 218161 | 37171
+ 47|  | D.42 | Distributed income of corporations | 930688 | 36402 | 86631 | 152028 |  | 416823 | 5063 | 442755 |  | 102 | 1022383 | 1048109 | 109936
+ 48|  | D.43 | Reinvested earnings on foreign direct  |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 49|  | D.44 | Investment income disbursements |  | 2636 | 28456 |  |  | 25820 |  |  |  |  | 28456 | 28456 | 
+ 50|  | D.45 | Rent | 207406 |  |  |  | 2883 | 210289 |  |  |  |  | 210289 | 210289 | 
+ 51|  | B.5g | Balance of primary incomes, Gross | 1141217 |  | 201734 |  | 1008385 |  | 2383503 |  | 850 |  | 4735689 |  | 
+ 52|  | B.5n | Balance of primary incomes, Net | 877392 |  | 193681 |  | 924689 |  | 2324423 |  | 102 |  | 4320287 |  | 
+ 53| Account II.2 : Secondary distribution  | B.5g | Balance of primary incomes, Gross |  | 1141217 |  | 201734 |  | 1008385 |  | 2383503 |  | 850 |  | 4735689 | 
+ 54|  | B.5n | Balance of primary incomes, Net |  | 877392 |  | 193681 |  | 924689 |  | 2324423 |  | 102 |  | 4320287 | 
+ 55|  | D.5 | Current taxes on income, wealth, etc | 437414 |  | 16309 |  |  | 453723 |  |  |  |  | 453723 | 453723 | 
+ 56|  | D.51 | Taxes on income | 418799 |  | 712 |  |  | 419511 |  |  |  |  | 419511 | 419511 | 
+ 57|  | D.59 | Other current taxes | 18614 |  | 15597 |  |  | 34211 |  |  |  |  | 34211 | 34211 | 
+ 58|  | D.61 | Net social contributions |  |  |  | 141731 |  |  | 141731 |  |  |  | 141731 | 141731 | 
+ 59|  | D.62 | Social benefits other than social tran |  |  | 140106 |  | 106554 |  |  | 246660 |  |  | 246660 | 246660 | 
+
+===== sheet '10' =====
+  1| Account 0 : Goods and services account |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code | Transaction |  | 2018 |  | 2019 |  | 2020 |  | 2021 |  | 2022 |  | 2023 |  | 2024*
+  4|  |  |  | Resources | Uses | Resources | Uses | Resources | Uses | Resources | Uses | Resources | Uses | Resources | Uses | Resources
+  5|  |  |  | (Creditor) | (Debtor) | (Creditor) | (Debtor) | (Creditor) | (Debtor) | (Creditor) | (Debtor) | (Creditor) | (Debtor) | (Creditor) | (Debtor) | (Creditor)
+  6| P.1 | Output |  | 4937334 |  | 4991519 |  | 4404729 |  | 5416475 |  | 6803546 |  | 6843572 |  | 7183055
+  7| P.2 | Intermediate consumption |  |  | 1697459 |  | 1750135 |  | 1644613 |  | 1944954 |  | 2364004 |  | 2510682 | 
+  8| P.3 | Government final consumption expenditu |  |  | 770293 |  | 755893 |  | 788238 |  | 798667 |  | 889304 |  | 956607 | 
+  9|  | P.31 | Individual consumption expenditure |  | 326716 |  | 335064 |  | 339931 |  | 355182 |  | 385654 |  | 407910 | 
+ 10|  | P.32 | Collective consumption expenditure |  | 443577 |  | 420830 |  | 448307 |  | 443485 |  | 503650 |  | 548697 | 
+ 11| P.3 | Households final consumption expenditu |  |  | 1408409 |  | 1469448 |  | 1411772 |  | 1635495 |  | 1813144 |  | 1981153 | 
+ 12|  | P.31 | Individual consumption expenditure |  | 1408409 |  | 1469448 |  | 1411772 |  | 1635495 |  | 1813144 |  | 1981153 | 
+ 13|  | P.32 | Collective consumption expenditure |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 14| P.3 | Non-profit institutions final consumpt |  |  | 5181 |  | 5433 |  | 5863 |  | 6397 |  | 8254 |  | 10735 | 
+ 15|  | P.31 | individual consumption expenditure |  | 5181 |  | 5433 |  | 5863 |  | 6397 |  | 8254 |  | 10735 | 
+ 16|  | P.32 | Collective consumption expenditure |  |  |  |  |  |  |  |  |  |  |  |  | 
+ 17| P5 | Capital Formation |  |  | 743807 |  | 851745 |  | 671453 |  | 970722 |  | 1232074 |  | 1360067 | 
+ 18|  | P.51g | Gross fixed capital formation |  | 709731 |  | 744866 |  | 701705 |  | 860722 |  | 1122107 |  | 1265829 | 
+ 19|  | P51c | Consumption of fixed capital formation |  | 287563 |  | 305204 |  | 323683 |  | 347463 |  | 373846 |  | 388649 | 
+ 20|  | P51n | Net fixed capital formation |  | 422168 |  | 439661 |  | 378021 |  | 513259 |  | 748261 |  | 877179 | 
+ 21|  | P.52 | Changes in inventories |  | 30078 |  | 102970 |  | -32409 |  | 103863 |  | 103379 |  | 85892 | 
+ 22|  | P.53 | Acquisitions less disposals of valuabl |  | 3999 |  | 3909 |  | 2157 |  | 6137 |  | 6588 |  | 8347 | 
+ 23| P.6 | Exports of goods and services |  |  | 1180937 |  | 1071975 |  | 685680 |  | 1074381 |  | 1672054 |  | 1405453 | 
+ 24|  | P.61 | Exports of goods |  | 1103952 |  | 981064 |  | 651990 |  | 1035744 |  | 1542051 |  | 1200825 | 
+ 25|  | P.62 | Exports of services |  | 76985 |  | 90910 |  | 33690 |  | 38637 |  | 130003 |  | 204628 | 
+ 26| P.7 | Imports of goods and services |  |  | 784008 |  | 821155 |  | 683189 |  | 800683 |  | 968298 |  | 1144322 | 
+ 27|  | P.71 | Imports of goods |  | 513993 |  | 574361 |  | 517491 |  | 573185 |  | 712038 |  | 776024 | 
+ 28|  | P.72 | Imports of services |  | 270016 |  | 246794 |  | 165698 |  | 227498 |  | 256260 |  | 368296 | 
+ 29| D.21 | Taxes on products |  |  | 93169 |  | 98658 |  | 128522 |  | 221096 |  | 215359 |  | 241883 | 
+ 30| D.31 | Subsidies on products |  |  | -8425 |  | -6705 |  | -8821 |  | -7637 |  | -8369 |  | -5079 | 
+ 31| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '11.1' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 1697459 |  |  | 2183882 | 743807 | 1180937 | 5806086 |  |  |  | 
+  6| 2 | 1 Production | 5022078 |  |  |  |  |  |  | 5022078 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 3037056 | 1179658 |  |  |  | 72993 | 4289707 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 3067710 | 882140 |  |  |  | 3949850 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 2913712 |  |  |  | 2913712 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 287563 |  |  | 729829 |  | -8733 | 1008659 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 784008 |  | 42339 | 153998 |  | 264852 |  | 1245198 |  |  |  | 
+ 12| Total |  | 5806086 | 5022078 | 4289707 | 3949850 | 2913712 | 1008659 | 1245198 |  |  |  |  | 
+
+===== sheet '11.2' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 1750135 |  |  | 2230774 | 851745 | 1071975 | 5904629 |  |  |  | 
+  6| 2 | 1 Production | 5083473 |  |  |  |  |  |  | 5083473 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 3028134 | 1053193 |  |  |  | 77328 | 4158655 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 3058714 | 785032 |  |  |  | 3843745 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 2921506 |  |  |  | 2921506 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 305204 |  |  | 690732 |  | -6499 | 989438 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 821155 |  | 46749 | 137208 |  | 137693 |  | 1142804 |  |  |  | 
+ 12| Total |  | 5904629 | 5083473 | 4158655 | 3843745 | 2921506 | 989438 | 1142804 |  |  |  |  | 
+
+===== sheet '11.3' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 1644613 |  |  | 2205873 | 671453 | 685680 | 5207619 |  |  |  | 
+  6| 2 | 1 Production | 4524430 |  |  |  |  |  |  | 4524430 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 2556134 | 866308 |  |  |  | 81470 | 3503913 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 2598192 | 695766 |  |  |  | 3293957 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 2457841 |  |  |  | 2457841 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 323683 |  |  | 251968 |  | -6917 | 568734 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 683189 |  | 39412 | 140351 |  | -102719 |  | 760233 |  |  |  | 
+ 12| Total |  | 5207619 | 4524430 | 3503913 | 3293957 | 2457841 | 568734 | 760233 |  |  |  |  | 
+
+===== sheet '11.4' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 1944954 |  |  | 2440560 | 970722 | 1074381 | 6430617 |  |  |  | 
+  6| 2 | 1 Production | 5629933 |  |  |  |  |  |  | 5629933 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 3337516 | 1421396 |  |  |  | 99347 | 4858259 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 3385874 | 874641 |  |  |  | 4260515 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 3220262 |  |  |  | 3220262 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 347463 |  |  | 779701 |  | -14408 | 1112757 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 800683 |  | 50989 | 165612 |  | 142036 |  | 1159321 |  |  |  | 
+ 12| Total |  | 6430617 | 5629933 | 4858259 | 4260515 | 3220262 | 1112757 | 1159321 |  |  |  |  | 
+
+===== sheet '11.5' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 2364004 |  |  | 2710702 | 1232074 | 1672054 | 7978835 |  |  |  | 
+  6| 2 | 1 Production | 7010536 |  |  |  |  |  |  | 7010536 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 4272686 | 2125787 |  |  |  | 97348 | 6495822 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 4308718 | 1156229 |  |  |  | 5464947 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 4137125 |  |  |  | 4137125 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 373846 |  |  | 1426423 |  | -14691 | 1785577 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 968298 |  | 61315 | 171593 |  | 553504 |  | 1754712 |  |  |  | 
+ 12| Total |  | 7978835 | 7010536 | 6495822 | 5464947 | 4137125 | 1785577 | 1754712 |  |  |  |  | 
+
+===== sheet '11.6' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 2510682 |  |  | 2948495 | 1360067 | 1405453 | 8224697 |  |  |  | 
+  6| 2 | 1 Production | 7080376 |  |  |  |  |  |  | 7080376 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 4181044 | 1535678 |  |  |  | 128338 | 5845060 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 4209961 | 1042059 |  |  |  | 5252019 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 4017216 |  |  |  | 4017216 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 388649 |  |  | 1068721 |  | -24798 | 1432573 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 1144322 |  | 99421 | 192744 |  | 72506 |  | 1508993 |  |  |  | 
+ 12| Total |  | 8224697 | 7080376 | 5845060 | 5252019 | 4017216 | 1432573 | 1508993 |  |  |  |  | 
+
+===== sheet '11.7' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  | 
+  1| Consolidated SNA matrix with sub-accou |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3| Code |  | 1 | 2 | 4 & 3 | 5 | 6 | 7 | 11 & 10 | Total |  |  |  | 
+  4|  | Account | Goods and services | Production | Primary Distribution of Income | Secondary Distribution of Income | Use of Disposable Income | Capital | Rest of the world, Current and Capital |  |  |  |  | 
+  5| 1 | 0 Goods and services |  | 2736650 |  |  | 3101793 | 1489722 | 1382127 | 8710291 |  |  |  | 
+  6| 2 | 1 Production | 7439678 |  |  |  |  |  |  | 7439678 |  |  |  | 
+  7| 3&4 | 1.II Primary Distribution of Income |  | 4287626 | 1505015 |  |  |  | 148376 | 5941017 |  |  |  | 
+  8| 5 | 2.II Secondary Distribution of Income |  |  | 4320287 | 1032341 |  |  |  | 5352628 |  |  |  | 
+  9| 6 | 4.II Use of Disposable Income |  |  |  | 4115160 |  |  |  | 4115160 |  |  |  | 
+ 10| 7 | 1.III Capital |  | 415402 |  |  | 1013367 |  | -16534 | 1412236 |  |  |  | 
+ 11| 10&11 | 1.3.V - 2.V - 1.V Rest of the world, C | 1270613 |  | 115715 | 205127 |  | -77487 |  | 1513969 |  |  |  | 
+ 12| Total |  | 8710291 | 7439678 | 5941017 | 5352628 | 4115160 | 1412236 | 1513969 |  |  |  |  | 
+ 13| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+===== sheet '12' =====
+  0|  |  |  | Home Page |  |  |  |  |  |  |  |  | 
+  1| Various Economic Indicators |  |  |  |  |  |  |  |  |  |  |  | 
+  2|  | Index | Unit | *2024 |  |  |  |  |  |  |  |  | 
+  3| 1- |  |  |  |  |  |  |  |  |  |  |  | 
+  4| a) | Tourism Industries Gross Value Added | Million | 195573 |  |  |  |  |  |  |  |  | 
+  5| b) | Tourism direct Gross Value Added | Million | 218616 |  |  |  |  |  |  |  |  | 
+  6| c) | Tourism direct Gross Domestic Product | Million | 231476 |  |  |  |  |  |  |  |  | 
+  7| d) | Tourism Direct Contribution to GDP | % | 4.92 |  |  |  |  |  |  |  |  | 
+  8| 2- | Household Sector Indicators |  |  |  |  |  |  |  |  |  |  | 
+  9| a) | Households saving rate | % | 10.143 |  |  |  |  |  |  |  |  | 
+ 10| b) | Household saving ratio | % | 22.937 |  |  |  |  |  |  |  |  | 
+ 11| c) | Household debt to disposable income ra | % | 70.765 |  |  |  |  |  |  |  |  | 
+ 12| 3- | Other indicators |  |  |  |  |  |  |  |  |  |  | 
+ 13| a) | The Contribution of SMEs to GDP | % | 22.9 |  |  |  |  |  |  |  |  | 
+ 14| b) | Net of fixed capital formation flows o | % | 21.8 |  |  |  |  |  |  |  |  | 
+ 15| c) | Merchandise trade of GDP | % | 42.92 |  |  |  |  |  |  |  |  | 
+ 16| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  | 

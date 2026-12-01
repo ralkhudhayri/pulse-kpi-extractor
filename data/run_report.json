@@ -1,0 +1,574 @@
+{
+ "run_started_at": "2026-12-01T15:11:13+03:00",
+ "duration_seconds": 309.6,
+ "summary": {
+  "excluded": 2,
+  "failed": 6,
+  "manual": 6,
+  "no_source": 8,
+  "ok": 16,
+  "on_hold": 4,
+  "pending": 1
+ },
+ "results": [
+  {
+   "kpi_id": "K-001",
+   "kpi_name": "Foreign Direct Investment (FDI) [Actual]",
+   "catalog_status": "automated",
+   "data_format": "JSON API (GASTAT database)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT DB - FDI"
+   ],
+   "observations": 12,
+   "series": [
+    "Inflow",
+    "Net inflow",
+    "Outflow"
+   ],
+   "latest_period": "2025-10-01",
+   "meta": {
+    "index": "DSD_FDI_Q_BIIT_V_MV"
+   },
+   "stored_observations": 12
+  },
+  {
+   "kpi_id": "K-001-B",
+   "kpi_name": "Foreign Direct Investment (FDI) [Forecasting]",
+   "catalog_status": "manual",
+   "data_format": "Internal Excel",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-002",
+   "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
+   "catalog_status": "automated",
+   "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
+   "status": "failed",
+   "jobs": [
+    "GASTAT - quarterly GDP workbook"
+   ],
+   "message": "SourceError: GDP_Q2_2026_EN (2).xlsx: no quarterly 'Gross Fixed Capital Formation' row found (see debug/)",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-002-B",
+   "kpi_name": "Gross Fixed Capital Formation (GFCF) [Forecasting]",
+   "catalog_status": "manual",
+   "data_format": "Internal Excel",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-003",
+   "kpi_name": "Yamama Cement (cement sales)",
+   "catalog_status": "automated",
+   "data_format": "HTML table",
+   "status": "ok",
+   "jobs": [
+    "Yamama - cement sales"
+   ],
+   "observations": 202,
+   "series": [
+    "Cement sales (all companies)"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {},
+   "stored_observations": 202
+  },
+  {
+   "kpi_id": "K-004",
+   "kpi_name": "Bank Credit to the Private Sector (12a)",
+   "catalog_status": "automated",
+   "data_format": "JSON API (DataSaudi)",
+   "status": "ok",
+   "jobs": [
+    "DataSaudi - private-sector lending"
+   ],
+   "observations": 406,
+   "series": [
+    "Grand total"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {},
+   "stored_observations": 406
+  },
+  {
+   "kpi_id": "K-005",
+   "kpi_name": "Total Imports",
+   "catalog_status": "automated",
+   "data_format": "JSON API (GASTAT database)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT DB - total imports"
+   ],
+   "observations": 141,
+   "series": [
+    "Total imports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "index": "DPV_IMP_CP21_EFFT020101"
+   },
+   "stored_observations": 141
+  },
+  {
+   "kpi_id": "K-006",
+   "kpi_name": "Private Sector Imports",
+   "catalog_status": "automated",
+   "data_format": "Excel (Monthly Statistical Bulletin)",
+   "status": "ok",
+   "jobs": [
+    "SAMA - monthly bulletin"
+   ],
+   "observations": 812,
+   "series": [
+    "LCs settled and bills received",
+    "New LCs opened"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file_url": "https://www.sama.gov.sa/ar-sa/Statistics/MonthlyStatistics/Monthly_Statistical_Bulletin__Oct2026.xlsx"
+   },
+   "stored_observations": 812
+  },
+  {
+   "kpi_id": "K-007",
+   "kpi_name": "Capital Goods Imports",
+   "catalog_status": "automated",
+   "data_format": "JSON API (GASTAT database)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT DB - capital goods imports"
+   ],
+   "observations": 141,
+   "series": [
+    "Capital goods imports (end use GFCF)"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "index": "DPV_IMP_ENDU_EFFT020101"
+   },
+   "stored_observations": 141
+  },
+  {
+   "kpi_id": "K-008",
+   "kpi_name": "Non-oil Exports",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (monthly ITR)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT - ITR workbook"
+   ],
+   "observations": 351,
+   "series": [
+    "National non-oil exports",
+    "Non-oil exports incl. re-exports",
+    "Re-exports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "ITR_Sep2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+   },
+   "stored_observations": 351
+  },
+  {
+   "kpi_id": "K-009",
+   "kpi_name": "Monthly Average SAIBOR Interest Rate",
+   "catalog_status": "automated",
+   "data_format": "JSON API (DataSaudi)",
+   "status": "ok",
+   "jobs": [
+    "DataSaudi - SAIBOR"
+   ],
+   "observations": 238,
+   "series": [
+    "SAIBOR monthly average"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {},
+   "stored_observations": 238
+  },
+  {
+   "kpi_id": "K-010",
+   "kpi_name": "Number of Investment Registrations",
+   "catalog_status": "manual",
+   "data_format": "Internal database",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-011",
+   "kpi_name": "Oil Exports",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (monthly ITR)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT - ITR workbook"
+   ],
+   "observations": 117,
+   "series": [
+    "Oil exports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "ITR_Sep2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+   },
+   "stored_observations": 117
+  },
+  {
+   "kpi_id": "K-012",
+   "kpi_name": "Exports",
+   "catalog_status": "automated",
+   "data_format": "JSON API (GASTAT database)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT DB - exports"
+   ],
+   "observations": 141,
+   "series": [
+    "Total exports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "index": "DPV_EXP_ENDU_EFFT010101"
+   },
+   "stored_observations": 141
+  },
+  {
+   "kpi_id": "K-013",
+   "kpi_name": "Building Permits Issued",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (monthly STS)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT - STS workbook"
+   ],
+   "observations": 45,
+   "series": [
+    "Building permits issued"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "STS Sep 2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
+   },
+   "stored_observations": 45
+  },
+  {
+   "kpi_id": "K-014",
+   "kpi_name": "CDS Spreads",
+   "catalog_status": "no_source",
+   "data_format": "Paid terminal",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-015",
+   "kpi_name": "Stock Market Index Performance (TASI)",
+   "catalog_status": "automated",
+   "data_format": "HTML page with embedded JSON",
+   "status": "failed",
+   "jobs": [
+    "Saudi Exchange - TASI"
+   ],
+   "message": "SourceError: HTTP 403 for https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports - the site blocks this runner",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-016",
+   "kpi_name": "Government Capital Expenditures",
+   "catalog_status": "automated",
+   "data_format": "MoF: Excel + PDF quarterly reports; DataSaudi: JSON API",
+   "status": "ok",
+   "jobs": [
+    "DataSaudi - capital expenditures",
+    "MoF - budget performance workbooks"
+   ],
+   "observations": 67,
+   "series": [
+    "DataSaudi (MoF)",
+    "MoF actual"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "files": [
+     "Quarterly Budget Performance Report_Q4_2022.xlsx",
+     "Q4-2023 Quarterly Budget Performance Table_Final.xlsx",
+     "Quarterly Budget Performance Report_Q4_2024.xlsx",
+     "Quarterly Budget Performance Report_Q4_2025.xlsx",
+     "Quarterly Budget Performance Report Q3 2026 - V2 - 26102026.xlsx"
+    ],
+    "errors": [],
+    "k036_found": false
+   },
+   "stored_observations": 59
+  },
+  {
+   "kpi_id": "K-017",
+   "kpi_name": "Purchasing Managers Index (Non-oil)",
+   "catalog_status": "automated",
+   "data_format": "JSON API (DataSaudi)",
+   "status": "ok",
+   "jobs": [
+    "DataSaudi - PMI"
+   ],
+   "observations": 207,
+   "series": [
+    "PMI"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {},
+   "stored_observations": 207
+  },
+  {
+   "kpi_id": "K-018",
+   "kpi_name": "Point of Sale (POS)",
+   "catalog_status": "automated",
+   "data_format": "PDF only (weekly reports)",
+   "status": "ok",
+   "jobs": [
+    "SAMA - weekly POS PDFs"
+   ],
+   "observations": 26,
+   "series": [
+    "Transactions (count)",
+    "Transactions (value)"
+   ],
+   "latest_period": "2026-11-15",
+   "meta": {
+    "reports": 10,
+    "report_errors": []
+   },
+   "stored_observations": 26
+  },
+  {
+   "kpi_id": "K-019",
+   "kpi_name": "Composite Investment Environment Index",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-020",
+   "kpi_name": "Investor Confidence Index",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-021",
+   "kpi_name": "Business Confidence Index",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (monthly BCI)",
+   "status": "failed",
+   "jobs": [
+    "GASTAT - BCI workbook"
+   ],
+   "message": "SourceError: Business Confidence Index AR_EN (4).xlsx: overall BCI series not found",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-022",
+   "kpi_name": "PIF Capital Expenditures",
+   "catalog_status": "manual",
+   "data_format": "Excel by email",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-023",
+   "kpi_name": "Shareek Program Capital Expenditures",
+   "catalog_status": "manual",
+   "data_format": "Excel by email",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-024",
+   "kpi_name": "Corporate Bond Issuances",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-025",
+   "kpi_name": "Operating Surplus Value",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (yearly SBS)",
+   "status": "ok",
+   "jobs": [
+    "GASTAT - SBS workbook"
+   ],
+   "observations": 1,
+   "series": [
+    "Total operating surplus"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Structural Business Statistics 2025.xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
+   },
+   "stored_observations": 1
+  },
+  {
+   "kpi_id": "K-026",
+   "kpi_name": "Credit Facilities to SMEs (% Share)",
+   "catalog_status": "automated",
+   "data_format": "Interactive report (ASP.NET) with Excel/PDF export",
+   "status": "failed",
+   "jobs": [
+    "SAMA - MSME credit report"
+   ],
+   "message": "TimeoutError: Locator.click: Timeout 120000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=submit][value='Next']:visible\").first\n",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-027",
+   "kpi_name": "Bank Lending to Private Sector",
+   "catalog_status": "automated",
+   "data_format": "JSON API (DataSaudi)",
+   "status": "ok",
+   "jobs": [
+    "DataSaudi - private-sector lending"
+   ],
+   "observations": 406,
+   "series": [
+    "Grand total"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {},
+   "stored_observations": 406
+  },
+  {
+   "kpi_id": "K-028",
+   "kpi_name": "Machinery and Equipment Imports",
+   "catalog_status": "excluded",
+   "data_format": "-",
+   "status": "excluded",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-029",
+   "kpi_name": "Planned and Completed Deals in KSA",
+   "catalog_status": "on_hold",
+   "data_format": "-",
+   "status": "on_hold",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-030",
+   "kpi_name": "Value of Bankable Opportunities",
+   "catalog_status": "on_hold",
+   "data_format": "-",
+   "status": "on_hold",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-031",
+   "kpi_name": "Number of Bankable Opportunities",
+   "catalog_status": "on_hold",
+   "data_format": "-",
+   "status": "on_hold",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-032",
+   "kpi_name": "Opportunity-to-Deal Conversion Rate",
+   "catalog_status": "on_hold",
+   "data_format": "-",
+   "status": "on_hold",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-033",
+   "kpi_name": "Drop-off Rate Between Registration and Actual Investment",
+   "catalog_status": "manual",
+   "data_format": "Internal + external integration",
+   "status": "manual",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-034",
+   "kpi_name": "FDI Announcements",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-035",
+   "kpi_name": "Total Number of Commercial Registrations",
+   "catalog_status": "automated",
+   "data_format": "PDF only (quarterly business-sector bulletin)",
+   "status": "failed",
+   "jobs": [
+    "MC - quarterly bulletin PDF"
+   ],
+   "message": "SourceError: K-035: total CRs not identified unambiguously (candidates: [])",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-036",
+   "kpi_name": "Capital Expenditure Budget Announcement",
+   "catalog_status": "automated",
+   "data_format": "Approved link returns 404; MoF quarterly reports are Excel + PDF",
+   "status": "pending",
+   "jobs": [
+    "MoF - budget performance workbooks"
+   ],
+   "message": "Source read, but this KPI's figure was not found (see debug/).",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-037",
+   "kpi_name": "Domestic Investment Flow Series",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-038",
+   "kpi_name": "Committed Capex Plan - National Center for Privatization",
+   "catalog_status": "excluded",
+   "data_format": "-",
+   "status": "excluded",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-039",
+   "kpi_name": "Gross Domestic Savings Rate",
+   "catalog_status": "automated",
+   "data_format": "Excel + PDF (annual national accounts)",
+   "status": "failed",
+   "jobs": [
+    "GASTAT - annual national accounts"
+   ],
+   "message": "SourceError: Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477: no savings-rate row found (see debug/)",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-040",
+   "kpi_name": "Committed Capital in Commercial Registrations",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  },
+  {
+   "kpi_id": "K-041",
+   "kpi_name": "Committed Capex for Deals of VROs and NIC",
+   "catalog_status": "no_source",
+   "data_format": "-",
+   "status": "no_source",
+   "stored_observations": 0
+  }
+ ]
+}
