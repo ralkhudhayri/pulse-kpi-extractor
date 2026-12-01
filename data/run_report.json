@@ -1,13 +1,14 @@
 {
- "run_started_at": "2026-12-01T16:13:23+03:00",
- "duration_seconds": 188.7,
+ "run_started_at": "2026-12-01T17:21:34+03:00",
+ "duration_seconds": 105.8,
  "summary": {
   "excluded": 2,
   "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 22,
-  "on_hold": 4
+  "ok": 21,
+  "on_hold": 4,
+  "stale": 1
  },
  "results": [
   {
@@ -15,7 +16,7 @@
    "kpi_name": "Foreign Direct Investment (FDI) [Actual]",
    "catalog_status": "automated",
    "data_format": "JSON API (GASTAT database)",
-   "status": "ok",
+   "status": "stale",
    "jobs": [
     "GASTAT DB - FDI"
    ],
@@ -29,6 +30,7 @@
    "meta": {
     "index": "DSD_FDI_Q_BIIT_V_MV"
    },
+   "message": "Newest period 2025-Q4 ended 335 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 12
   },
   {
