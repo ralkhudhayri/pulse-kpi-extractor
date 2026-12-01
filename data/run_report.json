@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-01T15:11:13+03:00",
- "duration_seconds": 309.6,
+ "run_started_at": "2026-12-01T15:38:26+03:00",
+ "duration_seconds": 465.1,
  "summary": {
   "excluded": 2,
-  "failed": 6,
+  "failed": 10,
   "manual": 6,
   "no_source": 8,
-  "ok": 16,
+  "ok": 12,
   "on_hold": 4,
   "pending": 1
  },
@@ -49,7 +49,7 @@
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "SourceError: GDP_Q2_2026_EN (2).xlsx: no quarterly 'Gross Fixed Capital Formation' row found (see debug/)",
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
    "stored_observations": 0
   },
   {
@@ -157,21 +157,11 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 351,
-   "series": [
-    "National non-oil exports",
-    "Non-oil exports incl. re-exports",
-    "Re-exports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
    "stored_observations": 351
   },
   {
@@ -204,19 +194,11 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 117,
-   "series": [
-    "Oil exports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
    "stored_observations": 117
   },
   {
@@ -243,19 +225,11 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "observations": 45,
-   "series": [
-    "Building permits issued"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "STS Sep 2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123342: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123342 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
    "stored_observations": 45
   },
   {
@@ -288,7 +262,7 @@
     "DataSaudi - capital expenditures",
     "MoF - budget performance workbooks"
    ],
-   "observations": 67,
+   "observations": 58,
    "series": [
     "DataSaudi (MoF)",
     "MoF actual"
@@ -370,7 +344,7 @@
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: Business Confidence Index AR_EN (4).xlsx: overall BCI series not found",
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
    "stored_observations": 0
   },
   {
@@ -402,31 +376,23 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "observations": 1,
-   "series": [
-    "Total operating surplus"
-   ],
-   "latest_period": "2025-01-01",
-   "meta": {
-    "file": "Structural Business Statistics 2025.xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
-   },
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
    "stored_observations": 1
   },
   {
    "kpi_id": "K-026",
    "kpi_name": "Credit Facilities to SMEs (% Share)",
    "catalog_status": "automated",
-   "data_format": "Interactive report (ASP.NET) with Excel/PDF export",
+   "data_format": "Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)",
    "status": "failed",
    "jobs": [
-    "SAMA - MSME credit report"
+    "SAMA - bulletin table 14 (MSME credit)"
    ],
-   "message": "TimeoutError: Locator.click: Timeout 120000ms exceeded.\nCall log:\n  - waiting for locator(\"input[type=submit][value='Next']:visible\").first\n",
+   "message": "SourceError: SAMA table 14: no percentage-share series found (see debug/)",
    "stored_observations": 0
   },
   {
@@ -551,7 +517,7 @@
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "message": "SourceError: Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477: no savings-rate row found (see debug/)",
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
    "stored_observations": 0
   },
   {

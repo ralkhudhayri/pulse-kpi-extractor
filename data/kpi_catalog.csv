@@ -26,7 +26,7 @@ K-022,PIF Capital Expenditures,PIF,Email,Excel by email,Manual upload,Quarterly,
 K-023,Shareek Program Capital Expenditures,Shareek,Email,Excel by email,Manual upload,Quarterly,manual,
 K-024,Corporate Bond Issuances,Unknown,-,-,-,Monthly,no_source,
 K-025,Operating Surplus Value,GASTAT,https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123038,Excel + PDF (yearly SBS),"Excel: newest Structural Business Statistics workbook, total operating surplus",Yearly,automated,
-K-026,Credit Facilities to SMEs (% Share),SAMA,https://www.sama.gov.sa/en-US/Publications/EconomicReports/Pages/report.aspx?cid=55,Interactive report (ASP.NET) with Excel/PDF export,Headless browser: export the MSME category,Quarterly,automated,
+K-026,Credit Facilities to SMEs (% Share),SAMA,https://www.sama.gov.sa/en-US/Publications/EconomicReports/Pages/report.aspx?cid=55,"Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)","Excel: SAMA Monthly Statistical Bulletin, table 14",Quarterly,automated,
 K-027,Bank Lending to Private Sector,DataSaudi (SAMA),https://datasaudi.sa/ar/#lending-to-the-private-sector,JSON API (DataSaudi),"API: cube lending_private_sector, Grand Total",Monthly,automated,Same series as K-004.
 K-028,Machinery and Equipment Imports,-,Excluded,-,-,Monthly,excluded,
 K-029,Planned and Completed Deals in KSA,HEAM office,NA,-,-,-,on_hold,

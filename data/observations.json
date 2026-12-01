@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:16:22+03:00",
+ "generated_at": "2026-12-01T15:46:11+03:00",
  "count": 3305,
  "observations": [
   {
@@ -34407,10 +34407,10 @@
    "frequency": "Quarterly",
    "period_start": "2022-01-01",
    "period_end": "2022-03-31",
-   "value": 14836.43981358,
+   "value": 14836.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/333501/Quarterly+Budget+Performance+Report+Q3+2026+-+V2+-+26102026.xlsx/12486a87-78bc-a85a-c937-e0cd8dc5d480?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/429759/Quarterly+Budget+Performance+Report_Q4_2022.xlsx/aa393850-706e-fda0-9159-ed932f0cb0eb?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
@@ -34446,10 +34446,10 @@
    "frequency": "Quarterly",
    "period_start": "2022-10-01",
    "period_end": "2022-12-31",
-   "value": 52177.54304510997,
+   "value": 52178.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/438258/Q4-2023+Quarterly+Budget+Performance+Table_Final.xlsx/64b3e09d-ed1f-b4f7-e006-ebc4f5b2d96d?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/429759/Quarterly+Budget+Performance+Report_Q4_2022.xlsx/aa393850-706e-fda0-9159-ed932f0cb0eb?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
@@ -34459,10 +34459,10 @@
    "frequency": "Quarterly",
    "period_start": "2023-01-01",
    "period_end": "2023-03-31",
-   "value": 25979.05935601,
+   "value": 25979.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/333501/Quarterly+Budget+Performance+Report+Q3+2026+-+V2+-+26102026.xlsx/12486a87-78bc-a85a-c937-e0cd8dc5d480?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/438258/Q4-2023+Quarterly+Budget+Performance+Table_Final.xlsx/64b3e09d-ed1f-b4f7-e006-ebc4f5b2d96d?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
@@ -34501,7 +34501,7 @@
    "value": 75841.809779,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/438542/Quarterly+Budget+Performance+Report_Q4_2024.xlsx/b6afc150-c599-f406-ff77-be3f6f98a2ef?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/438258/Q4-2023+Quarterly+Budget+Performance+Table_Final.xlsx/64b3e09d-ed1f-b4f7-e006-ebc4f5b2d96d?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
@@ -34553,7 +34553,7 @@
    "value": 43054.482647229976,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/333510/Quarterly+Budget+Performance+Report_Q4_2025.xlsx/ca42a40a-9eaa-569b-e4e4-00e95ba9715b?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/438542/Quarterly+Budget+Performance+Report_Q4_2024.xlsx/b6afc150-c599-f406-ff77-be3f6f98a2ef?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
@@ -34592,7 +34592,7 @@
    "value": 49912.50410723001,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.mof.gov.sa/documents/328541/333501/Quarterly+Budget+Performance+Report+Q3+2026+-+V2+-+26102026.xlsx/12486a87-78bc-a85a-c937-e0cd8dc5d480?download=true",
+   "source_url": "https://www.mof.gov.sa/documents/328541/333510/Quarterly+Budget+Performance+Report_Q4_2025.xlsx/ca42a40a-9eaa-569b-e4e4-00e95ba9715b?download=true",
    "note": "MoF quarterly budget performance report, Non-financial assets (CAPEX)."
   },
   {
