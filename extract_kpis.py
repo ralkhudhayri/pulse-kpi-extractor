@@ -2025,8 +2025,8 @@ def save_raw(target: Path, only: str | None = None) -> int:
         failed = [name for name in failed if not grab(name)]
     for page in sorted(target.glob("mof_general_budget_*.html")):  # the budget statement documents
         html = unescape(page.read_text(encoding="utf-8", errors="replace"))
-        links = list(dict.fromkeys(h.split("?")[0] for h in re.findall(r"""href=["']([^"']+\.pdf[^"']*)["']""", html,
-                                                                         flags=re.I)))
+        links = list(dict.fromkeys(h.split("?")[0] for h in re.findall(
+            r"""href=["']([^"']+\.pdf[^"']*|[^"']*/documents/d/[^"']+)["']""", html, flags=re.I)))
         log.append(f"{page.name}: {len(links)} PDF links: " + " ; ".join(unquote(h)[-90:] for h in links[:20]))
         for n, href in enumerate(links[:8], start=1):
             name = f"{page.stem}_{n}.pdf"
