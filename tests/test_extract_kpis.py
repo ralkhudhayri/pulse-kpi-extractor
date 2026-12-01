@@ -205,10 +205,25 @@ class Pos(unittest.TestCase):
 
 class Mc(unittest.TestCase):
     def test_total_crs(self):
-        pages = ["عدد السجلات التجارية المصدرة 120,000\nإجمالي السجلات التجارية القائمة 1,712,345\n"]
+        visual = lambda text: text[::-1]  # noqa: E731 - pdfplumber returns Arabic words in visual order
+        pages = [visual("عدد السجلات التجارية المصدرة") + " 120,000\n" +
+                 visual("إجمالي السجلات التجارية القائمة") + " 1,712,345\n" +
+                 visual("السجلات القائمة للتجارة الإلكترونية") + " 52,259\n"]
         self.assertEqual(ek.parse_mc_total_crs(pages), 1712345.0)
         with self.assertRaises(ek.SourceError):
-            ek.parse_mc_total_crs(["إجمالي السجلات 1,000,000 و 2,000,000"])
+            ek.parse_mc_total_crs([visual("إجمالي السجلات") + " 1,000,000 2,000,000"])
+
+    def test_msme_table(self):
+        rows = [["Table 14"], [None, None, "Banks", None, "Total Credit Facilities", None],
+                [None, None, "Total", "Percentage of Total Banks' Credit Facilities", "Total",
+                 "Percentage of Total Credit Facilities"],
+                [2025, "Q4", 340000.0, 9.4, 352000.0, 9.1], [2026, "Q1", 351000.0, 9.6, 363000.5, 9.3],
+                [None, "Q2", 360500.0, 9.8, 372000.0, 9.5]]
+        out = ek.parse_sama_msme(rows, "u")
+        values = {(o.series, o.period): (o.value, o.unit) for o in out}
+        self.assertEqual(values[("Total Credit Facilities | Percentage of Total Credit Facilities", "2026-Q2")],
+                         (9.5, "percent"))
+        self.assertEqual(values[("Banks | Total", "2025-Q4")], (340000.0, "SAR million"))
 
 
 class Storage(unittest.TestCase):
