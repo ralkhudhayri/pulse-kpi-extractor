@@ -860,15 +860,21 @@ def _period_columns(rows: list[list], max_header_rows: int = 15):
     # two-row header: years (forward filled across merged cells) + Q1..Q4 labels
     for h in range(min(max_header_rows, len(rows)) - 1):
         years_row, quarters_row = rows[h], rows[h + 1]
-        cols, current_year = {}, None
+        cols, current_year, last = {}, None, None
         for i in range(max(len(years_row), len(quarters_row))):
             y = num(years_row[i]) if i < len(years_row) else None
-            if y and 1990 < y < 2100 and float(y).is_integer():
+            new_year = bool(y and 1990 < y < 2100 and float(y).is_integer())
+            if new_year:
                 current_year = int(y)
             label = str(quarters_row[i]) if i < len(quarters_row) and quarters_row[i] is not None else ""
             mq = re.fullmatch(r"\s*Q\s*([1-4])\s*\*?\s*", label, re.I)
             if mq and current_year:
                 cols[i] = (current_year, int(mq.group(1)))
+                last = i
+            elif (not label.strip() and not new_year and last == i - 1 and cols[last][1] < 4
+                  and any(isinstance(at(r, i), (int, float)) for r in rows[h + 2:h + 8])):
+                cols[i] = (cols[last][0], cols[last][1] + 1)  # newest quarter published without its label
+                last = i
         if len(cols) >= 4:
             return cols
     # annual header: plain years
@@ -892,11 +898,26 @@ def _row_label(row, width: int = 4) -> str:
     return " ".join(" ".join(str(c).split()) for c in row[:width] if isinstance(c, str) and c.strip())
 
 
+def _starred_columns(rows: list[list], max_header_rows: int = 15) -> set[int]:
+    """Columns under a year header marked with '*' (GASTAT's preliminary figures), years carried right."""
+    for row in rows[:max_header_rows]:
+        years = [i for i, c in enumerate(row) if re.fullmatch(r"\s*(19|20)\d{2}\s*\*?\s*", str(c))]
+        if len(years) >= 3:
+            starred, current = set(), ""
+            for i, cell in enumerate(row):
+                if i in years:
+                    current = str(cell)
+                if current and "*" in current:
+                    starred.add(i)
+            return starred
+    return set()
+
+
 def job_gastat_gdp_quarterly():
     _, docs, _ = gastat_documents(120038, "en")
     _, name, url = newest_doc(docs, include=r"GDP", exclude=r"flash", ext=".xlsx", period=quarter_in_text)
     wb = load_xlsx(fetch(url).content)
-    found: dict[str, tuple[str, dict]] = {}
+    found: dict[str, tuple[str, dict, set]] = {}
     try:
         for sheet in wb.sheetnames:
             rows = sheet_rows(wb, sheet)
@@ -911,16 +932,17 @@ def job_gastat_gdp_quarterly():
                 if re.search(r"gross\s+fixed\s+capital\s+formation", _row_label(row), re.I):
                     values = {cols[i]: num(row[i]) for i in cols if i < len(row) and num(row[i]) is not None}
                     if values:
-                        found[kind] = (sheet, values)
+                        found[kind] = (sheet, values, {cols[i] for i in _starred_columns(rows) if i in cols})
                     break
     finally:
         wb.close()
     if "nominal" not in found:
         raise SourceError(f"{name}: GFCF row not found in the GDP-by-expenditure (SAR million) table (see debug/)")
     labels = {"nominal": "GFCF (current prices)", "real": "GFCF (real, chain-linked 2023 prices)"}
-    out = [obs_quarter("K-002", labels[kind], y, q, v, SAR_MN, url, note=f"GASTAT {name}, table {sheet}")
-           for kind, (sheet, values) in found.items() for (y, q), v in sorted(values.items())]
-    return {"K-002": out}, {"file": name, "file_url": url, "tables": {k: s for k, (s, _) in found.items()}}
+    out = [obs_quarter("K-002", labels[kind], y, q, v, SAR_MN, url,
+                       "Preliminary" if (y, q) in preliminary else "Reported", f"GASTAT {name}, table {sheet}")
+           for kind, (sheet, values, preliminary) in found.items() for (y, q), v in sorted(values.items())]
+    return {"K-002": out}, {"file": name, "file_url": url, "tables": {k: v[0] for k, v in found.items()}}
 
 
 def job_gastat_national_accounts():
@@ -1917,8 +1939,9 @@ GASTAT_API_PROBES = (
 )
 
 
-def save_raw(target: Path) -> int:
-    """Download the newest source file of every file-based job into `target` (log in log.txt)."""
+def save_raw(target: Path, only: str | None = None) -> int:
+    """Download the newest source file of every file-based job into `target` (log in log.txt).
+    `only`: a regular expression on the file names to limit the download."""
     target.mkdir(parents=True, exist_ok=True)
     log: list[str] = []
 
@@ -1975,7 +1998,11 @@ def save_raw(target: Path) -> int:
         "mof_quarterly_2026.xlsx": lambda: fetch(mof_latest_workbook(2026, mof_page_2026())[2],
                                                  timeout=(20, 240)).content,
         "mof_quarterly_2026_ar.pdf": mof_pdf,
+        "mof_general_budget_2026.html": lambda: fetch("https://www.mof.gov.sa/general-budget-2026").content,
+        "mof_general_budget_2027.html": lambda: fetch("https://www.mof.gov.sa/general-budget-2027").content,
     }
+    if only:
+        producers = {k: v for k, v in producers.items() if re.search(only, k)}
 
     def grab(name: str) -> bool:
         try:
@@ -1996,6 +2023,16 @@ def save_raw(target: Path) -> int:
         _HOST_FAILURES.clear()
         _PAGES.clear()
         failed = [name for name in failed if not grab(name)]
+    for page in sorted(target.glob("mof_general_budget_*.html")):  # the budget statement documents
+        html = unescape(page.read_text(encoding="utf-8", errors="replace"))
+        links = list(dict.fromkeys(h.split("?")[0] for h in re.findall(r"""href=["']([^"']+\.pdf[^"']*)["']""", html,
+                                                                         flags=re.I)))
+        log.append(f"{page.name}: {len(links)} PDF links: " + " ; ".join(unquote(h)[-90:] for h in links[:20]))
+        for n, href in enumerate(links[:8], start=1):
+            name = f"{page.stem}_{n}.pdf"
+            producers[name] = lambda href=href, base=page.stem: fetch(
+                urljoin("https://www.mof.gov.sa/", href), timeout=(20, 240), max_seconds=300).content
+            grab(name)
     (target / "log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
     return len(failed)
 
@@ -2007,12 +2044,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summary", help="write a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
     parser.add_argument("--strict", action="store_true", help="exit 1 if an automated KPI failed")
     parser.add_argument("--save-raw", metavar="DIR", help="download the newest source files into DIR and exit")
+    parser.add_argument("--raw-only", metavar="REGEX", help="with --save-raw: only files whose name matches")
     args = parser.parse_args(argv)
     if args.inspect:
         inspect()
         return 0
     if args.save_raw:
-        save_raw(Path(args.save_raw))
+        save_raw(Path(args.save_raw), args.raw_only)
         return 0
     only = {k.strip().upper() for k in args.only.split(",")} if args.only else None
     reset = {k.strip().upper() for k in args.reset.split(",") if k.strip()}

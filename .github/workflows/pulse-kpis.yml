@@ -17,6 +17,10 @@ on:
         description: "Save the raw source files to the raw-sources branch (parser development)"
         type: boolean
         default: false
+      raw_only:
+        description: "With raw: only files whose name matches this regular expression"
+        type: string
+        default: ""
   push:
     branches: [main]
     paths:
@@ -72,8 +76,9 @@ jobs:
         env:
           PYTHONUTF8: "1"
           GH_TOKEN: ${{ github.token }}
+          RAW_ONLY: ${{ inputs.raw_only }}
         run: |
-          python extract_kpis.py --save-raw raw
+          python extract_kpis.py --save-raw raw ${RAW_ONLY:+--raw-only "$RAW_ONLY"}
           cd raw
           git init -q -b raw-sources
           git add -A
