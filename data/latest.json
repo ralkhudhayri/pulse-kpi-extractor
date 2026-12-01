@@ -320,30 +320,30 @@
    "kpi_name": "Point of Sale (POS)",
    "series": "Transactions (count)",
    "frequency": "Weekly",
-   "period": "2026-11-15/2026-11-21",
-   "value": 241081.0,
+   "period": "2026-11-22/2026-11-28",
+   "value": 257645.0,
    "unit": "thousand transactions",
    "status": "Reported",
    "previous_year_period": null,
    "previous_year_value": null,
    "yoy_growth_pct": null,
-   "observations": 13,
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf"
+   "observations": 14,
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf"
   },
   {
    "kpi_id": "K-018",
    "kpi_name": "Point of Sale (POS)",
    "series": "Transactions (value)",
    "frequency": "Weekly",
-   "period": "2026-11-15/2026-11-21",
-   "value": 13502.22,
+   "period": "2026-11-22/2026-11-28",
+   "value": 15653.673,
    "unit": "SAR million",
    "status": "Reported",
    "previous_year_period": null,
    "previous_year_value": null,
    "yoy_growth_pct": null,
-   "observations": 13,
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf"
+   "observations": 14,
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf"
   },
   {
    "kpi_id": "K-021",

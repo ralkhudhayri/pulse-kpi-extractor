@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-01T17:21:34+03:00",
- "duration_seconds": 105.8,
+ "run_started_at": "2026-12-01T17:52:35+03:00",
+ "duration_seconds": 108.5,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -351,12 +351,12 @@
     "Transactions (count)",
     "Transactions (value)"
    ],
-   "latest_period": "2026-11-15",
+   "latest_period": "2026-11-22",
    "meta": {
     "reports": 10,
     "report_errors": []
    },
-   "stored_observations": 26
+   "stored_observations": 28
   },
   {
    "kpi_id": "K-019",
