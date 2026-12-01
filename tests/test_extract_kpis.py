@@ -204,26 +204,76 @@ class Pos(unittest.TestCase):
 
 
 class Mc(unittest.TestCase):
-    def test_total_crs(self):
-        visual = lambda text: text[::-1]  # noqa: E731 - pdfplumber returns Arabic words in visual order
-        pages = [visual("عدد السجلات التجارية المصدرة") + " 120,000\n" +
-                 visual("إجمالي السجلات التجارية القائمة") + " 1,712,345\n" +
-                 visual("السجلات القائمة للتجارة الإلكترونية") + " 52,259\n"]
-        self.assertEqual(ek.parse_mc_total_crs(pages), 1712345.0)
-        with self.assertRaises(ek.SourceError):
-            ek.parse_mc_total_crs([visual("إجمالي السجلات") + " 1,000,000 2,000,000"])
+    visual = staticmethod(lambda text: text[::-1])  # pdfplumber returns Arabic lines in visual order
 
-    def test_msme_table(self):
-        rows = [["Table 14"], [None, None, "Banks", None, "Total Credit Facilities", None],
-                [None, None, "Total", "Percentage of Total Banks' Credit Facilities", "Total",
-                 "Percentage of Total Credit Facilities"],
-                [2025, "Q4", 340000.0, 9.4, 352000.0, 9.1], [2026, "Q1", 351000.0, 9.6, 363000.5, 9.3],
-                [None, "Q2", 360500.0, 9.8, 372000.0, 9.5]]
-        out = ek.parse_sama_msme(rows, "u")
-        values = {(o.series, o.period): (o.value, o.unit) for o in out}
+    def test_total_crs_full_number(self):
+        v = self.visual
+        pages = [v("عدد السجلات التجارية المصدرة") + " 120,000\n" +
+                 v("إجمالي السجلات التجارية القائمة") + " 1,712,345\n" +
+                 v("السجلات القائمة للتجارة الإلكترونية") + " 52,259\n"]
+        self.assertEqual(ek.parse_mc_total_crs(pages), (1712345.0, "exact"))
+        with self.assertRaises(ek.SourceError):
+            ek.parse_mc_total_crs([v("إجمالي السجلات") + " 1,000,000 2,000,000"])
+
+    def test_total_crs_in_millions(self):
+        # Overview page of the Q3 2026 bulletin (two text columns interleaved; 1،9 = 1.9 with an Arabic comma)
+        lines = ["نظره عامه علي", "نمو السجلات التجاريه", "سجل تجاري قائم في",
+                 "9" + chr(0x60C) + "1 05 سجل تجاري مصدر خلال", "المملكه حتي نهايه الربع",
+                 "مليون الف الربع الثالث 6202", "الثالث 6202", "سجل تجاري قائم نمو السجلات القائمه",
+                 "2.1 للمؤسسات حتي نهايه 01% للمؤسسات خلال 5"]
+        page = "\n".join(self.visual(line) for line in lines)
+        ecommerce = "\n".join(self.visual(line) for line in ["52% 952,25", "سجل تجاري بنهايه الربع",
+                                                             "للتجاره الالكترونيه بنهايه"])
+        self.assertEqual(ek.parse_mc_total_crs([ecommerce, page]), (1900000, "rounded"))
+
+
+class Sama14(unittest.TestCase):
+    def rows(self):
+        n = None
+        q = lambda label, year, banks, fin, total: [label, year, *banks, *fin, *total]  # noqa: E731
+        return [
+            ["القائمة الرئيسية Main List"] + [n] * 15 + ["قائمة الإحصاءات النقدية والمالية Money and Banking"],
+            [],
+            ["Table 14: Credit Facilities Provided To MSMEs"] + [n] * 15 + ["جدول 14: حجم التسهيلات المقدمة"],
+            ["(Million)"] + [n] * 15 + ["(مليون)"],
+            [n, n, "حجم التسهيلات المقدم من القطاع المصرفي", n, n, n, n, "حجم التسهيلات المقدم من قطاع شركات التمويل",
+             n, n, n, n, "إجمالي حجم التسهيلات", n, n, n, n],
+            ["نهاية", n, "Credit Facilities Provided by Banks", n, n, n, n,
+             "Credit Facilities Provided by Finance Companies", n, n, n, n, "Total Credit Facilities", n, n, n, n],
+            ["الفترة", n] + ["متناهية", "صغيرة", "متوسطة", "الإجمالي", "نسبة من إجمالي"] * 3,
+            ["End of", n, "الصغر", n, n, n, "تسهيلات المصارف", "الصغر", n, n, n, "تسهيلات شركات التمويل",
+             "الصغر", n, n, n, "التسهيلات"],
+            ["Period", n, "Micro", "Small", "Medium", "Total", "Percentage of Total", "Micro", "Small", "Medium",
+             "Total", "Percentage of Total Finance", "Micro", "Small", "Medium", "Total", "Percentage of Total"],
+            [n] * 6 + ["Banks' Credit Facilities", n, n, n, n, "Companies' Credit Facilities", n, n, n, n,
+                       "Credit Facilities"],
+            q(2024, n, [39598.2, 113976.5, 179926.5, 333501.2, 0.0937882], [2587.6, 8274.0, 7355.6, 18217.2, 0.1892965],
+              [42185.8, 122250.5, 187282.2, 351718.4, 0.0963049]),
+            q(2025, n, [80073.0, 154418.9, 212155.7, 446647.6, 0.1128559], [3216.5, 9353.4, 9355.9, 21925.8, 0.2036030],
+              [83289.5, 163772.3, 221511.5, 468573.3, 0.1152597]),
+            [],
+            q("Q4", 2025, [80073.0, 154418.9, 212155.7, 446647.6, 0.1128559], [3216.5, 9353.4, 9355.9, 21925.8, 0.2036030],
+              [83289.5, 163772.3, 221511.5, 468573.3, 0.1152597]),
+            q("Q1", 2026, [85547.7, 160364.8, 220746.9, 466659.4, 0.1161251], [3538.0, 9378.3, 9612.1, 22528.4, 0.2041763],
+              [89085.7, 169743.0, 230359.0, 489187.7, 0.1184781]),
+            q("Q2", 2026, [82740.6, 162688.4, 222174.8, 467603.8, 0.1143115], [4018.9, 9557.8, 9618.5, 23195.2, 0.2054665],
+              [86759.6, 172246.2, 231793.3, 490799.1, 0.1167596]),
+            [],
+            ["Note: According to the classification of MSMEs"] + [n] * 15 + ["ملاحظة: التصنيفات أعلاه"],
+        ]
+
+    def test_layout_of_the_bulletin(self):
+        out = ek.parse_sama_msme(self.rows(), "u")
+        values = {(o.series, o.period): (round(o.value, 3), o.unit) for o in out}
         self.assertEqual(values[("Total Credit Facilities | Percentage of Total Credit Facilities", "2026-Q2")],
-                         (9.5, "percent"))
-        self.assertEqual(values[("Banks | Total", "2025-Q4")], (340000.0, "SAR million"))
+                         (11.676, "percent"))
+        self.assertEqual(values[("Credit Facilities Provided by Banks | Percentage of Total Banks' Credit Facilities",
+                                 "2026-Q2")], (11.431, "percent"))
+        self.assertEqual(values[("Credit Facilities Provided by Banks | Total", "2025-Q4")], (446647.6, "SAR million"))
+        self.assertIn(("Credit Facilities Provided by Finance Companies | Percentage of Total Finance Companies' "
+                       "Credit Facilities", "2026-Q1"), values)
+        self.assertEqual(len({o.series for o in out}), 15)
+        self.assertEqual(sorted({o.period for o in out}), ["2025-Q4", "2026-Q1", "2026-Q2"])  # annual rows skipped
 
 
 class Storage(unittest.TestCase):
@@ -267,6 +317,30 @@ class Storage(unittest.TestCase):
                                   ek.obs_month("K-005", "T", 2026, 9, 110, "SAR million", "u")])
         self.assertAlmostEqual(latest[0]["yoy_growth_pct"], 10.0)
         self.assertIn("K-005", ek.markdown_summary(report))
+
+    def test_second_attempt_after_network_error(self):
+        calls = {"n": 0}
+
+        def flaky():
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise ek.SourceError("Network error for https://example: ReadTimeout")
+            return {"K-013": [ek.obs_month("K-013", "Building permits issued", 2026, 9, 1200, "permits", "u")]}, {}
+
+        orig, pause = ek.JOBS, ek.RETRY_PAUSE_SECONDS
+        ek.JOBS = [ek.Job("flaky", ("K-013",), flaky),
+                   ek.Job("blocked", ("K-015",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 403")))]
+        ek.RETRY_PAUSE_SECONDS = 0
+        try:
+            report = ek.run(None, set())
+        finally:
+            ek.JOBS, ek.RETRY_PAUSE_SECONDS = orig, pause
+        rows = {r["kpi_id"]: r for r in report["results"]}
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(rows["K-013"]["status"], "ok")
+        self.assertEqual(rows["K-013"]["attempts"], 2)
+        self.assertEqual(rows["K-015"]["status"], "failed")  # HTTP 403 is not retried
+        self.assertNotIn("attempts", rows["K-015"])
 
 
 if __name__ == "__main__":

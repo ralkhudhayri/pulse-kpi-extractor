@@ -5,8 +5,16 @@ on:
     - cron: "47 12 * * *"   # daily 15:47 Riyadh, after the TASI close
   workflow_dispatch:
     inputs:
+      extract:
+        description: "Run the KPI extraction"
+        type: boolean
+        default: true
       inspect:
         description: "Also dump source-file structures to debug/"
+        type: boolean
+        default: false
+      raw:
+        description: "Save the raw source files to the raw-sources branch (parser development)"
         type: boolean
         default: false
   push:
@@ -46,6 +54,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Extract KPIs
+        if: github.event_name != 'workflow_dispatch' || inputs.extract
         env:
           PYTHONUTF8: "1"
         run: python extract_kpis.py --summary "$GITHUB_STEP_SUMMARY"
@@ -56,6 +65,21 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python extract_kpis.py --inspect
+
+      - name: Save raw source files (raw-sources branch)
+        if: github.event_name == 'workflow_dispatch' && inputs.raw
+        continue-on-error: true
+        env:
+          PYTHONUTF8: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python extract_kpis.py --save-raw raw
+          cd raw
+          git init -q -b raw-sources
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Raw source files $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" raw-sources
 
       - name: Commit data
         if: always()
@@ -72,6 +96,7 @@ jobs:
           fi
 
       - name: Fail if an automated KPI failed
+        if: github.event_name != 'workflow_dispatch' || inputs.extract
         run: |
           python - <<'PY'
           import json, sys

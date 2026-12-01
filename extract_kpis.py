@@ -1153,72 +1153,100 @@ def job_sama_pos():
     return {"K-018": sorted(out.values(), key=lambda o: (o.series, o.period_start))}, meta
 
 
-def _english(text: str) -> str:
+def _latin(text: str) -> str:
+    """The English part of a bilingual header cell ('' when it has no Latin letters)."""
     latin = " ".join(re.sub(r"[^\x20-\x7E]+", " ", text).split())
-    return latin if re.search(r"[A-Za-z]", latin) else " ".join(text.split())
+    return latin if re.search(r"[A-Za-z]", latin) else ""
 
 
 def parse_sama_msme(rows: list[list], url: str) -> list[Obs]:
-    """Bulletin table 14: credit facilities to MSMEs by banks and finance companies (quarterly, SAR million / %)."""
-    def period(row, year):
-        for cell in row[:3]:
+    """Bulletin table 14: credit facilities to micro, small and medium enterprises from banks, from finance
+    companies and in total (SAR million), each with its share of that sector's total credit (a fraction in
+    the file, stored as percent). Layout: a group header row over merged cells, Arabic and English column
+    headers, an annual block (end-of-year values, equal to Q4) and then quarterly rows ('Q1' | 2018 | ...)."""
+    def is_value(cell) -> bool:
+        return isinstance(cell, (int, float)) and not isinstance(cell, bool)
+
+    def quarter_of(row, year):
+        cells = [row[i] if i < len(row) else None for i in range(2)]
+        for cell in cells:
             if isinstance(cell, (datetime, date)):
                 return (cell.year, (cell.month - 1) // 3 + 1), cell.year
-        text = " ".join(str(c).strip() for c in row[:3] if c is not None and str(c).strip()).translate(_DIGITS)
+        text = " ".join(str(c).strip() for c in cells if c is not None and str(c).strip()).translate(_DIGITS)
         q = quarter_in_text(text)
         if q:
             return q, q[0]
-        y = re.match(r"((?:19|20)\d{2})\b", text)
-        year = int(y.group(1)) if y else year
+        ym = re.search(r"\b((?:19|20)\d{2})\b", text)
+        year = int(ym.group(1)) if ym else year
         qm = re.search(r"\bQ\s*([1-4])\b|(first|second|third|fourth|الأول|الاول|الثاني|الثالث|الرابع)", text, re.I)
         if qm and year:
             return (year, int(qm.group(1)) if qm.group(1) else QUARTER_WORDS[qm.group(2).casefold()]), year
         return None, year
 
-    first_data, year = None, None
-    for index, row in enumerate(rows):
-        p, year = period(row, year)
-        if p and any(isinstance(c, (int, float)) and not isinstance(c, bool) for c in row[2:]):
-            first_data = index
-            break
-    if first_data is None:
-        raise SourceError("SAMA table 14: no quarterly rows found")
-    header = rows[max(0, first_data - 8):first_data]
-    width = max(len(r) for r in rows[first_data:first_data + 40])
-    first_value = next(i for i, c in enumerate(rows[first_data])
-                       if i >= 1 and isinstance(c, (int, float)) and not isinstance(c, bool))
-    filled = []
-    for hrow in header:  # group headers span merged cells: carry them right; skip title/unit rows
-        cells = [hrow[i] if i < len(hrow) else None for i in range(width)]
-        if not any(c is not None and str(c).strip() for c in cells[first_value:]):
+    data_start = next((i for i, r in enumerate(rows) if sum(is_value(c) for c in r[1:]) >= 3), None)
+    if data_start is None:
+        raise SourceError("SAMA table 14: no data rows found")
+    body = rows[data_start:]
+    width = max(len(r) for r in body[:80])
+
+    def numbers_in(col: int) -> list[float]:
+        return [float(r[col]) for r in body[:80] if col < len(r) and is_value(r[col])]
+
+    value_cols = [i for i in range(1, width) if len(numbers_in(i)) >= 3
+                  and not all(v.is_integer() and 1990 <= v <= 2100 for v in numbers_in(i))]  # not the year column
+    if not value_cols:
+        raise SourceError("SAMA table 14: no value columns found")
+
+    def text_at(row, col: int) -> str:
+        cell = row[col] if col < len(row) else None
+        return "" if cell is None or is_value(cell) else " ".join(str(cell).split())
+
+    header_rows = []
+    for row in rows[max(0, data_start - 12):data_start]:
+        cols = {i: text_at(row, i) for i in value_cols if text_at(row, i)}
+        if not cols or set(cols) == {value_cols[-1]}:  # empty, or a title/unit mirrored in the last column
             continue
-        line, last = [""] * width, ""
-        for i in range(first_value, width):
-            if cells[i] is not None and str(cells[i]).strip():
-                last = _english(str(cells[i]))
-            line[i] = last
-        filled.append(line)
-    labels = {}
-    for i in range(width):
-        parts = []
-        for line in filled:
-            if line[i] and line[i] not in parts:
-                parts.append(line[i])
-        labels[i] = " | ".join(parts)
+        if len(cols) <= 2 and any(re.search(r"table\s*\d|جدول|million|مليون", t, re.I) for t in cols.values()):
+            continue
+        header_rows.append(cols)
+    dense = next((k for k, cols in enumerate(header_rows) if len(cols) >= 0.6 * len(value_cols)), None)
+    if dense is None:
+        raise SourceError("SAMA table 14: column headers not found")
+    group_rows, column_rows = header_rows[:dense], header_rows[dense:]
+
+    labels: dict[int, str] = {}
+    for i in value_cols:
+        groups = []
+        for cols in group_rows:  # group names span merged cells: the nearest name to the left
+            current = ""
+            for j in value_cols:
+                if j > i:
+                    break
+                current = cols.get(j, current)
+            groups.append(current)
+        names = [cols.get(i, "") for cols in column_rows]  # continuation lines of one header
+        group = next((g for g in map(_latin, groups) if g), "") or next((g for g in groups if g), "")
+        name = " ".join(filter(None, map(_latin, names))) or " ".join(filter(None, names))
+        labels[i] = f"{group} | {name}" if group and name else (name or group)
+
+    share_cols = {i for i in value_cols if re.search(r"percent|%|نسبة", labels[i], re.I)}
+    fractions = {i for i in share_cols if all(abs(v) <= 1.5 for v in numbers_in(i))}
     out, year = [], None
-    for row in rows[first_data:]:
-        p, year = period(row, year)
+    for row in body:
+        p, year = quarter_of(row, year)
         if not p:
-            continue
-        for i, cell in enumerate(row):
-            if i < 1 or isinstance(cell, bool) or not isinstance(cell, (int, float)):
+            continue  # annual (end-of-year) rows repeat Q4; notes
+        status = "Preliminary" if any("*" in str(c) for c in row[:2] if c is not None) else "Reported"
+        for i in value_cols:
+            cell = row[i] if i < len(row) else None
+            if not is_value(cell) or not labels[i]:
                 continue
-            label = labels.get(i, "")
-            if not label or re.search(r"\byear\b|quarter|period|السنة|الربع|الفترة", label, re.I):
-                continue
-            unit = "percent" if re.search(r"%|percent|نسبة", label, re.I) else SAR_MN
-            out.append(obs_quarter("K-026", label, p[0], p[1], float(cell), unit, url,
-                                   note="SAMA Monthly Statistical Bulletin, table 14 (MSME credit facilities)."))
+            if i in share_cols:
+                value, unit = float(cell) * (100 if i in fractions else 1), "percent"
+            else:
+                value, unit = float(cell), SAR_MN
+            out.append(obs_quarter("K-026", labels[i], p[0], p[1], value, unit, url, status,
+                                   "SAMA Monthly Statistical Bulletin, table 14 (credit facilities to MSMEs)."))
     return out
 
 
@@ -1232,8 +1260,11 @@ def job_sama_msme():
         out = parse_sama_msme(sheet_rows(wb, sheet), url)
     finally:
         wb.close()
-    if not any(o.unit == "percent" for o in out):
+    shares = [o for o in out if o.unit == "percent"]
+    if not shares:
         raise SourceError("SAMA table 14: no percentage-share series found (see debug/)")
+    if not all(0 <= o.value <= 100 for o in shares):
+        raise SourceError("SAMA table 14: a share is outside 0-100% (layout changed? see debug/)")
     return {"K-026": out}, {"file_url": url}
 
 
@@ -1380,6 +1411,9 @@ def _ar(text: str) -> str:
     return text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ة", "ه").replace("ى", "ي")
 
 
+ARABIC_COMMA = chr(0x60C)  # the bulletin writes decimals with it: 1،9 = 1.9
+
+
 def ar_lines(page: str) -> list[tuple[str, list[float]]]:
     """pdfplumber returns Arabic in visual order with presentation forms: reverse, then NFKC.
     Digits are already in reading order, so numbers are taken from the original line."""
@@ -1387,34 +1421,50 @@ def ar_lines(page: str) -> list[tuple[str, list[float]]]:
     out = []
     for line in page.splitlines():
         words = _ar(unicodedata.normalize("NFKC", line[::-1]))
-        numbers = [num(n) for n in re.findall(r"\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?", line.translate(_DIGITS))]
+        digits = re.sub(r"(?<=\d)" + ARABIC_COMMA + r"(?=\d)", ".", line.translate(_DIGITS))
+        numbers = [num(n) for n in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?", digits)]
         out.append((words, [n for n in numbers if n is not None]))
     return out
 
 
-def parse_mc_total_crs(pages: list[str]) -> float:
-    """Total (active) commercial registrations: a number of a million or more next to a CR label,
-    outside the e-commerce section."""
-    candidates = set()
+ACTIVE_CRS = "سجل تجاري قائم في"  # "commercial registrations active in [the Kingdom]" (normalised by _ar)
+
+
+def parse_mc_total_crs(pages: list[str]) -> tuple[float, str]:
+    """Total active commercial registrations. Recent bulletins state it on the overview page in millions with
+    one decimal ('1.9 million registrations active in the Kingdom until the end of Q3 2026'); a full number of
+    a million or more next to a registrations label is used when a bulletin prints one."""
+    exact, millions = set(), set()
     for page in pages:
         lines = ar_lines(page)
         for i, (words, _) in enumerate(lines):
             if "سجل" not in words or "الكترون" in words:
                 continue
             for other, numbers in lines[max(0, i - 2):i + 3]:
-                if "الكترون" not in other:  # e-commerce CRs are reported separately
-                    candidates.update(n for n in numbers if n >= 1_000_000)
-    if len(candidates) != 1:
-        raise SourceError(f"K-035: total CRs not identified unambiguously (candidates: {sorted(candidates)[:6]})")
-    return candidates.pop()
+                if "الكترون" not in other:  # e-commerce registrations are reported separately
+                    exact.update(n for n in numbers if n >= 1_000_000)
+            if ACTIVE_CRS in words:
+                window = lines[i:i + 4]
+                if any("مليون" in w for w, _ in window):
+                    millions.update(n for _, numbers in window for n in numbers
+                                    if 0 < n < 100 and not float(n).is_integer())
+    if len(exact) == 1:
+        return exact.pop(), "exact"
+    if not exact and len(millions) == 1:
+        return round(millions.pop() * 1_000_000), "rounded"
+    raise SourceError("K-035: total active registrations not identified unambiguously "
+                      f"(full numbers: {sorted(exact)[:6]}, millions: {sorted(millions)[:6]})")
 
 
 def job_mc():
     (year, quarter), name, url = mc_latest_bulletin()
     pages = pdf_text_pages(fetch(url, timeout=(20, 240)).content)
-    value = parse_mc_total_crs(pages)
-    return {"K-035": [obs_quarter("K-035", "Total commercial registrations", year, quarter, value, "registrations",
-                                  url, note=f"Ministry of Commerce quarterly bulletin {name}")]}, {"file": name}
+    value, precision = parse_mc_total_crs(pages)
+    note = f"Ministry of Commerce quarterly bulletin {name}"
+    if precision == "rounded":
+        note += "; published rounded to 0.1 million"
+    return {"K-035": [obs_quarter("K-035", "Total active commercial registrations", year, quarter, value,
+                                  "registrations", url, note=note)]}, {"file": name, "precision": precision}
 
 
 # --------------------------------------------------------------------------------------
@@ -1620,54 +1670,92 @@ def write_outputs(observations: list[Obs], report: dict) -> None:
 # --------------------------------------------------------------------------------------
 # Run
 # --------------------------------------------------------------------------------------
+RETRY_PAUSE_SECONDS = 120
+TRANSIENT_ERROR = re.compile(r"Network error|timed out|HTTP 5\d\d|Download exceeded|Skipped: ", re.I)
+
+
 def run(only: set[str] | None, reset: set[str]) -> dict:
+    """Run every job, retry the ones that failed on a network problem once after a pause,
+    merge with the stored history and write all outputs."""
     started = time.time()
     history = load_history()
-    fresh: dict[str, list[Obs]] = {}
-    replace: set[tuple[str, str]] = set()  # (kpi, series) fully re-read from a full-history source
-    results: dict[str, dict] = {}
-    for job in JOBS:
-        if only and not (set(job.kpis) & only):
-            continue
+    selected = [job for job in JOBS if not only or set(job.kpis) & only]
+    outcomes: dict[str, dict[str, dict]] = {}  # kpi -> job name -> outcome of the job's latest attempt
+    produced_by: dict[str, dict] = {}  # job name -> {kpi: [Obs]} of its successful attempt
+
+    def wanted(kpi_id: str) -> bool:
+        return not only or kpi_id in only
+
+    def execute(job: Job, attempt: int) -> bool:
+        """Run one job; returns True when it failed on a transient network problem."""
         t0 = time.time()
-        print(f"[{datetime.now(RIYADH):%H:%M:%S}] {job.name} ...", flush=True)
+        label = " (second attempt)" if attempt > 1 else ""
+        print(f"[{datetime.now(RIYADH):%H:%M:%S}] {job.name}{label} ...", flush=True)
         try:
             produced, meta = job.run()
-            for kpi_id, items in produced.items():
-                if only and kpi_id not in only:
-                    continue
-                if not items:
-                    continue
-                fresh.setdefault(kpi_id, []).extend(items)
-                series = sorted({o.series for o in items})
-                if not job.merge:
-                    replace.update((kpi_id, s) for s in series)
-                latest = max(items, key=lambda o: (o.period_start, o.period))
-                entry = results.setdefault(kpi_id, {"status": "ok", "jobs": [], "observations": 0, "series": []})
-                entry["jobs"].append(job.name)
-                entry["observations"] += len(items)
-                entry["series"] = sorted(set(entry["series"]) | set(series))
-                entry["latest_period"] = max(entry.get("latest_period") or "", latest.period_start)
-                entry.setdefault("meta", {}).update(meta)
-            for kpi_id in job.kpis:
-                if kpi_id not in produced and kpi_id not in results and (not only or kpi_id in only):
-                    results[kpi_id] = {"status": "pending", "jobs": [job.name],
-                                       "message": "Source read, but this KPI's figure was not found (see debug/)."}
-            print(f"    ok in {time.time() - t0:.1f}s: " + ", ".join(
-                f"{k}={len(v)}" for k, v in produced.items()), flush=True)
         except Exception as error:  # noqa: BLE001 - one source must not stop the others
             message = f"{type(error).__name__}: {error}"
             print(f"    FAILED in {time.time() - t0:.1f}s: {message}", flush=True)
             if not isinstance(error, SourceError):
                 traceback.print_exc()
-            for kpi_id in job.kpis:
-                if only and kpi_id not in only:
-                    continue
-                entry = results.get(kpi_id)
-                if entry and entry["status"] == "ok":
-                    entry.setdefault("warnings", []).append(f"{job.name}: {message}")
-                else:
-                    results[kpi_id] = {"status": "failed", "jobs": [job.name], "message": message}
+            for kpi_id in filter(wanted, job.kpis):
+                outcomes.setdefault(kpi_id, {})[job.name] = {"status": "failed", "message": message,
+                                                             "attempts": attempt}
+            return isinstance(error, SourceError) and bool(TRANSIENT_ERROR.search(message))
+        produced = {k: v for k, v in produced.items() if wanted(k) and v}
+        produced_by[job.name] = produced
+        for kpi_id in filter(wanted, job.kpis):
+            items = produced.get(kpi_id)
+            if not items:
+                outcomes.setdefault(kpi_id, {})[job.name] = {
+                    "status": "pending", "message": "Source read, but this KPI's figure was not found (see debug/)."}
+                continue
+            latest = max(items, key=lambda o: (o.period_start, o.period))
+            outcomes.setdefault(kpi_id, {})[job.name] = {
+                "status": "ok", "observations": len(items), "series": sorted({o.series for o in items}),
+                "latest_period": latest.period_start, "meta": meta, "attempts": attempt}
+        print(f"    ok in {time.time() - t0:.1f}s: " + ", ".join(f"{k}={len(v)}" for k, v in produced.items()),
+              flush=True)
+        return False
+
+    retry = [job for job in selected if execute(job, 1)]
+    if retry:
+        print(f"Network problems with {len(retry)} job(s); second attempt in {RETRY_PAUSE_SECONDS} s ...", flush=True)
+        time.sleep(RETRY_PAUSE_SECONDS)
+        _HOST_FAILURES.clear()
+        _PAGES.clear()
+        for job in retry:
+            execute(job, 2)
+
+    fresh: dict[str, list[Obs]] = {}
+    replace: set[tuple[str, str]] = set()  # (kpi, series) fully re-read from a full-history source
+    for job in selected:
+        for kpi_id, items in produced_by.get(job.name, {}).items():
+            fresh.setdefault(kpi_id, []).extend(items)
+            if not job.merge:
+                replace.update((kpi_id, o.series) for o in items)
+
+    results: dict[str, dict] = {}
+    for kpi_id, by_job in outcomes.items():
+        ok = {name: o for name, o in by_job.items() if o["status"] == "ok"}
+        problems = [f"{name}: {o['message']}" for name, o in by_job.items() if o["status"] != "ok"]
+        if ok:
+            entry = {"status": "ok", "jobs": list(ok), "observations": sum(o["observations"] for o in ok.values()),
+                     "series": sorted({s for o in ok.values() for s in o["series"]}),
+                     "latest_period": max(o["latest_period"] for o in ok.values()), "meta": {}}
+            for o in ok.values():
+                entry["meta"].update(o["meta"])
+            if any(o.get("attempts", 1) > 1 for o in ok.values()):
+                entry["attempts"] = 2
+            if problems:
+                entry["warnings"] = problems
+        else:
+            last_name, last = list(by_job.items())[-1]
+            status = "pending" if any(o["status"] == "pending" for o in by_job.values()) else "failed"
+            entry = {"status": status, "jobs": list(by_job), "message": last["message"]}
+            if last.get("attempts", 1) > 1:
+                entry["attempts"] = last["attempts"]
+        results[kpi_id] = entry
 
     reset_done = {k for k in reset if k in fresh}  # only drop history when fresh data arrived
     by_key = {o.key(): o for o in history
@@ -1819,6 +1907,98 @@ def inspect() -> None:
     save("k036_mof_budget_sources", mof_budget)
 
 
+
+# --------------------------------------------------------------------------------------
+# Raw mode: save the source files themselves (parser development and regression tests)
+# --------------------------------------------------------------------------------------
+GASTAT_API_PROBES = (
+    "/o/headless-delivery/v1.0/document-folders/2435267/documents?search=GDP&sort=dateCreated:desc&pageSize=5",
+    "/o/headless-delivery/v1.0/sites/20117/documents?search=GDP&sort=dateCreated:desc&pageSize=5&flatten=true",
+)
+
+
+def save_raw(target: Path) -> int:
+    """Download the newest source file of every file-based job into `target` (log in log.txt)."""
+    target.mkdir(parents=True, exist_ok=True)
+    log: list[str] = []
+
+    def gastat_xlsx(category, lang, include, exclude, period):
+        _, docs, _ = gastat_documents(category, lang)
+        _, name, url = newest_doc(docs, include=include, exclude=exclude, ext=".xlsx", period=period)
+        return fetch(url).content
+
+    year_of = lambda n: (int(m.group(1)),) if (m := re.search(r"(20\d{2})", n)) else None  # noqa: E731
+
+    def bci():
+        _, docs, html = gastat_documents(1340144, "en")
+        return fetch(_bci_workbook_url(html, docs)[1]).content
+
+    def api_probe():
+        parts = []
+        for path in GASTAT_API_PROBES:
+            try:
+                r = SESSION.get(GASTAT + path, timeout=(20, 60), verify=VERIFY,
+                                headers={"Accept": "application/json"})
+                parts.append(f"== {path}\nHTTP {r.status_code} {r.headers.get('content-type')}\n{r.text[:4000]}")
+            except requests.RequestException as error:
+                parts.append(f"== {path}\n{type(error).__name__}: {error}")
+        return "\n\n".join(parts).encode("utf-8")
+
+    def mof_page_2026():
+        pages = mof_year_pages(2026)
+        return pages[max(pages)]
+
+    def mof_pdf():
+        page = mof_page_2026()
+        html = unescape(fetch(page).text)
+        pdfs = [h for h in re.findall(r"""href=["']([^"']+\.pdf)[^"']*["']""", html, flags=re.I)
+                if "info" not in h.lower()]
+        if not pdfs:
+            raise SourceError("no PDF link on the MoF 2026 page")
+        return fetch(urljoin(page, pdfs[-1]), timeout=(20, 240)).content
+
+    producers: dict[str, Callable[[], bytes]] = {
+        "gastat_tab_120038_en.html": lambda: gastat_documents(120038, "en")[2].encode("utf-8"),
+        "gastat_gdp_quarterly.xlsx": lambda: gastat_xlsx(120038, "en", r"GDP", r"flash", quarter_in_text),
+        "gastat_national_accounts.xlsx": lambda: gastat_xlsx(120038, "en", r"Annual[\s_]*National[\s_]*Accounts",
+                                                             None, year_of),
+        "gastat_bci.xlsx": bci,
+        "gastat_itr.xlsx": lambda: gastat_xlsx(123481, "ar", r"^ITR", r"non", month_in_name),
+        "gastat_sts.xlsx": lambda: gastat_xlsx(123342, "ar", r"^STS", None, month_in_name),
+        "gastat_sbs.xlsx": lambda: gastat_xlsx(123038, "en", r"Structural\s+Business\s+Statistics", None, year_of),
+        "gastat_api_probe.txt": api_probe,
+        "sama_bulletin.xlsx": lambda: sama_bulletin()[1],
+        "mc_bulletin.pdf": lambda: fetch(mc_latest_bulletin()[2], timeout=(20, 240)).content,
+        "mof_budget_ar.html": lambda: fetch("https://www.mof.gov.sa/ar/budget").content,
+        "mof_budget_en.html": lambda: fetch("https://www.mof.gov.sa/en/budget").content,
+        "mof_bpr_2026_ar.html": lambda: fetch(mof_page_2026()).content,
+        "mof_quarterly_2026.xlsx": lambda: fetch(mof_latest_workbook(2026, mof_page_2026())[2],
+                                                 timeout=(20, 240)).content,
+        "mof_quarterly_2026_ar.pdf": mof_pdf,
+    }
+
+    def grab(name: str) -> bool:
+        try:
+            content = producers[name]()
+        except Exception as error:  # noqa: BLE001
+            log.append(f"ERROR {name}: {type(error).__name__}: {error}")
+            print(log[-1], flush=True)
+            return False
+        (target / name).write_bytes(content)
+        log.append(f"OK {name} ({len(content):,} bytes)")
+        print(log[-1], flush=True)
+        return True
+
+    failed = [name for name in producers if not grab(name)]
+    if failed:
+        print(f"Second attempt for {len(failed)} file(s) in 60 s ...", flush=True)
+        time.sleep(60)
+        _HOST_FAILURES.clear()
+        _PAGES.clear()
+        failed = [name for name in failed if not grab(name)]
+    (target / "log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
+    return len(failed)
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--only", help="comma-separated KPI ids (e.g. K-005,K-017)")
@@ -1826,9 +2006,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--inspect", action="store_true", help="dump source structures to ./debug and exit")
     parser.add_argument("--summary", help="write a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
     parser.add_argument("--strict", action="store_true", help="exit 1 if an automated KPI failed")
+    parser.add_argument("--save-raw", metavar="DIR", help="download the newest source files into DIR and exit")
     args = parser.parse_args(argv)
     if args.inspect:
         inspect()
+        return 0
+    if args.save_raw:
+        save_raw(Path(args.save_raw))
         return 0
     only = {k.strip().upper() for k in args.only.split(",")} if args.only else None
     reset = {k.strip().upper() for k in args.reset.split(",") if k.strip()}
