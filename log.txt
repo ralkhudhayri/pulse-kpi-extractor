@@ -1,0 +1,12 @@
+OK mof_general_budget_2026.html (752,680 bytes)
+OK mof_general_budget_2027.html (732,625 bytes)
+mof_general_budget_2026.html: 4 PDF links: /documents/d/group-328541/citizen-bud-2026-f-ind-pdf-1 ; /documents/d/group-328541/bud-ar-2026-final-pdf ; /documents/d/group-328541/citizen-bud-2026-f-ind-pdf ; /documents/d/group-328541/-2026-pdf
+OK mof_general_budget_2026_1.pdf (9,322,716 bytes)
+OK mof_general_budget_2026_2.pdf (3,902,631 bytes)
+OK mof_general_budget_2026_3.pdf (9,322,716 bytes)
+OK mof_general_budget_2026_4.pdf (4,528,307 bytes)
+mof_general_budget_2027.html: 4 PDF links: /documents/d/group-328541/citizen-bud-2026-f-ind-pdf-1 ; /documents/d/group-328541/bud-2027-ar-final ; gov.sa/documents/328541/626871/citizen+BUD+2027+F.pdf/e86721a8-32a3-805d-8ef6-00880a3a86dd ; https://www.mof.gov.sa/documents/d/group-328541/pre-budget-statement-for-ar-fy-2027
+OK mof_general_budget_2027_1.pdf (9,322,716 bytes)
+OK mof_general_budget_2027_2.pdf (3,569,653 bytes)
+OK mof_general_budget_2027_3.pdf (22,257,903 bytes)
+OK mof_general_budget_2027_4.pdf (2,384,373 bytes)
