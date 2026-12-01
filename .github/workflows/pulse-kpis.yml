@@ -1,0 +1,84 @@
+name: PULSE KPI extraction
+
+on:
+  schedule:
+    - cron: "47 12 * * *"   # daily 15:47 Riyadh, after the TASI close
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: "Also dump source-file structures to debug/"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "extract_kpis.py"
+      - "requirements.txt"
+      - "certs/**"
+      - "tests/**"
+      - ".github/workflows/pulse-kpis.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pulse-kpi-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Unit tests (offline)
+        run: python -m unittest discover -s tests -v
+
+      - name: Extract KPIs
+        env:
+          PYTHONUTF8: "1"
+        run: python extract_kpis.py --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Inspect sources (debug dumps)
+        if: github.event_name == 'push' || inputs.inspect
+        continue-on-error: true
+        env:
+          PYTHONUTF8: "1"
+        run: python extract_kpis.py --inspect
+
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in data debug; do [ -d "$d" ] && git add "$d"; done
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "KPI data update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash || true
+            git push
+          fi
+
+      - name: Fail if an automated KPI failed
+        run: |
+          python - <<'PY'
+          import json, sys
+          report = json.load(open("data/run_report.json"))
+          bad = [r["kpi_id"] for r in report["results"]
+                 if r["status"] in ("failed", "pending") and r["kpi_id"] not in ("K-015",)]
+          print("Failed or pending:", bad or "none")
+          sys.exit(1 if bad else 0)
+          PY
