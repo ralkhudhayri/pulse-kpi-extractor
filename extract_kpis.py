@@ -156,8 +156,8 @@ CATALOG: list[Kpi] = [
     Kpi("K-025", "Operating Surplus Value", "GASTAT", GS_TAB.format("en", 123038), "Excel + PDF (yearly SBS)",
         "Excel: newest Structural Business Statistics workbook, total operating surplus", "Yearly", "automated"),
     Kpi("K-026", "Credit Facilities to SMEs (% Share)", "SAMA", SAMA_SME_REPORT,
-        "Interactive report (ASP.NET) with Excel/PDF export", "Headless browser: export the MSME category",
-        "Quarterly", "automated"),
+        "Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)",
+        "Excel: SAMA Monthly Statistical Bulletin, table 14", "Quarterly", "automated"),
     Kpi("K-027", "Bank Lending to Private Sector", "DataSaudi (SAMA)", "https://datasaudi.sa/ar/#lending-to-the-private-sector",
         "JSON API (DataSaudi)", "API: cube lending_private_sector, Grand Total", "Monthly", "automated",
         "Same series as K-004."),
@@ -785,10 +785,10 @@ def job_gastat_bci():
                 raise SourceError(f"{name}: no date header in sheet {sheet_name}")
             periods = {i: c for i, c in enumerate(rows[header_index]) if isinstance(c, (date, datetime))}
             for row in rows[header_index + 1:]:
-                label = next((c for c in row[:3] if isinstance(c, str) and c.strip()), None)
-                if not label or not re.search(r"confidence", label, re.I):
-                    continue
-                label = " ".join(label.split())
+                label = next((" ".join(c.split()) for c in row[:4]
+                              if isinstance(c, str) and re.search(r"confidence", c, re.I)), None)
+                if not label:
+                    continue  # bilingual workbook: the English label is not always in the first column
                 for i, period in periods.items():
                     value = num(row[i]) if i < len(row) else None
                     if value is None:
@@ -887,65 +887,85 @@ def _sheet_title(rows: list[list], n: int = 6) -> str:
     return " ".join(str(c) for r in rows[:n] for c in r if isinstance(c, str))
 
 
+def _row_label(row, width: int = 4) -> str:
+    """All text cells at the start of a row (tables put item numbers like '2.1-' before the label)."""
+    return " ".join(" ".join(str(c).split()) for c in row[:width] if isinstance(c, str) and c.strip())
+
+
 def job_gastat_gdp_quarterly():
     _, docs, _ = gastat_documents(120038, "en")
     _, name, url = newest_doc(docs, include=r"GDP", exclude=r"flash", ext=".xlsx", period=quarter_in_text)
     wb = load_xlsx(fetch(url).content)
-    candidates = []
+    found: dict[str, tuple[str, dict]] = {}
     try:
         for sheet in wb.sheetnames:
             rows = sheet_rows(wb, sheet)
-            title = _sheet_title(rows).lower()
+            title = _sheet_title(rows, 3).lower()
+            if "expenditure" not in title or "million" not in title or re.search(r"growth|index|deflator", title):
+                continue  # GDP by expenditure in SAR million: nominal (1.7) and real chain-linked (2.17)
+            kind = "real" if re.search(r"\breal\b|chain", title) else "nominal"
             cols = _period_columns(rows)
-            if not cols or any(q is None for _, q in cols.values()):
+            if kind in found or not cols or any(q is None for _, q in cols.values()):
                 continue
             for row in rows:
-                label = next((c for c in row[:4] if isinstance(c, str) and c.strip()), "")
-                if not re.search(r"gross\s+fixed\s+capital\s+formation", label, re.I):
-                    continue
-                values = {cols[i]: num(row[i]) for i in cols if i < len(row) and num(row[i]) is not None}
-                if values:
-                    score = (("current" in title) * 2 + ("expenditure" in title) + ("constant" not in title)
-                             - ("growth" in title or "%" in title) * 3)
-                    candidates.append((score, sheet, title[:120], values))
+                if re.search(r"gross\s+fixed\s+capital\s+formation", _row_label(row), re.I):
+                    values = {cols[i]: num(row[i]) for i in cols if i < len(row) and num(row[i]) is not None}
+                    if values:
+                        found[kind] = (sheet, values)
+                    break
     finally:
         wb.close()
-    if not candidates:
-        raise SourceError(f"{name}: no quarterly 'Gross Fixed Capital Formation' row found (see debug/)")
-    score, sheet, title, values = max(candidates, key=lambda c: (c[0], len(c[3])))
-    out = [obs_quarter("K-002", "GFCF (current prices)", y, q, v, SAR_MN, url,
-                       note=f"GASTAT {name}, sheet {sheet}: {title}")
-           for (y, q), v in sorted(values.items())]
-    return {"K-002": out}, {"file": name, "file_url": url, "sheet": sheet}
+    if "nominal" not in found:
+        raise SourceError(f"{name}: GFCF row not found in the GDP-by-expenditure (SAR million) table (see debug/)")
+    labels = {"nominal": "GFCF (current prices)", "real": "GFCF (real, chain-linked 2023 prices)"}
+    out = [obs_quarter("K-002", labels[kind], y, q, v, SAR_MN, url, note=f"GASTAT {name}, table {sheet}")
+           for kind, (sheet, values) in found.items() for (y, q), v in sorted(values.items())]
+    return {"K-002": out}, {"file": name, "file_url": url, "tables": {k: s for k, (s, _) in found.items()}}
 
 
 def job_gastat_national_accounts():
+    """Savings rates calculated from the national-accounts aggregates table (GDP, final consumption, gross saving)."""
     _, docs, _ = gastat_documents(120038, "en")
     year_of = lambda n: (int(m.group(1)),) if (m := re.search(r"(20\d{2})", n)) else None  # noqa: E731
     _, name, url = newest_doc(docs, include=r"Annual[\s_]*National[\s_]*Accounts", exclude=None, ext=".xlsx",
                               period=year_of)
     wb = load_xlsx(fetch(url).content)
-    found = []
+    patterns = (("gdp", r"gross domestic product"), ("fce", r"final consumption( expenditure)?"),
+                ("gs", r"gross saving"))
     try:
         for sheet in wb.sheetnames:
             rows = sheet_rows(wb, sheet)
-            cols = _period_columns(rows)
-            if not cols:
-                continue
+            lines: dict[str, list] = {}
             for row in rows:
-                label = next((c for c in row[:4] if isinstance(c, str) and c.strip()), "")
-                if re.search(r"saving", label, re.I) and re.search(r"rate|ratio|%|percent", label + _sheet_title(rows), re.I):
-                    values = {cols[i][0]: num(row[i]) for i in cols if i < len(row) and num(row[i]) is not None}
-                    if values:
-                        found.append((sheet, " ".join(label.split()), values))
+                label = norm(re.sub(r"^\W*\d+\s*-\s*", "", _row_label(row)))
+                for key, pattern in patterns:
+                    if key not in lines and re.fullmatch(pattern, label):
+                        lines[key] = row
+            header = next((r for r in rows[:12]
+                           if sum(bool(re.fullmatch(r"\s*(19|20)\d{2}\s*\*?\s*", str(c))) for c in r) >= 3), None)
+            if len(lines) < 3 or header is None:
+                continue
+            out = []
+            for i, cell in enumerate(header):
+                m = re.fullmatch(r"\s*((?:19|20)\d{2})\s*(\*?)\s*", str(cell))
+                gdp = num(at(lines["gdp"], i)) if m else None
+                if not gdp:
+                    continue
+                fce, gs = num(at(lines["fce"], i)), num(at(lines["gs"], i))
+                year, status = int(m.group(1)), "Preliminary" if m.group(2) else "Reported"
+                if fce is not None:
+                    out.append(obs_year("K-039", "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+                                        year, (gdp - fce) / gdp * 100, "percent", url, status,
+                                        f"Calculated from GASTAT {name}, table {sheet}: (GDP - final consumption) / GDP."))
+                if gs is not None:
+                    out.append(obs_year("K-039", "Gross saving rate (gross saving, % of GDP)", year, gs / gdp * 100,
+                                        "percent", url, status,
+                                        f"Calculated from GASTAT {name}, table {sheet}: gross saving / GDP."))
+            if out:
+                return {"K-039": out}, {"file": name, "file_url": url, "sheet": sheet}
     finally:
         wb.close()
-    if not found:
-        raise SourceError(f"{name}: no savings-rate row found (see debug/)")
-    sheet, label, values = found[0]
-    out = [obs_year("K-039", label, y, v, "percent", url, note=f"GASTAT {name}, sheet {sheet}")
-           for y, v in sorted(values.items())]
-    return {"K-039": out}, {"file": name, "file_url": url, "sheet": sheet}
+    raise SourceError(f"{name}: no table with GDP, final consumption and gross saving (see debug/)")
 
 
 # --------------------------------------------------------------------------------------
@@ -969,9 +989,20 @@ def sama_bulletin_url() -> str:
     raise SourceError("No Monthly Statistical Bulletin workbook link found on SAMA pages")
 
 
+_BULLETIN: dict = {}
+
+
+def sama_bulletin() -> tuple[str, bytes]:
+    """Newest Monthly Statistical Bulletin workbook, downloaded once per run (tables 14, 20, 21)."""
+    if "url" not in _BULLETIN:
+        url = sama_bulletin_url()
+        _BULLETIN.update(url=url, content=fetch(url).content)
+    return _BULLETIN["url"], _BULLETIN["content"]
+
+
 def job_sama_bulletin():
-    url = sama_bulletin_url()
-    wb = load_xlsx(fetch(url).content)
+    url, content = sama_bulletin()
+    wb = load_xlsx(content)
     tables = {"20": "LCs settled and bills received", "21": "New LCs opened"}
     out = []
     try:
@@ -1122,116 +1153,88 @@ def job_sama_pos():
     return {"K-018": sorted(out.values(), key=lambda o: (o.series, o.period_start))}, meta
 
 
-def _sme_series_from_table(rows: list[list], url: str) -> list[Obs]:
-    """Parse the exported/displayed MSME table: periods on one axis, series labels on the other."""
-    out = []
-    cols = _period_columns(rows, max_header_rows=12)
-    if cols and all(q for _, q in cols.values()):
-        header_end = 1 + max(h for h in range(min(12, len(rows)))
-                             if any(quarter_in_text(str(c)) for c in rows[h] if c is not None))
-        for row in rows[header_end:]:
-            labels = [" ".join(str(c).split()) for c in row if isinstance(c, str) and c.strip() and not quarter_in_text(c)]
-            if not labels:
-                continue
-            series = " | ".join(labels[:3])
-            for i, (y, q) in cols.items():
-                value = num(row[i]) if i < len(row) else None
-                if value is not None:
-                    unit = "percent" if re.search(r"percent", series, re.I) else SAR_MN
-                    out.append(obs_quarter("K-026", series, y, q, value, unit, url, note="SAMA statistical report (MSME)"))
-        return out
-    # long format: one row per period
-    header = None
-    for i, row in enumerate(rows[:15]):
-        if sum(isinstance(c, str) and bool(c.strip()) for c in row) >= 3:
-            header = i
-    for row in rows[(header or 0) + 1:]:
-        q = next((quarter_in_text(str(c)) for c in row if c is not None and quarter_in_text(str(c))), None)
-        if not q:
+def _english(text: str) -> str:
+    latin = " ".join(re.sub(r"[^\x20-\x7E]+", " ", text).split())
+    return latin if re.search(r"[A-Za-z]", latin) else " ".join(text.split())
+
+
+def parse_sama_msme(rows: list[list], url: str) -> list[Obs]:
+    """Bulletin table 14: credit facilities to MSMEs by banks and finance companies (quarterly, SAR million / %)."""
+    def period(row, year):
+        for cell in row[:3]:
+            if isinstance(cell, (datetime, date)):
+                return (cell.year, (cell.month - 1) // 3 + 1), cell.year
+        text = " ".join(str(c).strip() for c in row[:3] if c is not None and str(c).strip()).translate(_DIGITS)
+        q = quarter_in_text(text)
+        if q:
+            return q, q[0]
+        y = re.match(r"((?:19|20)\d{2})\b", text)
+        year = int(y.group(1)) if y else year
+        qm = re.search(r"\bQ\s*([1-4])\b|(first|second|third|fourth|الأول|الاول|الثاني|الثالث|الرابع)", text, re.I)
+        if qm and year:
+            return (year, int(qm.group(1)) if qm.group(1) else QUARTER_WORDS[qm.group(2).casefold()]), year
+        return None, year
+
+    first_data, year = None, None
+    for index, row in enumerate(rows):
+        p, year = period(row, year)
+        if p and any(isinstance(c, (int, float)) and not isinstance(c, bool) for c in row[2:]):
+            first_data = index
+            break
+    if first_data is None:
+        raise SourceError("SAMA table 14: no quarterly rows found")
+    header = rows[max(0, first_data - 8):first_data]
+    width = max(len(r) for r in rows[first_data:first_data + 40])
+    first_value = next(i for i, c in enumerate(rows[first_data])
+                       if i >= 1 and isinstance(c, (int, float)) and not isinstance(c, bool))
+    filled = []
+    for hrow in header:  # group headers span merged cells: carry them right; skip title/unit rows
+        cells = [hrow[i] if i < len(hrow) else None for i in range(width)]
+        if not any(c is not None and str(c).strip() for c in cells[first_value:]):
+            continue
+        line, last = [""] * width, ""
+        for i in range(first_value, width):
+            if cells[i] is not None and str(cells[i]).strip():
+                last = _english(str(cells[i]))
+            line[i] = last
+        filled.append(line)
+    labels = {}
+    for i in range(width):
+        parts = []
+        for line in filled:
+            if line[i] and line[i] not in parts:
+                parts.append(line[i])
+        labels[i] = " | ".join(parts)
+    out, year = [], None
+    for row in rows[first_data:]:
+        p, year = period(row, year)
+        if not p:
             continue
         for i, cell in enumerate(row):
-            value = num(cell)
-            if value is None or isinstance(cell, str) and quarter_in_text(cell):
+            if i < 1 or isinstance(cell, bool) or not isinstance(cell, (int, float)):
                 continue
-            series = " ".join(str(rows[header][i]).split()) if header is not None and i < len(rows[header]) else f"col{i}"
-            unit = "percent" if re.search(r"percent", series, re.I) else SAR_MN
-            out.append(obs_quarter("K-026", series, q[0], q[1], value, unit, url, note="SAMA statistical report (MSME)"))
+            label = labels.get(i, "")
+            if not label or re.search(r"\byear\b|quarter|period|السنة|الربع|الفترة", label, re.I):
+                continue
+            unit = "percent" if re.search(r"%|percent|نسبة", label, re.I) else SAR_MN
+            out.append(obs_quarter("K-026", label, p[0], p[1], float(cell), unit, url,
+                                   note="SAMA Monthly Statistical Bulletin, table 14 (MSME credit facilities)."))
     return out
 
 
-def _rows_from_any_table(content: bytes) -> list[list]:
-    if content[:2] == b"PK":
-        wb = load_xlsx(content)
-        try:
-            rows = []
-            for sheet in wb.sheetnames:
-                rows.extend(sheet_rows(wb, sheet))
-            return rows
-        finally:
-            wb.close()
-    if content[:4] == b"\xd0\xcf\x11\xe0":
-        import xlrd
-        book = xlrd.open_workbook(file_contents=content)
-        return [book.sheet_by_index(s).row_values(r) for s in range(book.nsheets)
-                for r in range(book.sheet_by_index(s).nrows)]
-    from bs4 import BeautifulSoup
-    soup = BeautifulSoup(content, "lxml")
-    return [[c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])] for tr in soup.find_all("tr")]
-
-
-def sama_sme_export(debug: dict | None = None) -> tuple[bytes, str]:
-    """Drive SAMA's statistical report (Telerik/ASP.NET) and return the exported MSME table."""
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        try:
-            context = browser.new_context(accept_downloads=True, user_agent=UA, locale="en-US")
-            page = context.new_page()
-            page.set_default_timeout(120_000)
-            page.goto(SAMA_SME_REPORT, wait_until="domcontentloaded")
-            page.wait_for_selector(".RadTreeView .rtIn")
-            node = ("//li[contains(@class,'rtLI')][./div//span[contains(@class,'rtText') and "
-                    "normalize-space()='{}']]/div")
-            parent = page.locator("xpath=" + node.format("Monetary and Financial Statistics")).first
-            plus = parent.locator("span.rtPlus")
-            if plus.count():
-                plus.first.click()
-            sme = page.locator("xpath=//li[contains(@class,'rtLI')][./div//span[contains(@class,'rtText') and "
-                               "starts-with(normalize-space(),'Credit Facilities Provided To Micro')]]/div").first
-            sme.wait_for(state="visible")
-            sme.locator("span[class*='rtChk']").first.click()
-            page.locator("input[type=submit][value='Next']:visible").first.click()
-            quarterly = page.locator("input[type=radio][value='Q']").first
-            quarterly.wait_for(state="visible")
-            quarterly.check()
-            page.wait_for_load_state("networkidle")
-            try:
-                with page.expect_download(timeout=120_000) as download_info:
-                    page.locator("input[value='Export (Excel)']").first.click()
-                path = download_info.value.path()
-                content = Path(path).read_bytes()
-                if debug is not None:
-                    debug["download"] = download_info.value.suggested_filename
-                return content, "excel"
-            except Exception as error:  # noqa: BLE001 - fall back to the on-page table
-                if debug is not None:
-                    debug["export_error"] = repr(error)
-                page.locator("input[value='Display']").first.click()
-                page.wait_for_load_state("networkidle")
-                return page.content().encode("utf-8"), "html"
-        finally:
-            browser.close()
-
-
-def job_sama_sme():
-    content, kind = sama_sme_export()
-    rows = _rows_from_any_table(content)
-    out = _sme_series_from_table(rows, SAMA_SME_REPORT)
-    if not out:
-        raise SourceError(f"SAMA MSME report ({kind}) could not be parsed (see debug/)")
+def job_sama_msme():
+    url, content = sama_bulletin()
+    wb = load_xlsx(content)
+    try:
+        sheet = find_sheet(wb, "14")
+        if not sheet:
+            raise SourceError(f"SAMA bulletin has no sheet 14 ({wb.sheetnames[:20]})")
+        out = parse_sama_msme(sheet_rows(wb, sheet), url)
+    finally:
+        wb.close()
     if not any(o.unit == "percent" for o in out):
-        raise SourceError("SAMA MSME report: no percentage-share series found")
-    return {"K-026": out}, {"format": kind}
+        raise SourceError("SAMA table 14: no percentage-share series found (see debug/)")
+    return {"K-026": out}, {"file_url": url}
 
 
 # --------------------------------------------------------------------------------------
@@ -1289,7 +1292,8 @@ def _capex_tables(content: bytes):
 
 
 def parse_mof_capex(content: bytes, url: str) -> list[Obs]:
-    facts: list[Obs] = []
+    """CAPEX by quarter from the sheet for the newest year (workbooks also keep stale template sheets)."""
+    blocks: list[list[Obs]] = []
     for row, rows, index in _capex_tables(content):
         for h in range(index - 1, max(-1, index - 16), -1):
             header = rows[h]
@@ -1307,10 +1311,13 @@ def parse_mof_capex(content: bytes, url: str) -> list[Obs]:
                     block.append(obs_quarter("K-016", "MoF actual", int(ym.group()), quarter, value, SAR_MN, url,
                                              note="MoF quarterly budget performance report, Non-financial assets (CAPEX)."))
             if block:
-                latest_year = max(int(o.period[:4]) for o in block)
-                facts.extend(o for o in block if int(o.period[:4]) == latest_year)
+                blocks.append(block)
             break
-    return facts
+    if not blocks:
+        return []
+    best = max(blocks, key=lambda b: (max(int(o.period[:4]) for o in b), len(b)))
+    latest_year = max(int(o.period[:4]) for o in best)
+    return [o for o in best if int(o.period[:4]) == latest_year]
 
 
 def parse_mof_budget(content: bytes, url: str, year: int) -> list[Obs]:
@@ -1373,17 +1380,30 @@ def _ar(text: str) -> str:
     return text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ة", "ه").replace("ى", "ي")
 
 
+def ar_lines(page: str) -> list[tuple[str, list[float]]]:
+    """pdfplumber returns Arabic in visual order with presentation forms: reverse, then NFKC.
+    Digits are already in reading order, so numbers are taken from the original line."""
+    import unicodedata
+    out = []
+    for line in page.splitlines():
+        words = _ar(unicodedata.normalize("NFKC", line[::-1]))
+        numbers = [num(n) for n in re.findall(r"\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?", line.translate(_DIGITS))]
+        out.append((words, [n for n in numbers if n is not None]))
+    return out
+
+
 def parse_mc_total_crs(pages: list[str]) -> float:
-    """Total commercial registrations: a large number on a line that names the total of CRs."""
+    """Total (active) commercial registrations: a number of a million or more next to a CR label,
+    outside the e-commerce section."""
     candidates = set()
     for page in pages:
-        for line in page.splitlines():
-            for variant in (_ar(line), _ar(line)[::-1]):
-                if "اجمالي" in variant and "السجلات" in variant:
-                    for raw in re.findall(r"\d[\d,٬]{4,}", line.translate(_DIGITS)):
-                        value = num(raw)
-                        if value and value >= 100_000:
-                            candidates.add(value)
+        lines = ar_lines(page)
+        for i, (words, _) in enumerate(lines):
+            if "سجل" not in words or "الكترون" in words:
+                continue
+            for other, numbers in lines[max(0, i - 2):i + 3]:
+                if "الكترون" not in other:  # e-commerce CRs are reported separately
+                    candidates.update(n for n in numbers if n >= 1_000_000)
     if len(candidates) != 1:
         raise SourceError(f"K-035: total CRs not identified unambiguously (candidates: {sorted(candidates)[:6]})")
     return candidates.pop()
@@ -1505,7 +1525,7 @@ JOBS: list[Job] = [
     Job("GASTAT - annual national accounts", ("K-039",), job_gastat_national_accounts, merge=True),
     Job("SAMA - monthly bulletin", ("K-006",), job_sama_bulletin),
     Job("SAMA - weekly POS PDFs", ("K-018",), job_sama_pos, merge=True),
-    Job("SAMA - MSME credit report", ("K-026",), job_sama_sme, merge=True),
+    Job("SAMA - bulletin table 14 (MSME credit)", ("K-026",), job_sama_msme),
     Job("MC - quarterly bulletin PDF", ("K-035",), job_mc, merge=True),
     Job("Yamama - cement sales", ("K-003",), job_yamama),
     Job("Saudi Exchange - TASI", ("K-015",), job_tadawul, merge=True),
@@ -1727,73 +1747,76 @@ def inspect() -> None:
 
     def gdp_quarterly():
         _, docs, _ = gastat_documents(120038, "en")
-        listing = "\n".join(f"- {n}" for n, *_ in docs)
         _, name, url = newest_doc(docs, include=r"GDP", exclude=r"flash", ext=".xlsx", period=quarter_in_text)
-        return f"documents on category 120038:\n{listing}\n\nFILE {name}\n{url}\n" + _dump_workbook(fetch(url).content)
+        return f"FILE {name}\n" + _dump_workbook(fetch(url).content, sheets=["1.7", "2.17"], max_rows=12)
 
     def national_accounts():
         _, docs, _ = gastat_documents(120038, "en")
         year_of = lambda n: (int(m.group(1)),) if (m := re.search(r"(20\d{2})", n)) else None  # noqa: E731
         _, name, url = newest_doc(docs, include=r"Annual[\s_]*National[\s_]*Accounts", exclude=None, ext=".xlsx",
                                   period=year_of)
-        return f"FILE {name}\n{url}\n" + _dump_workbook(fetch(url).content, max_rows=60)
+        return f"FILE {name}\n" + _dump_workbook(fetch(url).content, sheets=["8"], max_rows=20)
 
-    def sama_bulletin():
-        url = sama_bulletin_url()
-        wb = load_xlsx(fetch(url).content)
+    def bci():
+        _, docs, html = gastat_documents(1340144, "en")
+        name, url = _bci_workbook_url(html, docs)
+        return f"FILE {name}\n" + _dump_workbook(fetch(url).content, sheets=["2", "3"], max_rows=16)
+
+    def msme():
+        url, content = sama_bulletin()
+        wb = load_xlsx(content)
         try:
-            lines = [f"FILE {url}", f"sheets: {wb.sheetnames}"]
-            for name in wb.sheetnames:
-                rows = sheet_rows(wb, name)[:6]
-                lines.append(f"[{name}] " + " / ".join(" ".join(str(c).split()) for r in rows for c in r
-                                                       if isinstance(c, str))[:300])
-            return "\n".join(lines)
+            rows = sheet_rows(wb, find_sheet(wb, "14"))
         finally:
             wb.close()
-
-    def mof():
-        pages = mof_year_pages(2025)
-        year = max(pages)
-        quarter, name, url = mof_latest_workbook(year, pages[year])
-        content = fetch(url, timeout=(20, 240)).content
-        return f"FILE {name}\n{url}\n" + _dump_workbook(content, max_rows=70)
+        try:
+            parsed = parse_sama_msme(rows, url)
+            sample = "\n".join(f"{o.series} | {o.period} | {o.value} {o.unit}" for o in parsed[-24:])
+        except SourceError as error:
+            sample = f"PARSE ERROR: {error}"
+        return "sheet 14\n" + _dump_rows(rows, 60, 22) + "\n--- parsed (last 24) ---\n" + sample
 
     def mc():
         (year, quarter), name, url = mc_latest_bulletin()
         pages = pdf_text_pages(fetch(url, timeout=(20, 240)).content)
-        body = "\n".join(f"\n===== page {i + 1} =====\n{t}" for i, t in enumerate(pages[:14]))
-        return f"FILE {name} ({year} Q{quarter}) pages={len(pages)}\n{url}\n{body}"
+        body = []
+        for number, page in enumerate(pages, start=1):
+            body.append(f"\n===== page {number} =====")
+            body.extend(f"{words[:90]}  ||  {' '.join(f'{n:g}' for n in nums)}" for words, nums in ar_lines(page)
+                        if words.strip() or nums)
+        return f"FILE {name} ({year} Q{quarter}) pages={len(pages)}\n" + "\n".join(body)
 
-    def pos():
-        from pypdf import PdfReader
-        url = sama_pos_report_urls(limit=1)[0]
-        content = fetch(url, timeout=(20, 240)).content
-        text = PdfReader(io.BytesIO(content)).pages[0].extract_text() or ""
-        try:
-            parsed = "\n".join(f"{o.series} {o.period} {o.value}" for o in parse_pos_text(text, url))
-        except SourceError as error:
-            parsed = f"PARSE ERROR: {error}"
-        return f"FILE {url}\n--- pypdf page 1 ---\n{text}\n--- parsed ---\n{parsed}"
-
-    def itr():
-        _, docs, _ = gastat_documents(123481, "ar")
-        _, name, url = newest_doc(docs, include=r"^ITR", exclude=r"non", ext=".xlsx", period=month_in_name)
-        return f"FILE {name}\n{url}\n" + _dump_workbook(fetch(url).content, sheets=["1.1", "1.2"], max_rows=14)
-
-    def sme():
-        debug: dict = {}
-        content, kind = sama_sme_export(debug)
-        rows = _rows_from_any_table(content)
-        return f"kind={kind} debug={debug} bytes={len(content)} head={content[:12]!r}\n" + _dump_rows(rows, 80, 24)
+    def mof_budget():
+        lines = []
+        for page in ("https://www.mof.gov.sa/ar/budget", "https://www.mof.gov.sa/en/budget",
+                     "https://www.mof.gov.sa/en/budget-performance-reports"):
+            try:
+                html = unescape(fetch(page).text)
+                links = sorted({h.split("?")[0] for h in re.findall(r"""href=["']([^"']+)["']""", html)
+                                if re.search(r"\.(pdf|xlsx)|/w/", h, re.I)})
+                lines.append(f"== {page}\n" + "\n".join(links[:60]))
+            except SourceError as error:
+                lines.append(f"== {page}: {error}")
+        pages = mof_year_pages(2026)
+        year = max(pages)
+        html = unescape(fetch(pages[year]).text)
+        pdfs = [h for h in re.findall(r"""href=["']([^"']+\.pdf)[^"']*["']""", html, flags=re.I) if "info" not in h.lower()]
+        if pdfs:
+            pdf_url = urljoin(pages[year], pdfs[-1])
+            text_pages = pdf_text_pages(fetch(pdf_url, timeout=(20, 240)).content)
+            lines.append(f"== PDF {unquote(pdf_url.rsplit('/', 2)[-2])} pages={len(text_pages)}")
+            for number, page in enumerate(text_pages, start=1):
+                for words, nums in ar_lines(page):
+                    if re.search(r"غير الماليه|راسمالي|الميزانيه|المعتمد", words) and nums:
+                        lines.append(f"p{number}: {words[:100]}  ||  {' '.join(f'{n:g}' for n in nums)}")
+        return "\n".join(lines)
 
     save("k002_gastat_gdp_quarterly", gdp_quarterly)
     save("k039_gastat_national_accounts", national_accounts)
-    save("k006_k026_sama_bulletin_sheets", sama_bulletin)
-    save("k016_k036_mof_workbook", mof)
+    save("k021_gastat_bci", bci)
+    save("k026_sama_bulletin_table14", msme)
     save("k035_mc_bulletin_pdf", mc)
-    save("k018_sama_pos_pdf", pos)
-    save("k008_k011_gastat_itr", itr)
-    save("k026_sama_sme_report", sme)
+    save("k036_mof_budget_sources", mof_budget)
 
 
 def main(argv: list[str] | None = None) -> int:
