@@ -1,17 +1,28 @@
-ERROR SourceError: HTTP 502 for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
-Traceback (most recent call last):
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 1742, in save
-    text = producer()
-           ^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 1749, in gdp_quarterly
-    _, docs, _ = gastat_documents(120038, "en")
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 649, in gastat_documents
-    _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 295, in fetch
-    return _fetch(url, method, params, headers, json_body, timeout, max_seconds)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 321, in _fetch
-    raise SourceError(f"HTTP {r.status_code} for {_short(url)}{hint}")
-SourceError: HTTP 502 for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
+FILE GDP_Q2_2026_EN (2).xlsx
+sheets (45): ['Home Page', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '2.7', '2.8', '2.9', '2.10', '2.11', '2.12', '2.13', '2.14', '2.15', '2.16', '2.17', '2.18', '2.19', '2.20', '3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15', '3.16']
+
+===== sheet '1.7' =====
+  1| Gross Domestic Product By Expenditure  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  |  |  | 2010 |  |  |  | 2011 |  |  |  | 2012 |  |  |  | 2013
+  4|  |  |  | Q1 | Q2 | Q3 | Q4 | Q1 | Q2 | Q3 | Q4 | Q1 | Q2 | Q3 | Q4 | Q1
+  5| 1- | Gross Final Consumption Expenditure |  | 249583 | 265331 | 249014 | 275662 | 298380 | 313968 | 305745 | 282769 | 325804 | 340869 | 387355 | 328845 | 366325
+  6|  | a) | Govt. Final Consumption Expenditure | 93643 | 98001 | 87034 | 121496 | 132997 | 141446 | 125904 | 106889 | 130274 | 136036 | 178025 | 124081 | 154805
+  7|  | b) | Private Final Consumption Expenditure | 155940 | 167330 | 161981 | 154167 | 165383 | 172522 | 179841 | 175880 | 195530 | 204832 | 209331 | 204764 | 211520
+  8| 2- | Gross Capital Formation |  | 142266 | 152664 | 160473 | 157177 | 142902 | 166634 | 180609 | 193046 | 188827 | 193099 | 160287 | 203820 | 206004
+  9| 2.1- | Gross Fixed Capital Formation |  | 116618 | 113288 | 109903 | 144111 | 153983 | 137558 | 118718 | 161849 | 180851 | 139218 | 146888 | 155571 | 181160
+ 10|  | a) | Government | 36743 | 32624 | 28890 | 62935 | 67235 | 49872 | 29514 | 71323 | 89392 | 46739 | 54156 | 56644 | 75353
+ 11|  | b) | Non-Government | 79875 | 80665 | 81013 | 81177 | 86748 | 87686 | 89204 | 90527 | 91459 | 92479 | 92732 | 98928 | 105806
+
+===== sheet '2.17' =====
+  1| Real Gross Domestic Product By Expendi |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Chain-linked,2023=100, Volume, Millio |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  |  |  | 2010 |  |  |  | 2011 |  |  |  | 2012 |  |  |  | 2013
+  4|  |  |  | Q1 | Q2 | Q3 | Q4 | Q1 | Q2 | Q3 | Q4 | Q1 | Q2 | Q3 | Q4 | Q1
+  5| 1- | Gross Final Consumption Expenditure |  | 373288 | 396841 | 372437 | 412293 | 438046 | 445415 | 440336 | 416437 | 466706 | 465292 | 518913 | 459092 | 496020
+  6|  | a) | Govt. Final Consumption Expenditure | 134269 | 140517 | 124792 | 174205 | 177717 | 178561 | 167522 | 155350 | 175509 | 173223 | 214393 | 165796 | 195362
+  7|  | b) | Private Final Consumption Expenditure | 237350 | 254688 | 246545 | 234652 | 257131 | 263734 | 270284 | 258883 | 289099 | 290206 | 299673 | 292127 | 297331
+  8| 2- | Gross Capital Formation |  | 207842 | 223031 | 234441 | 229624 | 210086 | 250890 | 277217 | 256655 | 270419 | 270799 | 240810 | 261282 | 277363
+  9| 2.1- | Gross Fixed Capital Formation |  | 170372 | 165507 | 160562 | 210537 | 224648 | 200100 | 172543 | 235657 | 258428 | 198563 | 209515 | 221894 | 255232
+ 10|  | a) | Government | 53435 | 47445 | 42015 | 91526 | 97618 | 71915 | 42501 | 103226 | 127368 | 66793 | 77739 | 81276 | 107063
+ 11|  | b) | Non-Government | 116983 | 118139 | 118650 | 118889 | 126900 | 128175 | 130172 | 132288 | 130711 | 131818 | 131753 | 140604 | 148096

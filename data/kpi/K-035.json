@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-12-01T16:16:31+03:00",
+ "kpi": {
+  "id": "K-035",
+  "name": "Total Number of Commercial Registrations",
+  "source": "Ministry of Commerce",
+  "link": "https://mc.gov.sa/nl",
+  "data_format": "PDF only (quarterly business-sector bulletin)",
+  "method": "PDF: newest bulletin text",
+  "frequency": "Quarterly",
+  "status": "automated",
+  "note": "Bulletin is quarterly (Golden List says Monthly); the total is published rounded (e.g. 1.9 million)."
+ },
+ "observations": [
+  {
+   "kpi_id": "K-035",
+   "series": "Total active commercial registrations",
+   "period": "2026-Q3",
+   "frequency": "Quarterly",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "value": 1900000.0,
+   "unit": "registrations",
+   "status": "Reported",
+   "source_url": "https://mc.gov.sa/ar/mediacenter/Documents/MCAQ32026.pdf",
+   "note": "Ministry of Commerce quarterly bulletin MCAQ32026.pdf; published rounded to 0.1 million"
+  }
+ ]
+}

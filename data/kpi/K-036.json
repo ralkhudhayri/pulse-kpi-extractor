@@ -1,0 +1,42 @@
+{
+ "generated_at": "2026-12-01T16:16:31+03:00",
+ "kpi": {
+  "id": "K-036",
+  "name": "Capital Expenditure Budget Announcement",
+  "source": "MoF",
+  "link": "https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx",
+  "data_format": "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
+  "method": "PDF: Budget Statement, 'Non-financial assets (capital expenditure)', budget column",
+  "frequency": "Yearly",
+  "status": "automated",
+  "note": "Approved link is broken; read from the Budget Statement on mof.gov.sa/general-budget-<year> (SAR billion)."
+ },
+ "observations": [
+  {
+   "kpi_id": "K-036",
+   "series": "Budgeted CAPEX (Budget Statement)",
+   "period": "2026",
+   "frequency": "Yearly",
+   "period_start": "2026-01-01",
+   "period_end": "2026-12-31",
+   "value": 162000.0,
+   "unit": "SAR million",
+   "status": "Reported",
+   "source_url": "https://www.mof.gov.sa/documents/d/group-328541/bud-ar-2026-final-pdf",
+   "note": "MoF Budget Statement FY2026: non-financial assets (capital expenditure), SAR 162 billion as published."
+  },
+  {
+   "kpi_id": "K-036",
+   "series": "Budgeted CAPEX (Budget Statement)",
+   "period": "2027",
+   "frequency": "Yearly",
+   "period_start": "2027-01-01",
+   "period_end": "2027-12-31",
+   "value": 178000.0,
+   "unit": "SAR million",
+   "status": "Reported",
+   "source_url": "https://www.mof.gov.sa/documents/d/group-328541/bud-2027-ar-final",
+   "note": "MoF Budget Statement FY2027: non-financial assets (capital expenditure), SAR 178 billion as published."
+  }
+ ]
+}

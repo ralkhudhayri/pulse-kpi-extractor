@@ -35,8 +35,8 @@ K-031,Number of Bankable Opportunities,HEAM office,NA,-,-,-,on_hold,
 K-032,Opportunity-to-Deal Conversion Rate,HEAM office,NA,-,-,-,on_hold,
 K-033,Drop-off Rate Between Registration and Actual Investment,MISA + external,Integration,Internal + external integration,-,Quarterly,manual,
 K-034,FDI Announcements,fDi Markets / fDi Monitor,Subscription needed,-,-,-,no_source,
-K-035,Total Number of Commercial Registrations,Ministry of Commerce,https://mc.gov.sa/nl,PDF only (quarterly business-sector bulletin),PDF: newest bulletin text,Quarterly,automated,Bulletin is quarterly (Golden List says Monthly).
-K-036,Capital Expenditure Budget Announcement,MoF,https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx,Approved link returns 404; MoF quarterly reports are Excel + PDF,"Excel: MoF quarterly report, budgeted CAPEX",Yearly,automated,Approved link is broken; budget figure is read from the MoF quarterly budget-performance workbook.
+K-035,Total Number of Commercial Registrations,Ministry of Commerce,https://mc.gov.sa/nl,PDF only (quarterly business-sector bulletin),PDF: newest bulletin text,Quarterly,automated,Bulletin is quarterly (Golden List says Monthly); the total is published rounded (e.g. 1.9 million).
+K-036,Capital Expenditure Budget Announcement,MoF,https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx,Approved link returns 404; the figure is in the MoF Budget Statement (PDF),"PDF: Budget Statement, 'Non-financial assets (capital expenditure)', budget column",Yearly,automated,Approved link is broken; read from the Budget Statement on mof.gov.sa/general-budget-<year> (SAR billion).
 K-037,Domestic Investment Flow Series,Unknown,-,-,-,-,no_source,
 K-038,Committed Capex Plan - National Center for Privatization,-,Excluded,-,-,-,excluded,
 K-039,Gross Domestic Savings Rate,GASTAT,https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038,Excel + PDF (annual national accounts),Excel: newest Annual National Accounts workbook,Yearly,automated,

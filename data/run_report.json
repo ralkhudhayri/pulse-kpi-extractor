@@ -1,14 +1,13 @@
 {
- "run_started_at": "2026-12-01T15:38:26+03:00",
- "duration_seconds": 465.1,
+ "run_started_at": "2026-12-01T16:13:23+03:00",
+ "duration_seconds": 188.7,
  "summary": {
   "excluded": 2,
-  "failed": 10,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 12,
-  "on_hold": 4,
-  "pending": 1
+  "ok": 22,
+  "on_hold": 4
  },
  "results": [
   {
@@ -45,12 +44,25 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "stored_observations": 0
+   "observations": 132,
+   "series": [
+    "GFCF (current prices)",
+    "GFCF (real, chain-linked 2023 prices)"
+   ],
+   "latest_period": "2026-04-01",
+   "meta": {
+    "file": "GDP_Q2_2026_EN (2).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
+    "tables": {
+     "nominal": "1.7",
+     "real": "2.17"
+    }
+   },
+   "stored_observations": 132
   },
   {
    "kpi_id": "K-002-B",
@@ -157,11 +169,21 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "observations": 351,
+   "series": [
+    "National non-oil exports",
+    "Non-oil exports incl. re-exports",
+    "Re-exports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "ITR_Sep2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+   },
    "stored_observations": 351
   },
   {
@@ -194,11 +216,19 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "observations": 117,
+   "series": [
+    "Oil exports"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "ITR_Sep2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+   },
    "stored_observations": 117
   },
   {
@@ -225,11 +255,19 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123342: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123342 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "observations": 45,
+   "series": [
+    "Building permits issued"
+   ],
+   "latest_period": "2026-09-01",
+   "meta": {
+    "file": "STS Sep 2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
+   },
    "stored_observations": 45
   },
   {
@@ -276,8 +314,7 @@
      "Quarterly Budget Performance Report_Q4_2025.xlsx",
      "Quarterly Budget Performance Report Q3 2026 - V2 - 26102026.xlsx"
     ],
-    "errors": [],
-    "k036_found": false
+    "errors": []
    },
    "stored_observations": 59
   },
@@ -340,12 +377,27 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "stored_observations": 0
+   "observations": 364,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (4).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%284%29.xlsx/bd839c52-f83a-fdcd-df88-bcd13c15ed51?t=1794130311269"
+   },
+   "stored_observations": 364
   },
   {
    "kpi_id": "K-022",
@@ -376,11 +428,19 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
+   "observations": 1,
+   "series": [
+    "Total operating surplus"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Structural Business Statistics 2025.xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
+   },
    "stored_observations": 1
   },
   {
@@ -388,12 +448,33 @@
    "kpi_name": "Credit Facilities to SMEs (% Share)",
    "catalog_status": "automated",
    "data_format": "Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "SAMA - bulletin table 14 (MSME credit)"
    ],
-   "message": "SourceError: SAMA table 14: no percentage-share series found (see debug/)",
-   "stored_observations": 0
+   "observations": 510,
+   "series": [
+    "Credit Facilities Provided by Banks | Medium",
+    "Credit Facilities Provided by Banks | Micro",
+    "Credit Facilities Provided by Banks | Percentage of Total Banks' Credit Facilities",
+    "Credit Facilities Provided by Banks | Small",
+    "Credit Facilities Provided by Banks | Total",
+    "Credit Facilities Provided by Finance Companies | Medium",
+    "Credit Facilities Provided by Finance Companies | Micro",
+    "Credit Facilities Provided by Finance Companies | Percentage of Total Finance Companies' Credit Facilities",
+    "Credit Facilities Provided by Finance Companies | Small",
+    "Credit Facilities Provided by Finance Companies | Total",
+    "Total Credit Facilities | Medium",
+    "Total Credit Facilities | Micro",
+    "Total Credit Facilities | Percentage of Total Credit Facilities",
+    "Total Credit Facilities | Small",
+    "Total Credit Facilities | Total"
+   ],
+   "latest_period": "2026-04-01",
+   "meta": {
+    "file_url": "https://www.sama.gov.sa/ar-sa/Statistics/MonthlyStatistics/Monthly_Statistical_Bulletin__Oct2026.xlsx"
+   },
+   "stored_observations": 510
   },
   {
    "kpi_id": "K-027",
@@ -473,24 +554,43 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "message": "SourceError: K-035: total CRs not identified unambiguously (candidates: [])",
-   "stored_observations": 0
+   "observations": 1,
+   "series": [
+    "Total active commercial registrations"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "file": "MCAQ32026.pdf",
+    "precision": "rounded"
+   },
+   "stored_observations": 1
   },
   {
    "kpi_id": "K-036",
    "kpi_name": "Capital Expenditure Budget Announcement",
    "catalog_status": "automated",
-   "data_format": "Approved link returns 404; MoF quarterly reports are Excel + PDF",
-   "status": "pending",
+   "data_format": "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
+   "status": "ok",
    "jobs": [
-    "MoF - budget performance workbooks"
+    "MoF - Budget Statement (CAPEX budget)"
    ],
-   "message": "Source read, but this KPI's figure was not found (see debug/).",
-   "stored_observations": 0
+   "observations": 2,
+   "series": [
+    "Budgeted CAPEX (Budget Statement)"
+   ],
+   "latest_period": "2027-01-01",
+   "meta": {
+    "files": [
+     "https://www.mof.gov.sa/documents/d/group-328541/bud-ar-2026-final-pdf",
+     "https://www.mof.gov.sa/documents/d/group-328541/bud-2027-ar-final"
+    ],
+    "errors": []
+   },
+   "stored_observations": 2
   },
   {
    "kpi_id": "K-037",
@@ -513,12 +613,22 @@
    "kpi_name": "Gross Domestic Savings Rate",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (annual national accounts)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "stored_observations": 0
+   "observations": 14,
+   "series": [
+    "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+    "Gross saving rate (gross saving, % of GDP)"
+   ],
+   "latest_period": "2024-01-01",
+   "meta": {
+    "file": "Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
+    "sheet": "8"
+   },
+   "stored_observations": 14
   },
   {
    "kpi_id": "K-040",

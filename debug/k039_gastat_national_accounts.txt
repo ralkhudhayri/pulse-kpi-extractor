@@ -1,17 +1,23 @@
-ERROR SourceError: HTTP 502 for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
-Traceback (most recent call last):
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 1742, in save
-    text = producer()
-           ^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 1754, in national_accounts
-    _, docs, _ = gastat_documents(120038, "en")
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 649, in gastat_documents
-    _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 295, in fetch
-    return _fetch(url, method, params, headers, json_body, timeout, max_seconds)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 321, in _fetch
-    raise SourceError(f"HTTP {r.status_code} for {_short(url)}{hint}")
-SourceError: HTTP 502 for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
+FILE Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477
+sheets (27): ['Introduction', 'Home Page', '1', '2', '3', '4.1', '4.2', '5', '6', '7', '8', '9.1', '9.2', '9.3', '9.4', '9.5', '9.6', '9.7', '10', '11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '11.7', '12']
+
+===== sheet '8' =====
+  0|  |  |  |  |  |  |  |  |  | Home Page |  |  |  |  | 
+  1| National Accounts Aggregates |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  2| (Million ) |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+  3|  | Account |  | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024* |  |  |  |  | 
+  4| 1- | Gross Domestic Product |  | 3324619 | 3333338 | 2879817 | 3684979 | 4646532 | 4569693 | 4703029 |  |  |  |  | 
+  5| 2- | Net Factor Income From the rest of the |  | 30654 | 30580 | 42058 | 48358 | 36032 | 28917 | 32661 |  |  |  |  | 
+  6|  | a) | Factor Income from the Rest of the Wor | 72993 | 77328 | 81470 | 99347 | 97348 | 128338 | 148376 |  |  |  |  | 
+  7|  | b) | Factor Income to the Rest of the World | 42339 | 46749 | 39412 | 50989 | 61316 | 99421 | 115715 |  |  |  |  | 
+  8| Gross National Income |  |  | 3355273 | 3363918 | 2921875 | 3733337 | 4682564 | 4598610 | 4735689 |  |  |  |  | 
+  9| 3- | Consumption of Fixed Capital |  | 287563 | 305204 | 323683 | 347463 | 373846 | 388649 | 415402 |  |  |  |  | 
+ 10| Net National Income |  |  | 3067710 | 3058714 | 2598191 | 3385874 | 4308718 | 4209961 | 4320287 |  |  |  |  | 
+ 11| 4- | Net Current Transfers from the Rest of |  | -153998 | -137208 | -140351 | -165612 | -171593 | -192744 | -205127 |  |  |  |  | 
+ 12|  | a) | Current Transfers from the Rest of the |  |  |  |  |  |  |  |  |  |  |  | 
+ 13|  | b) | Current Transfers to the Rest of the W | 153998 | 137208 | 140351 | 165612 | 171593 | 192744 | 205127 |  |  |  |  | 
+ 14| Disposable Income, Net |  |  | 2913712 | 2921506 | 2457841 | 3220262 | 4137125 | 4017216 | 4115160 |  |  |  |  | 
+ 15| 5- | Final Consumption |  | 2183882 | 2230774 | 2205873 | 2440560 | 2710702 | 2948495 | 3101793 |  |  |  |  | 
+ 16| Gross Saving |  |  | 1017392 | 995936 | 575651 | 1127164 | 1800268 | 1457371 | 1428770 |  |  |  |  | 
+ 17| Net Saving |  |  | 729829 | 690732 | 251968 | 779702 | 1426423 | 1068721 | 1013367 |  |  |  |  | 
+ 18| * Preliminary Data |  |  |  |  |  |  |  |  |  |  |  |  |  | 
