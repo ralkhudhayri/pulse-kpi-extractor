@@ -12,6 +12,7 @@ Usage
     python extract_kpis.py --only K-005,K-017 extract selected KPIs
     python extract_kpis.py --reset K-002      replace (not merge) stored history of a KPI
     python extract_kpis.py --inspect          dump source-file structures to ./debug
+    python extract_kpis.py --save-raw DIR     download the newest source files into DIR (parser work)
     python extract_kpis.py --summary FILE     also write a Markdown run summary
     python extract_kpis.py --strict           exit 1 if an automated KPI failed
 
@@ -171,11 +172,11 @@ CATALOG: list[Kpi] = [
     Kpi("K-034", "FDI Announcements", "fDi Markets / fDi Monitor", "Subscription needed", "-", "-", "-", "no_source"),
     Kpi("K-035", "Total Number of Commercial Registrations", "Ministry of Commerce", "https://mc.gov.sa/nl",
         "PDF only (quarterly business-sector bulletin)", "PDF: newest bulletin text", "Quarterly", "automated",
-        "Bulletin is quarterly (Golden List says Monthly)."),
+        "Bulletin is quarterly (Golden List says Monthly); the total is published rounded (e.g. 1.9 million)."),
     Kpi("K-036", "Capital Expenditure Budget Announcement", "MoF", "https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx",
-        "Approved link returns 404; MoF quarterly reports are Excel + PDF",
-        "Excel: MoF quarterly report, budgeted CAPEX", "Yearly", "automated",
-        "Approved link is broken; budget figure is read from the MoF quarterly budget-performance workbook."),
+        "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
+        "PDF: Budget Statement, 'Non-financial assets (capital expenditure)', budget column", "Yearly", "automated",
+        "Approved link is broken; read from the Budget Statement on mof.gov.sa/general-budget-<year> (SAR billion)."),
     Kpi("K-037", "Domestic Investment Flow Series", "Unknown", "-", "-", "-", "-", "no_source"),
     Kpi("K-038", "Committed Capex Plan - National Center for Privatization", "-", "Excluded", "-", "-", "-", "excluded"),
     Kpi("K-039", "Gross Domestic Savings Rate", "GASTAT", GS_TAB.format("en", 120038),
@@ -1373,25 +1374,9 @@ def parse_mof_capex(content: bytes, url: str) -> list[Obs]:
     return [o for o in best if int(o.period[:4]) == latest_year]
 
 
-def parse_mof_budget(content: bytes, url: str, year: int) -> list[Obs]:
-    """Budgeted CAPEX for the fiscal year: the CAPEX row's value under a 'Budget' header."""
-    for row, rows, index in _capex_tables(content):
-        for h in range(index - 1, max(-1, index - 16), -1):
-            for col, cell in enumerate(rows[h]):
-                text = norm(cell)
-                if (len(text) < 40 and re.search(r"\b(budget|approved)\b|الميزانية|المعتمد", text)
-                        and not re.search(r"actual|report|performance|فعلي|تقرير|أداء", text)):
-                    value = num(row[col]) if col < len(row) else None
-                    yr = re.search(r"(20\d{2})", str(cell).translate(_DIGITS))
-                    if value is not None and value > 0:
-                        return [obs_year("K-036", "Budgeted CAPEX", int(yr.group(1)) if yr else year, value, SAR_MN,
-                                         url, note=f"MoF quarterly report, column '{' '.join(str(cell).split())}'.")]
-    return []
-
-
 def job_mof():
     pages = mof_year_pages()
-    k16, k36, files, errors = [], [], [], []
+    k16, files, errors = [], [], []
     for year, page_url in pages.items():
         try:
             quarter, name, url = mof_latest_workbook(year, page_url)
@@ -1400,16 +1385,74 @@ def job_mof():
             if not facts:
                 raise SourceError(f"MoF {name}: CAPEX row not found in sheet 'Expenditures'")
             k16.extend(facts)
-            k36.extend(parse_mof_budget(content, url, year))
             files.append(name)
         except SourceError as error:
             errors.append(f"{year}: {error}")
     if not k16:
         raise SourceError("MoF: no workbook could be read. " + "; ".join(errors[:3]))
-    result = {"K-016": k16}
-    if k36:
-        result["K-036"] = k36
-    return result, {"files": files, "errors": errors, "k036_found": bool(k36)}
+    return {"K-016": k16}, {"files": files, "errors": errors}
+
+
+MOF_SITE = "https://www.mof.gov.sa/"
+BUDGET_PAGE = MOF_SITE + "general-budget-{}"
+CAPEX_BUDGET_LINE = "غير الماليه"  # 'الأصول غير المالية (النفقات الرأسمالية)' after _ar normalisation
+
+
+def mof_budget_statement_url(year: int) -> tuple[str, str]:
+    """The Budget Statement (بيان الميزانية) PDF linked from the general-budget page of a fiscal year."""
+    page = BUDGET_PAGE.format(year)
+    html = unescape(fetch(page).text)
+    m = re.search(r"card-title[^>]*>\s*بيان الميزانية\s*</h3>.{0,2000}?href=[\"']([^\"']+)[\"']", html, flags=re.S)
+    href = m.group(1) if m else next(iter(re.findall(r"""href=["']([^"']*/documents/d/[^"']*bud[^"']*)["']""", html,
+                                                     flags=re.I)), None)
+    if not href:
+        raise SourceError(f"No Budget Statement link on {page}")
+    return page, urljoin(MOF_SITE, href.split("?")[0])
+
+
+def parse_budget_statement_capex(pages: list[str], url: str) -> Obs:
+    """Budgeted capital expenditure of the statement's fiscal year. The 'public finance estimates' table has
+    the columns budget(Y-1), expected(Y-1), budget(Y) in SAR billion; Y is the only year that appears once
+    in the table's year row. (Numbers come in visual order; years and values are matched by position.)"""
+    found = []
+    for page in pages:
+        lines = ar_lines(page)
+        for i, (words, values) in enumerate(lines):
+            if CAPEX_BUDGET_LINE not in words or len(values) < 3:
+                continue
+            for _, years in reversed(lines[max(0, i - 25):i]):
+                if len(years) == len(values) and all(v.is_integer() and 2000 < v < 2100 for v in years):
+                    top = max(years)
+                    if years.count(top) == 1:
+                        found.append((int(top), values[years.index(top)]))
+                    break
+    if not found:
+        raise SourceError("Budget Statement: capital expenditure budget line not found")
+    year, value = max(found)
+    if not 10 <= value <= 1000:
+        raise SourceError(f"Budget Statement: implausible capital expenditure budget {value} (SAR billion)")
+    return obs_year("K-036", "Budgeted CAPEX (Budget Statement)", year, value * 1000, SAR_MN, url,
+                    note=f"MoF Budget Statement FY{year}: non-financial assets (capital expenditure), "
+                         f"SAR {value:g} billion as published.")
+
+
+def job_mof_budget_statement():
+    this_year = datetime.now(RIYADH).year
+    out, files, errors = [], [], []
+    for year in (this_year, this_year + 1):  # the next year's statement appears in December
+        try:
+            page, url = mof_budget_statement_url(year)
+            pages = pdf_text_pages(fetch(url, timeout=(20, 240), max_seconds=300).content)
+            obs = parse_budget_statement_capex(pages, url)
+            if obs.period != str(year):
+                raise SourceError(f"the statement on {page} is for FY{obs.period}")
+            out.append(obs)
+            files.append(url)
+        except SourceError as error:
+            errors.append(f"{year}: {error}")
+    if not out:
+        raise SourceError("MoF Budget Statement: " + "; ".join(errors))
+    return {"K-036": out}, {"files": files, "errors": errors}
 
 
 # --------------------------------------------------------------------------------------
@@ -1588,7 +1631,8 @@ JOBS: list[Job] = [
     Job("DataSaudi - private-sector lending", ("K-004", "K-027"), job_datasaudi_lending),
     Job("DataSaudi - SAIBOR", ("K-009",), job_datasaudi_saibor),
     Job("DataSaudi - capital expenditures", ("K-016",), job_datasaudi_capex),
-    Job("MoF - budget performance workbooks", ("K-016", "K-036"), job_mof, merge=True),
+    Job("MoF - budget performance workbooks", ("K-016",), job_mof, merge=True),
+    Job("MoF - Budget Statement (CAPEX budget)", ("K-036",), job_mof_budget_statement, merge=True),
     Job("GASTAT - ITR workbook", ("K-008", "K-011"), job_gastat_itr),
     Job("GASTAT - STS workbook", ("K-013",), job_gastat_sts),
     Job("GASTAT - BCI workbook", ("K-021",), job_gastat_bci),
@@ -1896,49 +1940,17 @@ def inspect() -> None:
                         if words.strip() or nums)
         return f"FILE {name} ({year} Q{quarter}) pages={len(pages)}\n" + "\n".join(body)
 
-    def mof_budget():
-        lines = []
-        for page in ("https://www.mof.gov.sa/ar/budget", "https://www.mof.gov.sa/en/budget",
-                     "https://www.mof.gov.sa/en/budget-performance-reports"):
-            try:
-                html = unescape(fetch(page).text)
-                links = sorted({h.split("?")[0] for h in re.findall(r"""href=["']([^"']+)["']""", html)
-                                if re.search(r"\.(pdf|xlsx)|/w/", h, re.I)})
-                lines.append(f"== {page}\n" + "\n".join(links[:60]))
-            except SourceError as error:
-                lines.append(f"== {page}: {error}")
-        pages = mof_year_pages(2026)
-        year = max(pages)
-        html = unescape(fetch(pages[year]).text)
-        pdfs = [h for h in re.findall(r"""href=["']([^"']+\.pdf)[^"']*["']""", html, flags=re.I) if "info" not in h.lower()]
-        if pdfs:
-            pdf_url = urljoin(pages[year], pdfs[-1])
-            text_pages = pdf_text_pages(fetch(pdf_url, timeout=(20, 240)).content)
-            lines.append(f"== PDF {unquote(pdf_url.rsplit('/', 2)[-2])} pages={len(text_pages)}")
-            for number, page in enumerate(text_pages, start=1):
-                for words, nums in ar_lines(page):
-                    if re.search(r"غير الماليه|راسمالي|الميزانيه|المعتمد", words) and nums:
-                        lines.append(f"p{number}: {words[:100]}  ||  {' '.join(f'{n:g}' for n in nums)}")
-        return "\n".join(lines)
-
     save("k002_gastat_gdp_quarterly", gdp_quarterly)
     save("k039_gastat_national_accounts", national_accounts)
     save("k021_gastat_bci", bci)
     save("k026_sama_bulletin_table14", msme)
     save("k035_mc_bulletin_pdf", mc)
-    save("k036_mof_budget_sources", mof_budget)
 
 
 
 # --------------------------------------------------------------------------------------
 # Raw mode: save the source files themselves (parser development and regression tests)
 # --------------------------------------------------------------------------------------
-GASTAT_API_PROBES = (
-    "/o/headless-delivery/v1.0/document-folders/2435267/documents?search=GDP&sort=dateCreated:desc&pageSize=5",
-    "/o/headless-delivery/v1.0/sites/20117/documents?search=GDP&sort=dateCreated:desc&pageSize=5&flatten=true",
-)
-
-
 def save_raw(target: Path, only: str | None = None) -> int:
     """Download the newest source file of every file-based job into `target` (log in log.txt).
     `only`: a regular expression on the file names to limit the download."""
@@ -1955,17 +1967,6 @@ def save_raw(target: Path, only: str | None = None) -> int:
     def bci():
         _, docs, html = gastat_documents(1340144, "en")
         return fetch(_bci_workbook_url(html, docs)[1]).content
-
-    def api_probe():
-        parts = []
-        for path in GASTAT_API_PROBES:
-            try:
-                r = SESSION.get(GASTAT + path, timeout=(20, 60), verify=VERIFY,
-                                headers={"Accept": "application/json"})
-                parts.append(f"== {path}\nHTTP {r.status_code} {r.headers.get('content-type')}\n{r.text[:4000]}")
-            except requests.RequestException as error:
-                parts.append(f"== {path}\n{type(error).__name__}: {error}")
-        return "\n\n".join(parts).encode("utf-8")
 
     def mof_page_2026():
         pages = mof_year_pages(2026)
@@ -1989,7 +1990,6 @@ def save_raw(target: Path, only: str | None = None) -> int:
         "gastat_itr.xlsx": lambda: gastat_xlsx(123481, "ar", r"^ITR", r"non", month_in_name),
         "gastat_sts.xlsx": lambda: gastat_xlsx(123342, "ar", r"^STS", None, month_in_name),
         "gastat_sbs.xlsx": lambda: gastat_xlsx(123038, "en", r"Structural\s+Business\s+Statistics", None, year_of),
-        "gastat_api_probe.txt": api_probe,
         "sama_bulletin.xlsx": lambda: sama_bulletin()[1],
         "mc_bulletin.pdf": lambda: fetch(mc_latest_bulletin()[2], timeout=(20, 240)).content,
         "mof_budget_ar.html": lambda: fetch("https://www.mof.gov.sa/ar/budget").content,

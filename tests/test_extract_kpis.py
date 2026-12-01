@@ -139,15 +139,13 @@ class Workbooks(unittest.TestCase):
         self.assertEqual(values[("LCs settled and bills received", "2026-10")], 21000.0)
         self.assertEqual(len(values), 4)
 
-    def test_mof_capex_and_budget(self):
+    def test_mof_capex(self):
         rows = [["Expenditures"], [None, "Budget 2026", "Q1", "Q2", "Q3"], [None, None, 2026, 2026, 2026],
                 ["Compensation", 500000, 130000, 131000, 132000],
                 ["Non-financial Assets (CAPEX)", 180000, 43433, 46226, 47974]]
         content = xlsx_bytes({"Expenditures": rows})
         facts = ek.parse_mof_capex(content, "u")
         self.assertEqual([(o.period, o.value) for o in facts], [("2026-Q1", 43433), ("2026-Q2", 46226), ("2026-Q3", 47974)])
-        budget = ek.parse_mof_budget(content, "u", 2026)
-        self.assertEqual((budget[0].period, budget[0].value), ("2026", 180000))
 
     def test_period_columns_two_row_header(self):
         rows = [["GDP by expenditure at current prices"], [None, 2025, None, None, None, 2026, None],
@@ -156,6 +154,19 @@ class Workbooks(unittest.TestCase):
         cols = ek._period_columns(rows)
         self.assertEqual(cols[1], (2025, 1))
         self.assertEqual(cols[6], (2026, 2))
+
+    def test_newest_quarter_without_label_and_preliminary_years(self):
+        # GASTAT table 1.7 (Q2 2026 edition): the last column has a value but no 'Q2' label
+        rows = [["GDP By Expenditure Components at Current Prices"], [None, 2024, None, None, None, "2025*", None,
+                                                                       None, None, "2026*", None],
+                [None, "Q1", "Q2", "Q3", "Q4", "Q1", "Q2", "Q3", "Q4", "Q1", None],
+                ["Gross Fixed Capital Formation", 1, 2, 3, 4, 5, 6, 7, 8, 358282, 344641]]
+        cols = ek._period_columns(rows)
+        self.assertEqual(cols[10], (2026, 2))
+        starred = ek._starred_columns(rows)
+        self.assertIn(10, starred)
+        self.assertIn(5, starred)
+        self.assertNotIn(4, starred)
 
 
 class Html(unittest.TestCase):
@@ -225,6 +236,22 @@ class Mc(unittest.TestCase):
         ecommerce = "\n".join(self.visual(line) for line in ["52% 952,25", "سجل تجاري بنهايه الربع",
                                                              "للتجاره الالكترونيه بنهايه"])
         self.assertEqual(ek.parse_mc_total_crs([ecommerce, page]), (1900000, "rounded"))
+
+
+class BudgetStatement(unittest.TestCase):
+    def test_capex_budget_of_the_statement_year(self):
+        visual = lambda lines: "\n".join(line[::-1] for line in lines)  # noqa: E731
+        outturn = visual(["تطورات اداء الماليه العامه (مليار ما لم يذكر غير ذلك)",
+                          "فعلي ميزانيه توقعات التغير السنوي *", "5202م 6202م 6202م",
+                          "االصول غير الماليه (النفقات الراسماليه) 961 261 281 0.8%"])
+        estimates = visual(["تقديرات اداء الماليه العامه (مليار ما لم يذكر غير ذلك)", "ميزانيه توقعات ميزانيه",
+                            "6202م 6202م 7202م", "االيرادات", "اجمالي االيرادات 741,1 191,1 202,1",
+                            "المصروفات (النفقات التشغيليه) 151,1 452,1 412,1",
+                            "االصول غير الماليه (النفقات الراسماليه) 261 281 871", "عجز الميزانيه -561 -542 -191"])
+        obs = ek.parse_budget_statement_capex([outturn, estimates], "u")
+        self.assertEqual((obs.period, obs.value, obs.unit), ("2027", 178000.0, "SAR million"))
+        with self.assertRaises(ek.SourceError):
+            ek.parse_budget_statement_capex([outturn], "u")  # budget year appears twice: not the estimates table
 
 
 class Sama14(unittest.TestCase):

@@ -1,3 +1,100 @@
 # pulse-kpi-extractor
 
-PULSE KPIs daily extractor (DataLexing). Setting up...
+Daily extractor for the PULSE Golden List (Phase 1) KPIs, for DataLexing.
+One script, `extract_kpis.py`, reads every KPI that has a public source and writes clean,
+dated observations to `data/`. GitHub Actions runs it every day.
+
+## الخلاصة
+
+- سكربت واحد (`extract_kpis.py`) يسحب كل الـKPIs اللي لها مصدر عام، ويشتغل يومياً على GitHub Actions الساعة 3:47 العصر بتوقيت الرياض.
+- المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
+- يُقرأ من PDF في ثلاث KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة)، K-036 (بيان الميزانية). الباقي يُقرأ من Excel أو API لأنها أدق.
+- لو فشل مصدر بسبب الشبكة، السكربت يعيد المحاولة مرة ثانية بعد دقيقتين. لو فشل نهائياً، يتسجل الخطأ في `data/run_report.json` وتبقى آخر قيم محفوظة كما هي.
+
+## How it runs
+
+- Schedule: daily at 12:47 UTC (15:47 Riyadh), after the TASI close.
+- Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
+- A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
+- The last step turns the run red if an automated KPI failed, except K-015 (Saudi Exchange blocks GitHub-hosted runners).
+- A push that changes the script also writes `debug/` (structure dumps of some source files).
+
+Manual run: Actions > PULSE KPI extraction > Run workflow. The options are:
+
+| Option | Effect |
+|---|---|
+| extract | Run the extraction (on by default) |
+| inspect | Write the `debug/` dumps |
+| raw | Save the newest source files (Excel, PDF, HTML) to the `raw-sources` branch, for repairing a parser offline |
+| raw_only | With raw: only files whose name matches this regular expression (e.g. `mof_`) |
+
+Run locally (needs internet access to the Saudi sources):
+
+    pip install -r requirements.txt
+    python extract_kpis.py                  # all KPIs
+    python extract_kpis.py --only K-005,K-017
+    python extract_kpis.py --inspect        # write debug/ dumps
+    python extract_kpis.py --save-raw raw   # download the source files into raw/
+
+## Outputs (data/)
+
+| File | Content |
+|---|---|
+| observations.csv / observations.json | Every observation: kpi_id, series, period, frequency, period_start, period_end, value, unit, status, source_url, note |
+| latest.json | Latest value per KPI and series, with the same period last year and YoY growth % |
+| kpi/K-xxx.json | One file per KPI: catalogue entry + all observations |
+| run_report.json | Status of each KPI in the last run (ok, failed, pending, manual, no_source...) with the error message |
+| kpi_catalog.csv | For all 43 KPIs: source, approved link, what the link really provides, extraction method |
+
+Units: money is in SAR million (divide by 1,000 for SAR billion). Each row carries its own unit.
+`status` is "Preliminary" when the source marks a figure as preliminary (GASTAT's `*`).
+History is kept: sources that only show recent periods (POS, TASI, MoF files, FDI, budget statements) are merged with stored history.
+
+## KPI coverage
+
+| KPI | Name | Source | Data format | Method |
+|---|---|---|---|---|
+| K-001 | FDI (Actual) | GASTAT database | JSON API | Inflow, Outflow and Net inflow, quarterly |
+| K-002 | GFCF (Actual) | GASTAT | Excel + PDF (quarterly GDP) | Tables 1.7 (current prices) and 2.17 (real, chain-linked) |
+| K-003 | Cement sales | Yamama Cement | HTML table | Sum of companies, monthly |
+| K-004 | Bank credit to private sector (12a) | DataSaudi (SAMA) | JSON API | Grand total |
+| K-005 | Total imports | GASTAT database | JSON API | Monthly |
+| K-006 | Private sector imports | SAMA | Excel (monthly bulletin) | Tables 20 and 21 |
+| K-007 | Capital goods imports | GASTAT database | JSON API | End use = GFCF |
+| K-008 | Non-oil exports | GASTAT | Excel + PDF (ITR) | National non-oil, re-exports and their sum |
+| K-009 | SAIBOR | DataSaudi (SAMA) | JSON API | Monthly average |
+| K-011 | Oil exports | GASTAT | Excel + PDF (ITR) | Table 1.2 |
+| K-012 | Exports | GASTAT database | JSON API | Monthly |
+| K-013 | Building permits | GASTAT | Excel + PDF (STS) | Table 7 |
+| K-015 | TASI | Saudi Exchange | HTML + JSON | Blocked from GitHub runners (HTTP 403) |
+| K-016 | Government CAPEX | MoF + DataSaudi | Excel + PDF; JSON API | Two series |
+| K-017 | PMI | DataSaudi | JSON API | Monthly |
+| K-018 | POS | SAMA | PDF only | Weekly totals |
+| K-021 | Business Confidence Index | GASTAT | Excel + PDF | Index and monthly change, overall and 3 sectors |
+| K-025 | Operating surplus | GASTAT | Excel + PDF (SBS) | Yearly total |
+| K-026 | SME credit share | SAMA | Interactive report; the same table is in the monthly bulletin (Excel, table 14) | 15 quarterly series: amounts and shares for banks, finance companies and total |
+| K-027 | Bank lending to private sector | DataSaudi (SAMA) | JSON API | Same series as K-004 |
+| K-035 | Total commercial registrations | Ministry of Commerce | PDF only | Quarterly bulletin; the total is published rounded (e.g. 1.9 million) |
+| K-036 | CAPEX budget announcement | MoF | Approved link is 404; Budget Statement (PDF) | Budgeted non-financial assets (capital expenditure) per fiscal year |
+| K-039 | Gross domestic savings rate | GASTAT | Excel + PDF (national accounts) | Calculated, yearly: (GDP - final consumption) / GDP; also gross saving / GDP |
+
+Not automated (no public link): K-001-B, K-002-B, K-010, K-022, K-023, K-033 (internal/manual);
+K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-032 (on hold); K-028, K-038 (excluded).
+
+## Open points for the KPI owners
+
+- K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one.
+- K-007: the approved link (9516309) has no capital-goods split; report 9516308 (end use = GFCF) is used.
+- K-026: table 14 has several shares. Which one is the KPI: banks' MSME share of bank credit, or the total including finance companies?
+- K-035: the bulletin gives the total rounded to 0.1 million. An exact count needs another source.
+- K-036: the approved MoF link returns 404. The figure is read from the Budget Statement on mof.gov.sa/general-budget-<year> (published in SAR billion).
+- K-039: two definitions are extracted: gross domestic savings (GDP minus final consumption) and gross national saving, both as % of GDP.
+- K-015: Saudi Exchange answers HTTP 403 to GitHub-hosted runners. A self-hosted runner in Saudi Arabia would fix it.
+- K-004 and K-027 are the same DataSaudi series.
+
+## Maintenance
+
+- A failing KPI shows in the run summary and in `data/run_report.json` with the exact error.
+- To repair a parser: run the workflow with extract off and raw on, fetch the `raw-sources` branch, and test the parser locally on the saved files.
+- To rebuild one KPI's history after a parser fix: `python extract_kpis.py --only K-002 --reset K-002`
+- www.mof.gov.sa does not send its intermediate certificate; `certs/` holds the public DigiCert intermediate used to verify it.
