@@ -262,7 +262,7 @@ def _ca_bundle():
 
 def _session() -> requests.Session:
     s = requests.Session()
-    retry = Retry(total=4, connect=4, read=3, status=3, backoff_factor=3,
+    retry = Retry(total=3, connect=3, read=2, status=3, backoff_factor=3,
                   status_forcelist=(429, 500, 502, 503, 504),
                   allowed_methods=frozenset({"GET", "POST"}), raise_on_status=False)
     adapter = HTTPAdapter(max_retries=retry, pool_connections=10, pool_maxsize=10)
@@ -281,11 +281,37 @@ def _short(url: str, n: int = 120) -> str:
     return url if len(url) <= n else url[:n] + "..."
 
 
+_HOST_FAILURES: dict[str, int] = {}
+
+
 def fetch(url: str, *, method: str = "GET", params=None, headers=None, json_body=None,
-          timeout=TIMEOUT) -> requests.Response:
+          timeout=TIMEOUT, max_seconds: float = 240) -> requests.Response:
+    """HTTP request with retries, a hard limit on total download time (slow sites trickle data)
+    and a per-run circuit breaker: after two network failures a host is skipped for the rest of the run."""
+    host = requests.utils.urlparse(url).hostname or ""
+    if _HOST_FAILURES.get(host, 0) >= 2:
+        raise SourceError(f"Skipped: {host} failed twice earlier in this run")
+    try:
+        return _fetch(url, method, params, headers, json_body, timeout, max_seconds)
+    except SourceError as error:
+        if "HTTP " not in str(error):  # network errors and slow downloads count; HTTP answers do not
+            _HOST_FAILURES[host] = _HOST_FAILURES.get(host, 0) + 1
+        raise
+
+
+def _fetch(url, method, params, headers, json_body, timeout, max_seconds) -> requests.Response:
+    started = time.monotonic()
     try:
         r = SESSION.request(method, url, params=params, headers=headers, json=json_body,
-                            timeout=timeout, verify=VERIFY)
+                            timeout=timeout, verify=VERIFY, stream=True)
+        if r.status_code == 200:
+            chunks = []
+            for chunk in r.iter_content(chunk_size=65536):
+                chunks.append(chunk)
+                if time.monotonic() - started > max_seconds:
+                    r.close()
+                    raise SourceError(f"Download exceeded {max_seconds:.0f}s: {_short(url)}")
+            r._content = b"".join(chunks)
     except requests.exceptions.SSLError as error:
         raise SourceError(f"TLS error for {_short(url)}: {error}") from error
     except requests.exceptions.RequestException as error:
@@ -614,9 +640,14 @@ def job_datasaudi_capex():
 DOC_HREF = re.compile(r"""["'](?:https://www\.stats\.gov\.sa)?(/documents/\d+/\d+/[^"'<>\s]+)["']""")
 
 
+_PAGES: dict[str, str] = {}
+
+
 def gastat_documents(category: int, lang: str = "en"):
     page = GS_TAB.format(lang, category)
-    html = unescape(fetch(page).text)
+    if page not in _PAGES:  # the same page serves several KPIs
+        _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
+    html = _PAGES[page]
     docs, seen = [], set()
     for match in DOC_HREF.finditer(html):
         path = match.group(1)
