@@ -25,6 +25,31 @@ def xlsx_bytes(sheets: dict) -> bytes:
     return buf.getvalue()
 
 
+def months_ago(n: int) -> tuple[int, int]:
+    """(year, month) n months before the current month, Riyadh time."""
+    today = ek.datetime.now(ek.RIYADH).date()
+    index = today.year * 12 + today.month - 1 - n
+    return index // 12, index % 12 + 1
+
+
+def run_jobs(jobs, reset=frozenset()):
+    orig, pause = ek.JOBS, ek.RETRY_PAUSE_SECONDS
+    ek.JOBS, ek.RETRY_PAUSE_SECONDS = jobs, 0
+    try:
+        return ek.run(None, set(reset))
+    finally:
+        ek.JOBS, ek.RETRY_PAUSE_SECONDS = orig, pause
+
+
+def result(report, kpi_id):
+    return next(r for r in report["results"] if r["kpi_id"] == kpi_id)
+
+
+def stored_obs(kpi_id=None):
+    rows = json.loads((ek.DATA_DIR / "observations.json").read_text())["observations"]
+    return [o for o in rows if kpi_id is None or o["kpi_id"] == kpi_id]
+
+
 class FakeResponse:
     def __init__(self, payload=None, text="", content=b""):
         self._payload, self.text, self.content, self.status_code = payload, text, content, 200
@@ -139,6 +164,45 @@ class Workbooks(unittest.TestCase):
         self.assertEqual(values[("LCs settled and bills received", "2026-10")], 21000.0)
         self.assertEqual(len(values), 4)
 
+    def itr_rows(self, extra_col=False, oil_sep=86000.0):
+        def r(*cells):
+            cells = list(cells)
+            return cells[:3] + ["x"] + cells[3:] if extra_col else cells
+        n = None
+        return [
+            [n] * 16, r("الصادرات السلعية، شهري، القيمة"), r("Goods exports, monthly, value"),
+            r("السنة Year", "الشهر", "Month", "الصادرات الوطنية National exports", n, n, n, n, n, n, n,
+              "إعادة تصدير Re-exports", n, n, n, "إجمالي الصادرات Total exports"),
+            r(n, n, n, "الصادرات غير بترولية Non-oil exports", n, "التغير على أساس: Change based on", n,
+              "الصادرات البترولية Oil exports", n, "التغير على أساس: Change based on", n, n, n, "Change", n, n),
+            r(n, n, n, "القيمة Value", "(%) total", "دوري Period", "سنوي Yearly", "القيمة Value", "(%) total",
+              "دوري Period", "سنوي Yearly", "القيمة Value", "(%) total", "دوري Period", "سنوي Yearly", "القيمة Value"),
+            r("2026", "أغسطس", "August", 18000.0, 1, 2, 3, 85000.0, 1, 2, 3, 10000.0, 1, 2, 3, 113000.0),
+            r("2026*", "سبتمبر", "September", 18223.8, 1, 2, 3, oil_sep, 1, 2, 3, 10142.6, 1, 2, 3,
+              18223.8 + 86000.0 + 10142.6),
+            r("2026", "الربع الثالث", "Q3", 50000.0, 1, n, n, 250000.0, 1, n, n, 30000.0, 1, n, n, 330000.0),
+        ]
+
+    def run_itr(self, rows):
+        content = xlsx_bytes({"1.2": rows})
+        orig = ek.gastat_documents, ek.fetch
+        ek.gastat_documents = lambda *a, **k: ("p", [("ITR_Sep2026 (1).xlsx", "u", 0)], "")
+        ek.fetch = lambda url, **kw: FakeResponse(content=content)
+        try:
+            return ek.job_gastat_itr()[0]
+        finally:
+            ek.gastat_documents, ek.fetch = orig
+
+    def test_itr_columns_found_by_header(self):
+        for extra in (False, True):  # an inserted column must not shift the values
+            out = self.run_itr(self.itr_rows(extra_col=extra))
+            oil = {o.period: (o.value, o.status) for o in out["K-011"]}
+            self.assertEqual(oil, {"2026-08": (85000.0, "Reported"), "2026-09": (86000.0, "Preliminary")})
+            k8 = {(o.series, o.period): o.value for o in out["K-008"]}
+            self.assertAlmostEqual(k8[("Non-oil exports incl. re-exports", "2026-09")], 28366.4)
+        with self.assertRaises(ek.SourceError):  # parts no longer add up to total exports
+            self.run_itr(self.itr_rows(oil_sep=-4.6))
+
     def test_mof_capex(self):
         rows = [["Expenditures"], [None, "Budget 2026", "Q1", "Q2", "Q3"], [None, None, 2026, 2026, 2026],
                 ["Compensation", 500000, 130000, 131000, 132000],
@@ -238,6 +302,14 @@ class Mc(unittest.TestCase):
         self.assertEqual(ek.parse_mc_total_crs([ecommerce, page]), (1900000, "rounded"))
 
 
+class McWholeMillions(unittest.TestCase):
+    def test_total_crs_whole_millions(self):
+        lines = ["سجل تجاري قائم في", "2 05 سجل تجاري مصدر خلال", "المملكه حتي نهايه الربع",
+                 "مليون الف الربع الرابع 6202"]
+        page = "\n".join(line[::-1] for line in lines)
+        self.assertEqual(ek.parse_mc_total_crs([page]), (2000000, "rounded"))
+
+
 class BudgetStatement(unittest.TestCase):
     def test_capex_budget_of_the_statement_year(self):
         visual = lambda lines: "\n".join(line[::-1] for line in lines)  # noqa: E731
@@ -313,37 +385,76 @@ class Storage(unittest.TestCase):
         ek.DATA_DIR = self._data
         shutil.rmtree(self.tmp)
 
-    def test_run_merge_latest(self):
-        old = [ek.obs_month("K-005", "Total imports", 2025, 9, 60000, "SAR million", "u"),
-               ek.obs_range("K-018", "Transactions (count)", ek.date(2026, 1, 1), ek.date(2026, 1, 7), 5, "t", "u")]
-        ek.write_outputs(old, {"results": []})
-        fresh_jobs = [
-            ek.Job("t1", ("K-005",), lambda: ({"K-005": [ek.obs_month("K-005", "Total imports", 2026, 9, 74131.1,
+    def permits(self, months, value=lambda i: 5000 + i, start=1):
+        return [ek.obs_month("K-013", "Building permits issued", *months_ago(n), value(n), "permits", "u")
+                for n in range(start, start + months)]
+
+    def test_history_is_kept_and_new_periods_added(self):
+        last, year_before = months_ago(1), months_ago(13)
+        ek.write_outputs([ek.obs_month("K-005", "Total imports", *year_before, 60000, "SAR million", "u")],
+                         {"results": []})
+        report = run_jobs([
+            ek.Job("t1", ("K-005",), lambda: ({"K-005": [ek.obs_month("K-005", "Total imports", *last, 74131.1,
                                                                       "SAR million", "u")]}, {})),
-            ek.Job("t2", ("K-018",), lambda: ({"K-018": [ek.obs_range("K-018", "Transactions (count)",
-                                                                      ek.date(2026, 11, 2), ek.date(2026, 11, 8), 9,
-                                                                      "t", "u")]}, {}), merge=True),
-            ek.Job("t3", ("K-015",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 403")), merge=True),
-        ]
-        orig = ek.JOBS
-        ek.JOBS = fresh_jobs
-        try:
-            report = ek.run(None, set())
-        finally:
-            ek.JOBS = orig
-        stored = json.loads((ek.DATA_DIR / "observations.json").read_text())["observations"]
-        k5 = [o for o in stored if o["kpi_id"] == "K-005"]
-        k18 = [o for o in stored if o["kpi_id"] == "K-018"]
-        self.assertEqual([o["period"] for o in k5], ["2026-09"])          # replaced
-        self.assertEqual(len(k18), 2)                                      # merged
+            ek.Job("t3", ("K-015",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 403"))),
+        ])
+        self.assertEqual(len(stored_obs("K-005")), 2)  # the older period is kept
         status = {r["kpi_id"]: r["status"] for r in report["results"]}
-        self.assertEqual(status["K-005"], "ok")
-        self.assertEqual(status["K-015"], "failed")
-        self.assertEqual(status["K-010"], "manual")
-        latest = ek.build_latest([ek.obs_month("K-005", "T", 2025, 9, 100, "SAR million", "u"),
-                                  ek.obs_month("K-005", "T", 2026, 9, 110, "SAR million", "u")])
-        self.assertAlmostEqual(latest[0]["yoy_growth_pct"], 10.0)
+        self.assertEqual((status["K-005"], status["K-015"], status["K-010"]), ("ok", "failed", "manual"))
+        latest = json.loads((ek.DATA_DIR / "latest.json").read_text())["latest"]
+        self.assertAlmostEqual(latest[0]["yoy_growth_pct"], round((74131.1 / 60000 - 1) * 100, 4))
         self.assertIn("K-005", ek.markdown_summary(report))
+
+    def test_shrinking_source_does_not_delete_history(self):
+        ek.write_outputs(self.permits(24), {"results": []})
+        report = run_jobs([ek.Job("sts", ("K-013",), lambda: ({"K-013": self.permits(2)}, {}))])
+        self.assertEqual(len(stored_obs("K-013")), 24)
+        self.assertEqual(result(report, "K-013")["status"], "ok")
+
+    def test_consistency_guard_blocks_shifted_values(self):
+        ek.write_outputs(self.permits(12), {"results": []})
+        shifted = lambda: ({"K-013": self.permits(12, value=lambda i: -4.6 * i)}, {})  # noqa: E731 - wrong column
+        report = run_jobs([ek.Job("sts", ("K-013",), shifted)])
+        row = next(r for r in report["results"] if r["kpi_id"] == "K-013")
+        self.assertEqual(row["status"], "failed")
+        self.assertIn("Consistency check failed", row["message"])
+        self.assertTrue(all(o["value"] >= 5000 for o in stored_obs("K-013")))  # stored values untouched
+        report = run_jobs([ek.Job("sts", ("K-013",), shifted)], reset={"K-013"})  # a genuine change: --reset
+        self.assertEqual(next(r for r in report["results"] if r["kpi_id"] == "K-013")["status"], "ok")
+        self.assertTrue(all(o["value"] <= 0 for o in stored_obs("K-013")))
+
+    def test_small_revisions_pass_the_guard(self):
+        ek.write_outputs(self.permits(12), {"results": []})
+        revised = lambda: ({"K-013": self.permits(12, value=lambda i: 5000 + i + (300 if i < 3 else 0))}, {})  # noqa
+        report = run_jobs([ek.Job("sts", ("K-013",), revised)])
+        self.assertEqual(result(report, "K-013")["status"], "ok")
+
+    def test_reset_keeps_series_of_a_failed_job(self):
+        q = ek.obs_quarter
+        y = months_ago(3)[0]
+        ek.write_outputs([q("K-016", "DataSaudi (MoF)", y, 1, 40000, "SAR million", "u"),
+                          q("K-016", "MoF actual", y, 1, 41000, "SAR million", "u")], {"results": []})
+        run_jobs([ek.Job("ds", ("K-016",), lambda: ({"K-016": [q("K-016", "DataSaudi (MoF)", y, 2, 42000,
+                                                                 "SAR million", "u")]}, {})),
+                  ek.Job("mof", ("K-016",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 404")))],
+                 reset={"K-016"})
+        series = sorted({(o["series"], o["period"]) for o in stored_obs("K-016")})
+        self.assertEqual(series, [("DataSaudi (MoF)", f"{y}-Q2"), ("MoF actual", f"{y}-Q1")])
+
+    def test_stale_source_is_flagged(self):
+        old = [ek.obs_month("K-013", "Building permits issued", *months_ago(n), 5000, "permits", "u")
+               for n in (30, 31)]
+        report = run_jobs([ek.Job("sts", ("K-013",), lambda: ({"K-013": old}, {}))])
+        row = result(report, "K-013")
+        self.assertEqual(row["status"], "stale")
+        self.assertIn("has not published newer data", row["message"])
+
+    def test_job_errors_become_warnings(self):
+        job = ek.Job("mof", ("K-016",), lambda: ({"K-016": [ek.obs_quarter("K-016", "MoF actual", *months_ago(4)[:1],
+                                                                            1, 1.0, "SAR million", "u")]},
+                                                 {"errors": ["2025: HTTP 500"]}))
+        report = run_jobs([job])
+        self.assertEqual(result(report, "K-016")["warnings"], ["mof: 2025: HTTP 500"])
 
     def test_second_attempt_after_network_error(self):
         calls = {"n": 0}
@@ -352,16 +463,11 @@ class Storage(unittest.TestCase):
             calls["n"] += 1
             if calls["n"] == 1:
                 raise ek.SourceError("Network error for https://example: ReadTimeout")
-            return {"K-013": [ek.obs_month("K-013", "Building permits issued", 2026, 9, 1200, "permits", "u")]}, {}
+            return {"K-013": [ek.obs_month("K-013", "Building permits issued", *months_ago(1), 1200, "permits",
+                                           "u")]}, {}
 
-        orig, pause = ek.JOBS, ek.RETRY_PAUSE_SECONDS
-        ek.JOBS = [ek.Job("flaky", ("K-013",), flaky),
-                   ek.Job("blocked", ("K-015",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 403")))]
-        ek.RETRY_PAUSE_SECONDS = 0
-        try:
-            report = ek.run(None, set())
-        finally:
-            ek.JOBS, ek.RETRY_PAUSE_SECONDS = orig, pause
+        report = run_jobs([ek.Job("flaky", ("K-013",), flaky),
+                           ek.Job("blocked", ("K-015",), lambda: (_ for _ in ()).throw(ek.SourceError("HTTP 403")))])
         rows = {r["kpi_id"]: r for r in report["results"]}
         self.assertEqual(calls["n"], 2)
         self.assertEqual(rows["K-013"]["status"], "ok")

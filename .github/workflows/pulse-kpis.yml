@@ -40,7 +40,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -94,11 +94,16 @@ jobs:
           for d in data debug; do [ -d "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then
             echo "No data changes."
-          else
-            git commit -m "KPI data update $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash || true
-            git push
+            exit 0
           fi
+          git commit -m "KPI data update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "Push attempt $attempt failed; retrying in 15 s"
+            sleep 15
+          done
+          echo "Could not push the data commit" >&2
+          exit 1
 
       - name: Fail if an automated KPI failed
         if: github.event_name != 'workflow_dispatch' || inputs.extract

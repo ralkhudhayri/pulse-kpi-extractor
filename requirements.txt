@@ -1,6 +1,14 @@
-requests>=2.31
-urllib3>=2.0
-certifi
-openpyxl>=3.1
-pypdf>=4.0
-pdfplumber>=0.11
+# Pinned to the versions tested on the GitHub runner (December 2026), so that a library upgrade cannot
+# silently change how a PDF or workbook is read. To upgrade: change a version, push, and check that the
+# unit tests and the run stay green. certifi (the CA bundle) is left open so certificates stay current.
+requests==2.34.2
+urllib3==2.8.0
+idna==3.20
+charset_normalizer==3.5.3
+certifi>=2026.11.20
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+pypdf==7.2.0
+pdfplumber==0.11.11
+pdfminer.six==20260107
+pypdfium2==5.15.2

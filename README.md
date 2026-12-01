@@ -10,6 +10,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 - المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
 - يُقرأ من PDF في ثلاث KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة)، K-036 (بيان الميزانية). الباقي يُقرأ من Excel أو API لأنها أدق.
 - لو فشل مصدر بسبب الشبكة، السكربت يعيد المحاولة مرة ثانية بعد دقيقتين. لو فشل نهائياً، يتسجل الخطأ في `data/run_report.json` وتبقى آخر قيم محفوظة كما هي.
+- التاريخ ما ينمسح أبداً في التشغيل العادي. ولو تغيّر شكل ملف المصدر، السكربت يفشل بوضوح بدل ما يكتب أرقام غلط. ولو مصدر وقف تحديث، تطلع حالته "stale".
 
 ## How it runs
 
@@ -17,6 +18,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 - Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
 - A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
 - The last step turns the run red if an automated KPI failed, except K-015 (Saudi Exchange blocks GitHub-hosted runners).
+- A KPI whose newest period is too old (monthly data older than 200 days after the period ends, quarterly 300, yearly 760, weekly 45) gets the status "stale": the source has stopped publishing. It does not turn the run red, but it shows in the summary and in `run_report.json`.
 - A push that changes the script also writes `debug/` (structure dumps of some source files).
 
 Manual run: Actions > PULSE KPI extraction > Run workflow. The options are:
@@ -48,7 +50,13 @@ Run locally (needs internet access to the Saudi sources):
 
 Units: money is in SAR million (divide by 1,000 for SAR billion). Each row carries its own unit.
 `status` is "Preliminary" when the source marks a figure as preliminary (GASTAT's `*`).
-History is kept: sources that only show recent periods (POS, TASI, MoF files, FDI, budget statements) are merged with stored history.
+History is never deleted by a normal run: fresh values replace stored values of the same period, and periods a source no longer shows are kept.
+
+Safety checks, so that a changed source layout makes a KPI fail instead of writing wrong numbers:
+
+- Columns are found by their header text where tables have headers (ITR, STS, SAMA table 14, BCI).
+- Values must pass range checks. For example, the ITR parts must add up to total exports, and the BCI index must stay in range.
+- If most stored periods of a series would change by more than 20%, or its unit changes, nothing is written. The KPI fails with "Consistency check failed".
 
 ## KPI coverage
 
@@ -96,5 +104,6 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 
 - A failing KPI shows in the run summary and in `data/run_report.json` with the exact error.
 - To repair a parser: run the workflow with extract off and raw on, fetch the `raw-sources` branch, and test the parser locally on the saved files.
-- To rebuild one KPI's history after a parser fix: `python extract_kpis.py --only K-002 --reset K-002`
+- After a genuine change at the source (a rebase, a new unit) that the consistency check blocks, or after a parser fix: `python extract_kpis.py --only K-002 --reset K-002` drops that KPI's stored history and keeps the fresh data.
+- Library versions are pinned in `requirements.txt` (only the CA bundle `certifi` is left open). To upgrade, change a version, push, and check that the tests and the run stay green.
 - www.mof.gov.sa does not send its intermediate certificate; `certs/` holds the public DigiCert intermediate used to verify it.

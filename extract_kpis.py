@@ -10,7 +10,7 @@ from its approved public source and writes normalised outputs to ./data.
 Usage
     python extract_kpis.py                    extract all automated KPIs
     python extract_kpis.py --only K-005,K-017 extract selected KPIs
-    python extract_kpis.py --reset K-002      replace (not merge) stored history of a KPI
+    python extract_kpis.py --reset K-002      drop the stored history of a KPI and keep only fresh data
     python extract_kpis.py --inspect          dump source-file structures to ./debug
     python extract_kpis.py --save-raw DIR     download the newest source files into DIR (parser work)
     python extract_kpis.py --summary FILE     also write a Markdown run summary
@@ -690,6 +690,50 @@ def _monthly_rows(rows, year_col: int, month_col: int):
             yield int(year), month, row
 
 
+def _itr_columns(rows: list[list]) -> dict[str, int]:
+    """Columns of ITR table 1.2 found by their header text (three header rows above the data):
+    group (National exports / Re-exports / Total exports), sub-group (Non-oil / Oil) and 'Value'."""
+    header = rows[:12]
+    width = max((len(r) for r in header), default=0)
+
+    def plain(row):
+        return [" ".join(str(row[i]).split()) if i < len(row) and row[i] is not None else "" for i in range(width)]
+
+    def filled(row):
+        out, last = [], ""
+        for text in plain(row):
+            last = text or last
+            out.append(last)
+        return out
+
+    value_row = next((k for k, r in enumerate(header)
+                      if k >= 2 and sum(bool(re.search(r"\bvalue\b", t, re.I)) for t in plain(r)) >= 3), None)
+    if value_row is None:
+        raise SourceError("ITR table 1.2: header rows not found")
+    top, mid, low = filled(header[value_row - 2]), filled(header[value_row - 1]), plain(header[value_row])
+    cols: dict[str, int] = {}
+    for i in range(width):
+        if not re.search(r"\bvalue\b", low[i], re.I):
+            continue
+        if re.search(r"re-?\s*export", top[i], re.I):
+            cols.setdefault("reexp", i)
+        elif re.search(r"total\s+exports", top[i], re.I):
+            cols.setdefault("total", i)
+        elif re.search(r"national\s+export", top[i], re.I):
+            if re.search(r"non-?\s*oil", mid[i], re.I):
+                cols.setdefault("nonoil", i)
+            elif re.search(r"\boil", mid[i], re.I):
+                cols.setdefault("oil", i)
+    names = plain(header[value_row - 2])
+    cols["year"] = next((i for i, t in enumerate(names) if re.search(r"\byear\b|السنة", t, re.I)), 0)
+    month = next((i for i, t in enumerate(names) if re.fullmatch(r"month", t, re.I)), None)
+    missing = sorted({"nonoil", "oil", "reexp", "total"} - set(cols)) + ([] if month is not None else ["month"])
+    if missing:
+        raise SourceError(f"ITR table 1.2: columns not found by header ({missing})")
+    cols["month"] = month
+    return cols
+
+
 def job_gastat_itr():
     _, docs, _ = gastat_documents(123481, "ar")
     period, name, url = newest_doc(docs, include=r"^ITR", exclude=r"non", ext=".xlsx", period=month_in_name)
@@ -698,22 +742,28 @@ def job_gastat_itr():
         sheet = find_sheet(wb, "1.2")
         if not sheet:
             raise SourceError(f"{name}: sheet 1.2 not found ({wb.sheetnames})")
-        k8, k11 = [], []
-        for y, m, row in _monthly_rows(sheet_rows(wb, sheet), 0, 2):
-            status = prelim(row[0])
-            national, oil, reexp = num(at(row, 3)), num(at(row, 7)), num(at(row, 11))
-            if oil is not None:
-                k11.append(obs_month("K-011", "Oil exports", y, m, oil, SAR_MN, url, status, f"GASTAT {name}, table 1.2"))
-            if national is not None:
-                k8.append(obs_month("K-008", "National non-oil exports", y, m, national, SAR_MN, url, status,
-                                    f"GASTAT {name}, table 1.2"))
-            if reexp is not None:
-                k8.append(obs_month("K-008", "Re-exports", y, m, reexp, SAR_MN, url, status, f"GASTAT {name}, table 1.2"))
-            if national is not None and reexp is not None:
-                k8.append(obs_month("K-008", "Non-oil exports incl. re-exports", y, m, national + reexp, SAR_MN, url,
-                                    status, "Calculated: national non-oil exports + re-exports."))
+        rows = sheet_rows(wb, sheet)
     finally:
         wb.close()
+    cols = _itr_columns(rows)
+    k8, k11, mismatches = [], [], []
+    for y, m, row in _monthly_rows(rows, cols["year"], cols["month"]):
+        status = prelim(row[cols["year"]])
+        national, oil, reexp, total = (num(at(row, cols[k])) for k in ("nonoil", "oil", "reexp", "total"))
+        if None in (national, oil, reexp, total):
+            continue
+        if national <= 0 or oil <= 0 or reexp < 0 or abs(national + oil + reexp - total) > max(1.0, 0.005 * total):
+            mismatches.append(f"{y}-{m:02d}")  # parts must be positive and add up to total exports
+            continue
+        note = f"GASTAT {name}, table 1.2"
+        k11.append(obs_month("K-011", "Oil exports", y, m, oil, SAR_MN, url, status, note))
+        k8.append(obs_month("K-008", "National non-oil exports", y, m, national, SAR_MN, url, status, note))
+        k8.append(obs_month("K-008", "Re-exports", y, m, reexp, SAR_MN, url, status, note))
+        k8.append(obs_month("K-008", "Non-oil exports incl. re-exports", y, m, national + reexp, SAR_MN, url,
+                            status, "Calculated: national non-oil exports + re-exports."))
+    if mismatches:
+        raise SourceError(f"{name}: table 1.2 parts do not add up to total exports in {len(mismatches)} months "
+                          f"({', '.join(mismatches[:4])}) - layout changed?")
     if not k8 or not k11:
         raise SourceError(f"{name}: no monthly rows in table 1.2")
     return {"K-008": k8, "K-011": k11}, {"file": name, "file_url": url}
@@ -727,20 +777,33 @@ def job_gastat_sts():
         sheet = find_sheet(wb, "7")
         if not sheet:
             raise SourceError(f"{name}: sheet 7 not found ({wb.sheetnames})")
-        out = []
-        for row in sheet_rows(wb, sheet)[9:]:
-            if len(row) < 13:
-                continue
-            year = num(row[0])
-            if not year or not 1990 < year < 2100:
-                continue
-            for month, cell in enumerate(row[1:13], start=1):
-                value = num(cell)
-                if value is not None:
-                    out.append(obs_month("K-013", "Building permits issued", int(year), month, value, "permits",
-                                         url, prelim(cell), f"GASTAT {name}, table 7"))
+        rows = sheet_rows(wb, sheet)
     finally:
         wb.close()
+
+    def month_of(cell):
+        return MONTHS_EN.get(norm(cell)[:3]) if isinstance(cell, str) and norm(cell)[:3].isalpha() else None
+
+    header = next((k for k, r in enumerate(rows[:25]) if sum(month_of(c) is not None for c in r) >= 12), None)
+    if header is None:
+        raise SourceError(f"{name}: table 7 month header (Jan..Dec) not found")
+    months = {i: month_of(c) for i, c in enumerate(rows[header]) if month_of(c)}
+    year_col = next((i for i, c in enumerate(rows[header]) if isinstance(c, str) and re.search(r"السنة|year", c, re.I)),
+                    0)
+    out = []
+    for row in rows[header + 1:]:
+        year = num(at(row, year_col))
+        if not year or not 1990 < year < 2100:
+            continue
+        for i, month in months.items():
+            cell = at(row, i)
+            value = num(cell)
+            if value is None:
+                continue
+            if not (0 <= value < 200_000 and float(value).is_integer()):
+                raise SourceError(f"{name}: table 7 value {value!r} for {int(year)}-{month:02d} is not a permit count")
+            out.append(obs_month("K-013", "Building permits issued", int(year), month, value, "permits", url,
+                                 prelim(cell), f"GASTAT {name}, table 7"))
     if not out:
         raise SourceError(f"{name}: table 7 had no values")
     return {"K-013": out}, {"file": name, "file_url": url}
@@ -794,6 +857,9 @@ def job_gastat_bci():
                     value = num(row[i]) if i < len(row) else None
                     if value is None:
                         continue
+                    if not (0 < value < 200 if sheet_name == "2" else -1 <= value <= 1):  # index / change as fraction
+                        raise SourceError(f"{name}: sheet {sheet_name} value {value} for {period:%Y-%m} is out of "
+                                          "range (layout or unit changed?)")
                     out.append(obs_month("K-021", f"{label} - {measure}", period.year, period.month,
                                          value * factor, unit, url, prelim(row[i]), f"GASTAT {name}, table {sheet_name}"))
     finally:
@@ -918,7 +984,7 @@ def job_gastat_gdp_quarterly():
     _, docs, _ = gastat_documents(120038, "en")
     _, name, url = newest_doc(docs, include=r"GDP", exclude=r"flash", ext=".xlsx", period=quarter_in_text)
     wb = load_xlsx(fetch(url).content)
-    found: dict[str, tuple[str, dict, set]] = {}
+    found: dict[str, tuple[str, dict, set, str]] = {}
     try:
         for sheet in wb.sheetnames:
             rows = sheet_rows(wb, sheet)
@@ -926,6 +992,7 @@ def job_gastat_gdp_quarterly():
             if "expenditure" not in title or "million" not in title or re.search(r"growth|index|deflator", title):
                 continue  # GDP by expenditure in SAR million: nominal (1.7) and real chain-linked (2.17)
             kind = "real" if re.search(r"\breal\b|chain", title) else "nominal"
+            base = re.search(r"chain[\s-]*linked\D{0,5}((?:19|20)\d{2})", title)
             cols = _period_columns(rows)
             if kind in found or not cols or any(q is None for _, q in cols.values()):
                 continue
@@ -933,16 +1000,18 @@ def job_gastat_gdp_quarterly():
                 if re.search(r"gross\s+fixed\s+capital\s+formation", _row_label(row), re.I):
                     values = {cols[i]: num(row[i]) for i in cols if i < len(row) and num(row[i]) is not None}
                     if values:
-                        found[kind] = (sheet, values, {cols[i] for i in _starred_columns(rows) if i in cols})
+                        found[kind] = (sheet, values, {cols[i] for i in _starred_columns(rows) if i in cols},
+                                       f"GFCF (real, chain-linked {base.group(1)} prices)" if kind == "real" and base
+                                       else "GFCF (real, chain-linked prices)" if kind == "real"
+                                       else "GFCF (current prices)")
                     break
     finally:
         wb.close()
     if "nominal" not in found:
         raise SourceError(f"{name}: GFCF row not found in the GDP-by-expenditure (SAR million) table (see debug/)")
-    labels = {"nominal": "GFCF (current prices)", "real": "GFCF (real, chain-linked 2023 prices)"}
-    out = [obs_quarter("K-002", labels[kind], y, q, v, SAR_MN, url,
+    out = [obs_quarter("K-002", label, y, q, v, SAR_MN, url,
                        "Preliminary" if (y, q) in preliminary else "Reported", f"GASTAT {name}, table {sheet}")
-           for kind, (sheet, values, preliminary) in found.items() for (y, q), v in sorted(values.items())]
+           for sheet, values, preliminary, label in found.values() for (y, q), v in sorted(values.items())]
     return {"K-002": out}, {"file": name, "file_url": url, "tables": {k: v[0] for k, v in found.items()}}
 
 
@@ -1312,7 +1381,10 @@ def mof_year_pages(first_year: int = 2022) -> dict[int, str]:
             pages.setdefault(int(m.group(2)), urljoin(MOF_LIST, m.group(1)))
     except SourceError:
         pass
-    pages = pages or dict(MOF_FALLBACK_PAGES)
+    if not pages:
+        pages = dict(MOF_FALLBACK_PAGES)
+        for year in range(max(pages) + 1, datetime.now(RIYADH).year + 1):
+            pages[year] = f"https://www.mof.gov.sa/ar/w/budget-performance-report-{year}"
     return {y: u for y, u in sorted(pages.items()) if y >= first_year}
 
 
@@ -1449,9 +1521,10 @@ def job_mof_budget_statement():
             out.append(obs)
             files.append(url)
         except SourceError as error:
-            errors.append(f"{year}: {error}")
+            if year == this_year or not re.search(r"HTTP 404|No Budget Statement link", str(error)):
+                errors.append(f"{year}: {error}")  # next year's page normally appears in December
     if not out:
-        raise SourceError("MoF Budget Statement: " + "; ".join(errors))
+        raise SourceError("MoF Budget Statement: " + ("; ".join(errors) or "no statement found"))
     return {"K-036": out}, {"files": files, "errors": errors}
 
 
@@ -1511,8 +1584,7 @@ def parse_mc_total_crs(pages: list[str]) -> tuple[float, str]:
             if ACTIVE_CRS in words:
                 window = lines[i:i + 4]
                 if any("مليون" in w for w, _ in window):
-                    millions.update(n for _, numbers in window for n in numbers
-                                    if 0 < n < 100 and not float(n).is_integer())
+                    millions.update(n for _, numbers in window for n in numbers if 0.5 <= n <= 20)
     if len(exact) == 1:
         return exact.pop(), "exact"
     if not exact and len(millions) == 1:
@@ -1619,11 +1691,10 @@ class Job:
     name: str
     kpis: tuple[str, ...]
     run: Callable[[], tuple[dict[str, list[Obs]], dict]]
-    merge: bool = False  # True: keep older stored periods the source no longer shows
 
 
 JOBS: list[Job] = [
-    Job("GASTAT DB - FDI", ("K-001",), job_gastat_fdi, merge=True),
+    Job("GASTAT DB - FDI", ("K-001",), job_gastat_fdi),
     Job("GASTAT DB - total imports", ("K-005",), job_gastat_imports_total),
     Job("GASTAT DB - capital goods imports", ("K-007",), job_gastat_imports_gfcf),
     Job("GASTAT DB - exports", ("K-012",), job_gastat_exports),
@@ -1631,20 +1702,20 @@ JOBS: list[Job] = [
     Job("DataSaudi - private-sector lending", ("K-004", "K-027"), job_datasaudi_lending),
     Job("DataSaudi - SAIBOR", ("K-009",), job_datasaudi_saibor),
     Job("DataSaudi - capital expenditures", ("K-016",), job_datasaudi_capex),
-    Job("MoF - budget performance workbooks", ("K-016",), job_mof, merge=True),
-    Job("MoF - Budget Statement (CAPEX budget)", ("K-036",), job_mof_budget_statement, merge=True),
+    Job("MoF - budget performance workbooks", ("K-016",), job_mof),
+    Job("MoF - Budget Statement (CAPEX budget)", ("K-036",), job_mof_budget_statement),
     Job("GASTAT - ITR workbook", ("K-008", "K-011"), job_gastat_itr),
     Job("GASTAT - STS workbook", ("K-013",), job_gastat_sts),
     Job("GASTAT - BCI workbook", ("K-021",), job_gastat_bci),
-    Job("GASTAT - SBS workbook", ("K-025",), job_gastat_sbs, merge=True),
-    Job("GASTAT - quarterly GDP workbook", ("K-002",), job_gastat_gdp_quarterly, merge=True),
-    Job("GASTAT - annual national accounts", ("K-039",), job_gastat_national_accounts, merge=True),
+    Job("GASTAT - SBS workbook", ("K-025",), job_gastat_sbs),
+    Job("GASTAT - quarterly GDP workbook", ("K-002",), job_gastat_gdp_quarterly),
+    Job("GASTAT - annual national accounts", ("K-039",), job_gastat_national_accounts),
     Job("SAMA - monthly bulletin", ("K-006",), job_sama_bulletin),
-    Job("SAMA - weekly POS PDFs", ("K-018",), job_sama_pos, merge=True),
+    Job("SAMA - weekly POS PDFs", ("K-018",), job_sama_pos),
     Job("SAMA - bulletin table 14 (MSME credit)", ("K-026",), job_sama_msme),
-    Job("MC - quarterly bulletin PDF", ("K-035",), job_mc, merge=True),
+    Job("MC - quarterly bulletin PDF", ("K-035",), job_mc),
     Job("Yamama - cement sales", ("K-003",), job_yamama),
-    Job("Saudi Exchange - TASI", ("K-015",), job_tadawul, merge=True),
+    Job("Saudi Exchange - TASI", ("K-015",), job_tadawul),
 ]
 
 
@@ -1706,25 +1777,21 @@ def build_latest(observations: list[Obs]) -> list[dict]:
 def write_outputs(observations: list[Obs], report: dict) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     (DATA_DIR / "kpi").mkdir(exist_ok=True)
-    generated = datetime.now(RIYADH).isoformat(timespec="seconds")
     rows = [asdict(o) for o in observations]
     (DATA_DIR / "observations.json").write_text(
-        json.dumps({"generated_at": generated, "count": len(rows), "observations": rows}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        json.dumps({"count": len(rows), "observations": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(DATA_DIR / "observations.csv", "w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=["kpi_name"] + OBS_FIELDS)
         writer.writeheader()
         for row in rows:
             writer.writerow({"kpi_name": CATALOG_BY_ID.get(row["kpi_id"], Kpi("", "", "", "", "", "", "", "")).name, **row})
     latest = build_latest(observations)
-    (DATA_DIR / "latest.json").write_text(
-        json.dumps({"generated_at": generated, "latest": latest}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DATA_DIR / "latest.json").write_text(json.dumps({"latest": latest}, ensure_ascii=False, indent=1), encoding="utf-8")
     for kpi in CATALOG:
         kpi_rows = [r for r in rows if r["kpi_id"] == kpi.id]
         if kpi_rows:
             (DATA_DIR / "kpi" / f"{kpi.id}.json").write_text(json.dumps(
-                {"generated_at": generated, "kpi": asdict(kpi), "observations": kpi_rows}, ensure_ascii=False, indent=1),
-                encoding="utf-8")
+                {"kpi": asdict(kpi), "observations": kpi_rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(DATA_DIR / "kpi_catalog.csv", "w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=[f.name for f in fields(Kpi)])
         writer.writeheader()
@@ -1738,6 +1805,34 @@ def write_outputs(observations: list[Obs], report: dict) -> None:
 # --------------------------------------------------------------------------------------
 RETRY_PAUSE_SECONDS = 120
 TRANSIENT_ERROR = re.compile(r"Network error|timed out|HTTP 5\d\d|Download exceeded|Skipped: ", re.I)
+# Newest period older than this (days after the period ends) => status "stale": the source stopped updating.
+MAX_AGE_DAYS = {"Daily": 14, "Weekly": 45, "Monthly": 200, "Quarterly": 300, "Yearly": 760}
+
+
+def consistency_problems(produced: dict[str, list[Obs]], stored: dict[tuple, Obs]) -> list[str]:
+    """Compare fresh values with the stored ones for the same periods. Revisions touch a few recent periods;
+    when most stored periods of a series change a lot (or the unit changes), the source layout or unit has
+    changed and the fresh numbers must not be written."""
+    problems = []
+    for kpi_id, items in produced.items():
+        by_series: dict[str, list[Obs]] = {}
+        for o in items:
+            by_series.setdefault(o.series, []).append(o)
+        for series, observations in by_series.items():
+            pairs = [(stored[o.key()], o) for o in observations if o.key() in stored]
+            units = {old.unit for old, _ in pairs} - {new.unit for _, new in pairs}
+            if units:
+                problems.append(f"{kpi_id} '{series}': unit changed from {sorted(units)}")
+                continue
+            if len(pairs) < 6:
+                continue
+            scale = sorted(abs(old.value) for old, _ in pairs)[len(pairs) // 2] or 1.0
+            changed = sum(1 for old, new in pairs
+                          if abs(new.value - old.value) > max(0.2 * abs(old.value), 0.05 * scale))
+            if changed > len(pairs) / 2:
+                problems.append(f"{kpi_id} '{series}': {changed} of {len(pairs)} stored periods changed by more "
+                                "than 20%")
+    return problems
 
 
 def run(only: set[str] | None, reset: set[str]) -> dict:
@@ -1745,6 +1840,7 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
     merge with the stored history and write all outputs."""
     started = time.time()
     history = load_history()
+    stored = {o.key(): o for o in history}
     selected = [job for job in JOBS if not only or set(job.kpis) & only]
     outcomes: dict[str, dict[str, dict]] = {}  # kpi -> job name -> outcome of the job's latest attempt
     produced_by: dict[str, dict] = {}  # job name -> {kpi: [Obs]} of its successful attempt
@@ -1769,7 +1865,16 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
                                                              "attempts": attempt}
             return isinstance(error, SourceError) and bool(TRANSIENT_ERROR.search(message))
         produced = {k: v for k, v in produced.items() if wanted(k) and v}
+        problems = consistency_problems({k: v for k, v in produced.items() if k not in reset}, stored)
+        if problems:
+            message = ("Consistency check failed, nothing written (layout or unit change? If the change is "
+                       "genuine, run with --reset): " + "; ".join(problems[:3]))
+            print(f"    FAILED in {time.time() - t0:.1f}s: {message}", flush=True)
+            for kpi_id in filter(wanted, job.kpis):
+                outcomes.setdefault(kpi_id, {})[job.name] = {"status": "failed", "message": message}
+            return False
         produced_by[job.name] = produced
+        warnings = [str(e) for key in ("errors", "report_errors") for e in (meta.get(key) or [])]
         for kpi_id in filter(wanted, job.kpis):
             items = produced.get(kpi_id)
             if not items:
@@ -1779,7 +1884,8 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
             latest = max(items, key=lambda o: (o.period_start, o.period))
             outcomes.setdefault(kpi_id, {})[job.name] = {
                 "status": "ok", "observations": len(items), "series": sorted({o.series for o in items}),
-                "latest_period": latest.period_start, "meta": meta, "attempts": attempt}
+                "latest_period": latest.period_start, "meta": meta, "attempts": attempt,
+                "warnings": [f"{job.name}: {w}" for w in warnings]}
         print(f"    ok in {time.time() - t0:.1f}s: " + ", ".join(f"{k}={len(v)}" for k, v in produced.items()),
               flush=True)
         return False
@@ -1794,12 +1900,9 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
             execute(job, 2)
 
     fresh: dict[str, list[Obs]] = {}
-    replace: set[tuple[str, str]] = set()  # (kpi, series) fully re-read from a full-history source
     for job in selected:
         for kpi_id, items in produced_by.get(job.name, {}).items():
             fresh.setdefault(kpi_id, []).extend(items)
-            if not job.merge:
-                replace.update((kpi_id, o.series) for o in items)
 
     results: dict[str, dict] = {}
     for kpi_id, by_job in outcomes.items():
@@ -1813,6 +1916,7 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
                 entry["meta"].update(o["meta"])
             if any(o.get("attempts", 1) > 1 for o in ok.values()):
                 entry["attempts"] = 2
+            problems += [w for o in ok.values() for w in o.get("warnings", [])]
             if problems:
                 entry["warnings"] = problems
         else:
@@ -1823,13 +1927,35 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
                 entry["attempts"] = last["attempts"]
         results[kpi_id] = entry
 
-    reset_done = {k for k in reset if k in fresh}  # only drop history when fresh data arrived
-    by_key = {o.key(): o for o in history
-              if (o.kpi_id, o.series) not in replace and o.kpi_id not in reset_done}
+    # History is never dropped by a normal run: fresh observations replace stored ones with the same key and
+    # stored periods a source no longer shows are kept. --reset drops a KPI's stored series, but only when fresh
+    # data arrived, and only the fresh series unless every job of the KPI succeeded.
+    dropped: set[tuple[str, str]] = set()
+    for kpi_id in reset & set(fresh):
+        if all(o["status"] == "ok" for o in outcomes.get(kpi_id, {}).values()):
+            dropped |= {(o.kpi_id, o.series) for o in history if o.kpi_id == kpi_id}
+        else:
+            dropped |= {(o.kpi_id, o.series) for o in fresh[kpi_id]}
+    by_key = {o.key(): o for o in history if (o.kpi_id, o.series) not in dropped}
     for kpi_id, items in fresh.items():
         for o in items:
             by_key[o.key()] = o
     observations = sorted(by_key.values(), key=lambda o: (o.kpi_id, o.series, o.period_start, o.period))
+
+    today = datetime.now(RIYADH).date()
+    newest: dict[str, Obs] = {}
+    for o in observations:
+        if o.kpi_id not in newest or o.period_end > newest[o.kpi_id].period_end:
+            newest[o.kpi_id] = o
+    for kpi_id, entry in results.items():
+        last = newest.get(kpi_id)
+        limit = MAX_AGE_DAYS.get(last.frequency) if last else None
+        if entry["status"] == "ok" and limit:
+            age = (today - date.fromisoformat(last.period_end)).days
+            if age > limit:
+                entry["status"] = "stale"
+                entry["message"] = (f"Newest period {last.period} ended {age} days ago (limit {limit} days for "
+                                    f"{last.frequency.lower()} data): the source has not published newer data.")
 
     report_rows = []
     for kpi in CATALOG:
@@ -1851,8 +1977,8 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
 
 
 def markdown_summary(report: dict) -> str:
-    icons = {"ok": "✅", "failed": "❌", "pending": "🟡", "manual": "📝", "no_source": "⛔", "on_hold": "⏸",
-             "excluded": "🚫", "not_run": "▫"}
+    icons = {"ok": "✅", "stale": "⚠️", "failed": "❌", "pending": "🟡", "manual": "📝", "no_source": "⛔",
+             "on_hold": "⏸", "excluded": "🚫", "not_run": "▫"}
     lines = ["## PULSE KPI extraction", "",
              f"Run at {report['run_started_at']} - {report['duration_seconds']} s - " +
              ", ".join(f"{k}: {v}" for k, v in report["summary"].items()), "",
@@ -1968,17 +2094,19 @@ def save_raw(target: Path, only: str | None = None) -> int:
         _, docs, html = gastat_documents(1340144, "en")
         return fetch(_bci_workbook_url(html, docs)[1]).content
 
-    def mof_page_2026():
-        pages = mof_year_pages(2026)
+    this_year = datetime.now(RIYADH).year
+
+    def mof_latest_page():
+        pages = mof_year_pages(this_year - 1)
         return pages[max(pages)]
 
     def mof_pdf():
-        page = mof_page_2026()
+        page = mof_latest_page()
         html = unescape(fetch(page).text)
         pdfs = [h for h in re.findall(r"""href=["']([^"']+\.pdf)[^"']*["']""", html, flags=re.I)
                 if "info" not in h.lower()]
         if not pdfs:
-            raise SourceError("no PDF link on the MoF 2026 page")
+            raise SourceError("no PDF link on the newest MoF budget-performance page")
         return fetch(urljoin(page, pdfs[-1]), timeout=(20, 240)).content
 
     producers: dict[str, Callable[[], bytes]] = {
@@ -1994,12 +2122,12 @@ def save_raw(target: Path, only: str | None = None) -> int:
         "mc_bulletin.pdf": lambda: fetch(mc_latest_bulletin()[2], timeout=(20, 240)).content,
         "mof_budget_ar.html": lambda: fetch("https://www.mof.gov.sa/ar/budget").content,
         "mof_budget_en.html": lambda: fetch("https://www.mof.gov.sa/en/budget").content,
-        "mof_bpr_2026_ar.html": lambda: fetch(mof_page_2026()).content,
-        "mof_quarterly_2026.xlsx": lambda: fetch(mof_latest_workbook(2026, mof_page_2026())[2],
-                                                 timeout=(20, 240)).content,
-        "mof_quarterly_2026_ar.pdf": mof_pdf,
-        "mof_general_budget_2026.html": lambda: fetch("https://www.mof.gov.sa/general-budget-2026").content,
-        "mof_general_budget_2027.html": lambda: fetch("https://www.mof.gov.sa/general-budget-2027").content,
+        "mof_bpr_latest_ar.html": lambda: fetch(mof_latest_page()).content,
+        "mof_quarterly_latest.xlsx": lambda: fetch(mof_latest_workbook(max(mof_year_pages(this_year - 1)),
+                                                                        mof_latest_page())[2], timeout=(20, 240)).content,
+        "mof_quarterly_latest_ar.pdf": mof_pdf,
+        f"mof_general_budget_{this_year}.html": lambda: fetch(BUDGET_PAGE.format(this_year)).content,
+        f"mof_general_budget_{this_year + 1}.html": lambda: fetch(BUDGET_PAGE.format(this_year + 1)).content,
     }
     if only:
         producers = {k: v for k, v in producers.items() if re.search(only, k)}
@@ -2039,7 +2167,7 @@ def save_raw(target: Path, only: str | None = None) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--only", help="comma-separated KPI ids (e.g. K-005,K-017)")
-    parser.add_argument("--reset", default="", help="KPI ids whose stored history is replaced, not merged")
+    parser.add_argument("--reset", default="", help="KPI ids whose stored history is dropped and re-read")
     parser.add_argument("--inspect", action="store_true", help="dump source structures to ./debug and exit")
     parser.add_argument("--summary", help="write a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
     parser.add_argument("--strict", action="store_true", help="exit 1 if an automated KPI failed")
