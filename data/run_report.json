@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-03T18:06:37+03:00",
- "duration_seconds": 120.8,
+ "run_started_at": "2026-12-04T16:57:21+03:00",
+ "duration_seconds": 420.8,
  "summary": {
   "excluded": 2,
-  "failed": 1,
+  "failed": 2,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 20,
   "on_hold": 4,
   "stale": 1
  },
@@ -30,7 +30,7 @@
    "meta": {
     "index": "DSD_FDI_Q_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 337 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 338 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 12
   },
   {
@@ -556,19 +556,12 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "observations": 1,
-   "series": [
-    "Total active commercial registrations"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "file": "MCAQ32026.pdf",
-    "precision": "rounded"
-   },
+   "message": "SourceError: Network error for https://mc.gov.sa/ar/mediacenter/Pages/newslettes.aspx: ConnectTimeout: HTTPSConnectionPool(host='mc.gov.sa', port=443): Max retries exceeded with url: /ar/mediacenter/Pages/newslettes.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='mc.gov.sa', port=443) at 0x70bbacefd730>, 'Connection to mc.gov.sa timed out. (connect timeout=20)'))",
+   "attempts": 2,
    "stored_observations": 1
   },
   {
