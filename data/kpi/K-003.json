@@ -2636,6 +2636,19 @@
    "status": "Reported",
    "source_url": "https://www.yamamacement.com/ar/Reports/FullReport",
    "note": "Sum of 17 Saudi cement companies (Yamama Cement report)."
+  },
+  {
+   "kpi_id": "K-003",
+   "series": "Cement sales (all companies)",
+   "period": "2026-11",
+   "frequency": "Monthly",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "value": 4818.0,
+   "unit": "thousand tonnes",
+   "status": "Reported",
+   "source_url": "https://www.yamamacement.com/ar/Reports/FullReport",
+   "note": "Sum of 17 Saudi cement companies (Yamama Cement report)."
   }
  ]
 }
