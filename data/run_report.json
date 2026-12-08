@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-07T17:07:50+03:00",
- "duration_seconds": 108.6,
+ "run_started_at": "2026-12-08T11:11:13+03:00",
+ "duration_seconds": 123.8,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -30,7 +30,7 @@
    "meta": {
     "index": "DSD_FDI_Q_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 341 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 342 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 12
   },
   {
@@ -50,21 +50,21 @@
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "observations": 132,
+   "observations": 134,
    "series": [
     "GFCF (current prices)",
     "GFCF (real, chain-linked 2023 prices)"
    ],
-   "latest_period": "2026-04-01",
+   "latest_period": "2026-07-01",
    "meta": {
-    "file": "GDP_Q2_2026_EN (2).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
+    "file": "GDP_Q3_2026_EN (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
     "tables": {
      "nominal": "1.7",
      "real": "2.17"
     }
    },
-   "stored_observations": 132
+   "stored_observations": 134
   },
   {
    "kpi_id": "K-002-B",
@@ -329,13 +329,13 @@
    "jobs": [
     "DataSaudi - PMI"
    ],
-   "observations": 207,
+   "observations": 208,
    "series": [
     "PMI"
    ],
-   "latest_period": "2026-10-01",
+   "latest_period": "2026-11-01",
    "meta": {},
-   "stored_observations": 207
+   "stored_observations": 208
   },
   {
    "kpi_id": "K-018",
@@ -619,18 +619,18 @@
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "observations": 14,
+   "observations": 16,
    "series": [
     "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
     "Gross saving rate (gross saving, % of GDP)"
    ],
-   "latest_period": "2024-01-01",
+   "latest_period": "2025-01-01",
    "meta": {
-    "file": "Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-    "sheet": "8"
+    "file": "Annual National Accounts Publication 2025_EN (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+    "sheet": "5"
    },
-   "stored_observations": 14
+   "stored_observations": 16
   },
   {
    "kpi_id": "K-040",

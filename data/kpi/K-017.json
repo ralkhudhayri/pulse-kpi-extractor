@@ -2701,6 +2701,19 @@
    "status": "Reported",
    "source_url": "https://datasaudi.sa/en/#purchasing-manager-index",
    "note": "DataSaudi (Riyad Bank / S&P Global PMI)."
+  },
+  {
+   "kpi_id": "K-017",
+   "series": "PMI",
+   "period": "2026-11",
+   "frequency": "Monthly",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "value": 52.25060350122746,
+   "unit": "index points",
+   "status": "Reported",
+   "source_url": "https://datasaudi.sa/en/#purchasing-manager-index",
+   "note": "DataSaudi (Riyad Bank / S&P Global PMI)."
   }
  ]
 }

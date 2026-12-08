@@ -1,5 +1,5 @@
 {
- "count": 4331,
+ "count": 4336,
  "observations": [
   {
    "kpi_id": "K-001",
@@ -167,8 +167,8 @@
    "value": 116618.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -180,8 +180,8 @@
    "value": 113288.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -193,8 +193,8 @@
    "value": 109903.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -206,8 +206,8 @@
    "value": 144111.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -219,8 +219,8 @@
    "value": 153983.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -232,8 +232,8 @@
    "value": 137558.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -245,8 +245,8 @@
    "value": 118718.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -258,8 +258,8 @@
    "value": 161849.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -271,8 +271,8 @@
    "value": 180851.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -284,8 +284,8 @@
    "value": 139218.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -297,8 +297,8 @@
    "value": 146888.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -310,8 +310,8 @@
    "value": 155571.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -323,8 +323,8 @@
    "value": 181160.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -336,8 +336,8 @@
    "value": 151362.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -349,8 +349,8 @@
    "value": 158763.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -362,8 +362,8 @@
    "value": 184147.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -375,8 +375,8 @@
    "value": 182892.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -388,8 +388,8 @@
    "value": 181190.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -401,8 +401,8 @@
    "value": 164472.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -414,8 +414,8 @@
    "value": 205014.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -427,8 +427,8 @@
    "value": 196711.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -440,8 +440,8 @@
    "value": 201122.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -453,8 +453,8 @@
    "value": 182955.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -466,8 +466,8 @@
    "value": 178945.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -479,8 +479,8 @@
    "value": 161009.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -492,8 +492,8 @@
    "value": 170862.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -505,8 +505,8 @@
    "value": 138565.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -518,8 +518,8 @@
    "value": 195789.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -531,8 +531,8 @@
    "value": 160282.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -544,8 +544,8 @@
    "value": 161362.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -557,8 +557,8 @@
    "value": 141812.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -570,8 +570,8 @@
    "value": 208982.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -583,8 +583,8 @@
    "value": 172379.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -596,8 +596,8 @@
    "value": 188533.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -609,8 +609,8 @@
    "value": 156236.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -622,8 +622,8 @@
    "value": 196581.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -635,8 +635,8 @@
    "value": 174698.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -648,8 +648,8 @@
    "value": 201774.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -661,8 +661,8 @@
    "value": 178633.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -674,8 +674,8 @@
    "value": 193670.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -687,8 +687,8 @@
    "value": 181558.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -700,8 +700,8 @@
    "value": 162533.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -713,8 +713,8 @@
    "value": 167178.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -726,8 +726,8 @@
    "value": 192593.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -739,8 +739,8 @@
    "value": 221682.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -752,8 +752,8 @@
    "value": 208881.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -765,8 +765,8 @@
    "value": 211205.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -778,8 +778,8 @@
    "value": 225091.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -791,8 +791,8 @@
    "value": 259146.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -804,8 +804,8 @@
    "value": 286080.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -817,8 +817,8 @@
    "value": 291653.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -830,8 +830,8 @@
    "value": 291816.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -843,8 +843,8 @@
    "value": 312393.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -856,8 +856,8 @@
    "value": 321507.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -869,8 +869,8 @@
    "value": 311832.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -882,8 +882,8 @@
    "value": 328443.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -892,11 +892,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-01-01",
    "period_end": "2024-03-31",
-   "value": 359406.0,
+   "value": 349620.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -905,11 +905,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-04-01",
    "period_end": "2024-06-30",
-   "value": 359451.0,
+   "value": 352498.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -918,11 +918,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-07-01",
    "period_end": "2024-09-30",
-   "value": 355204.0,
+   "value": 345218.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -931,11 +931,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-10-01",
    "period_end": "2024-12-31",
-   "value": 366463.0,
+   "value": 355411.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -944,11 +944,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-01-01",
    "period_end": "2025-03-31",
-   "value": 340883.0,
+   "value": 347125.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -957,11 +957,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-04-01",
    "period_end": "2025-06-30",
-   "value": 327200.0,
+   "value": 335616.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -970,11 +970,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-07-01",
    "period_end": "2025-09-30",
-   "value": 334436.0,
+   "value": 348229.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -983,11 +983,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-10-01",
    "period_end": "2025-12-31",
-   "value": 352012.0,
+   "value": 366492.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -996,11 +996,11 @@
    "frequency": "Quarterly",
    "period_start": "2026-01-01",
    "period_end": "2026-03-31",
-   "value": 358282.0,
+   "value": 358119.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -1009,11 +1009,24 @@
    "frequency": "Quarterly",
    "period_start": "2026-04-01",
    "period_end": "2026-06-30",
-   "value": 344641.0,
+   "value": 346793.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 1.7"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
+  },
+  {
+   "kpi_id": "K-002",
+   "series": "GFCF (current prices)",
+   "period": "2026-Q3",
+   "frequency": "Quarterly",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "value": 361891.0,
+   "unit": "SAR million",
+   "status": "Preliminary",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 1.7"
   },
   {
    "kpi_id": "K-002",
@@ -1025,8 +1038,8 @@
    "value": 170372.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1038,8 +1051,8 @@
    "value": 165507.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1051,8 +1064,8 @@
    "value": 160562.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1064,8 +1077,8 @@
    "value": 210537.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1077,8 +1090,8 @@
    "value": 224648.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1090,8 +1103,8 @@
    "value": 200100.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1103,8 +1116,8 @@
    "value": 172543.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1116,8 +1129,8 @@
    "value": 235657.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1129,8 +1142,8 @@
    "value": 258428.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1142,8 +1155,8 @@
    "value": 198563.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1155,8 +1168,8 @@
    "value": 209515.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1168,8 +1181,8 @@
    "value": 221894.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1181,8 +1194,8 @@
    "value": 255232.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1194,8 +1207,8 @@
    "value": 211817.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1207,8 +1220,8 @@
    "value": 221550.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1220,8 +1233,8 @@
    "value": 256010.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1233,8 +1246,8 @@
    "value": 251560.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1246,8 +1259,8 @@
    "value": 248660.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1259,8 +1272,8 @@
    "value": 224607.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1272,8 +1285,8 @@
    "value": 280850.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1285,8 +1298,8 @@
    "value": 268290.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1298,8 +1311,8 @@
    "value": 275976.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1311,8 +1324,8 @@
    "value": 254331.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1324,8 +1337,8 @@
    "value": 251660.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1337,8 +1350,8 @@
    "value": 223537.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1350,8 +1363,8 @@
    "value": 234538.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1363,8 +1376,8 @@
    "value": 190486.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1376,8 +1389,8 @@
    "value": 271397.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1389,8 +1402,8 @@
    "value": 224443.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1402,8 +1415,8 @@
    "value": 225787.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1415,8 +1428,8 @@
    "value": 195734.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1428,8 +1441,8 @@
    "value": 284824.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1441,8 +1454,8 @@
    "value": 229310.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1454,8 +1467,8 @@
    "value": 246014.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1467,8 +1480,8 @@
    "value": 202307.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1480,8 +1493,8 @@
    "value": 253675.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1493,8 +1506,8 @@
    "value": 228961.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1506,8 +1519,8 @@
    "value": 262490.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1519,8 +1532,8 @@
    "value": 229319.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1532,8 +1545,8 @@
    "value": 248588.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1545,8 +1558,8 @@
    "value": 249539.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1558,8 +1571,8 @@
    "value": 226237.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1571,8 +1584,8 @@
    "value": 223198.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1584,8 +1597,8 @@
    "value": 240433.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1597,8 +1610,8 @@
    "value": 267893.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1610,8 +1623,8 @@
    "value": 235824.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1623,8 +1636,8 @@
    "value": 229393.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1636,8 +1649,8 @@
    "value": 240156.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1649,8 +1662,8 @@
    "value": 273636.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1662,8 +1675,8 @@
    "value": 295113.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1675,8 +1688,8 @@
    "value": 299123.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1688,8 +1701,8 @@
    "value": 297049.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1701,8 +1714,8 @@
    "value": 318698.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1714,8 +1727,8 @@
    "value": 321754.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1727,8 +1740,8 @@
    "value": 309922.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1740,8 +1753,8 @@
    "value": 323802.0,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1750,11 +1763,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-01-01",
    "period_end": "2024-03-31",
-   "value": 354606.0,
+   "value": 344954.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1763,11 +1776,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-04-01",
    "period_end": "2024-06-30",
-   "value": 350166.0,
+   "value": 343431.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1776,11 +1789,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-07-01",
    "period_end": "2024-09-30",
-   "value": 344586.0,
+   "value": 334986.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1789,11 +1802,11 @@
    "frequency": "Quarterly",
    "period_start": "2024-10-01",
    "period_end": "2024-12-31",
-   "value": 353852.0,
+   "value": 343295.0,
    "unit": "SAR million",
-   "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1802,11 +1815,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-01-01",
    "period_end": "2025-03-31",
-   "value": 326751.0,
+   "value": 332813.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1815,11 +1828,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-04-01",
    "period_end": "2025-06-30",
-   "value": 315180.0,
+   "value": 323300.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1828,11 +1841,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-07-01",
    "period_end": "2025-09-30",
-   "value": 320311.0,
+   "value": 333582.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1841,11 +1854,11 @@
    "frequency": "Quarterly",
    "period_start": "2025-10-01",
    "period_end": "2025-12-31",
-   "value": 336580.0,
+   "value": 350474.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1854,11 +1867,11 @@
    "frequency": "Quarterly",
    "period_start": "2026-01-01",
    "period_end": "2026-03-31",
-   "value": 339404.0,
+   "value": 339296.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-002",
@@ -1867,11 +1880,24 @@
    "frequency": "Quarterly",
    "period_start": "2026-04-01",
    "period_end": "2026-06-30",
-   "value": 323645.0,
+   "value": 325709.0,
    "unit": "SAR million",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q2_2026_EN+%282%29.xlsx/c83d0a5f-e2e1-2cac-a477-f1ad8529f202?t=1788844506153",
-   "note": "GASTAT GDP_Q2_2026_EN (2).xlsx, table 2.17"
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
+  },
+  {
+   "kpi_id": "K-002",
+   "series": "GFCF (real, chain-linked 2023 prices)",
+   "period": "2026-Q3",
+   "frequency": "Quarterly",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "value": 339150.0,
+   "unit": "SAR million",
+   "status": "Preliminary",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+   "note": "GASTAT GDP_Q3_2026_EN (1).xlsx, table 2.17"
   },
   {
    "kpi_id": "K-003",
@@ -39067,6 +39093,19 @@
    "note": "DataSaudi (Riyad Bank / S&P Global PMI)."
   },
   {
+   "kpi_id": "K-017",
+   "series": "PMI",
+   "period": "2026-11",
+   "frequency": "Monthly",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "value": 52.25060350122746,
+   "unit": "index points",
+   "status": "Reported",
+   "source_url": "https://datasaudi.sa/en/#purchasing-manager-index",
+   "note": "DataSaudi (Riyad Bank / S&P Global PMI)."
+  },
+  {
    "kpi_id": "K-018",
    "series": "Transactions (count)",
    "period": "2026-08-23/2026-08-29",
@@ -56132,8 +56171,8 @@
    "value": 34.31181136846057,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56145,8 +56184,8 @@
    "value": 33.07687369237683,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56158,8 +56197,8 @@
    "value": 23.402320355772606,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56168,11 +56207,11 @@
    "frequency": "Yearly",
    "period_start": "2021-01-01",
    "period_end": "2021-12-31",
-   "value": 33.770043194276006,
+   "value": 33.770070331472716,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56181,11 +56220,11 @@
    "frequency": "Yearly",
    "period_start": "2022-01-01",
    "period_end": "2022-12-31",
-   "value": 41.66182434555492,
+   "value": 41.661845866982084,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56197,8 +56236,8 @@
    "value": 35.47717538136588,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56207,11 +56246,24 @@
    "frequency": "Yearly",
    "period_start": "2024-01-01",
    "period_end": "2024-12-31",
-   "value": 34.04690891763585,
+   "value": 34.08762886926401,
+   "unit": "percent",
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
+  },
+  {
+   "kpi_id": "K-039",
+   "series": "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+   "period": "2025",
+   "frequency": "Yearly",
+   "period_start": "2025-01-01",
+   "period_end": "2025-12-31",
+   "value": 32.69851489478878,
    "unit": "percent",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56220,11 +56272,11 @@
    "frequency": "Yearly",
    "period_start": "2018-01-01",
    "period_end": "2018-12-31",
-   "value": 30.601762186885175,
+   "value": 30.60179226551975,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56236,8 +56288,8 @@
    "value": 29.878038170746564,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56249,8 +56301,8 @@
    "value": 19.9891520884834,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56259,11 +56311,11 @@
    "frequency": "Yearly",
    "period_start": "2021-01-01",
    "period_end": "2021-12-31",
-   "value": 30.58807119389283,
+   "value": 30.58809833108954,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56272,11 +56324,11 @@
    "frequency": "Yearly",
    "period_start": "2022-01-01",
    "period_end": "2022-12-31",
-   "value": 38.74433663644197,
+   "value": 38.7443796792963,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56288,8 +56340,8 @@
    "value": 31.892098659581723,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -56298,11 +56350,24 @@
    "frequency": "Yearly",
    "period_start": "2024-01-01",
    "period_end": "2024-12-31",
-   "value": 30.37978290161511,
+   "value": 30.424329472007994,
+   "unit": "percent",
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
+  },
+  {
+   "kpi_id": "K-039",
+   "series": "Gross saving rate (gross saving, % of GDP)",
+   "period": "2025",
+   "frequency": "Yearly",
+   "period_start": "2025-01-01",
+   "period_end": "2025-12-31",
+   "value": 28.400567762505087,
    "unit": "percent",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   }
  ]
 }

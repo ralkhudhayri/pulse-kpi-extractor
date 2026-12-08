@@ -21,8 +21,8 @@
    "value": 34.31181136846057,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -34,8 +34,8 @@
    "value": 33.07687369237683,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -47,8 +47,8 @@
    "value": 23.402320355772606,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -57,11 +57,11 @@
    "frequency": "Yearly",
    "period_start": "2021-01-01",
    "period_end": "2021-12-31",
-   "value": 33.770043194276006,
+   "value": 33.770070331472716,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -70,11 +70,11 @@
    "frequency": "Yearly",
    "period_start": "2022-01-01",
    "period_end": "2022-12-31",
-   "value": 41.66182434555492,
+   "value": 41.661845866982084,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -86,8 +86,8 @@
    "value": 35.47717538136588,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -96,11 +96,24 @@
    "frequency": "Yearly",
    "period_start": "2024-01-01",
    "period_end": "2024-12-31",
-   "value": 34.04690891763585,
+   "value": 34.08762886926401,
+   "unit": "percent",
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
+  },
+  {
+   "kpi_id": "K-039",
+   "series": "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+   "period": "2025",
+   "frequency": "Yearly",
+   "period_start": "2025-01-01",
+   "period_end": "2025-12-31",
+   "value": 32.69851489478878,
    "unit": "percent",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: (GDP - final consumption) / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: (GDP - final consumption) / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -109,11 +122,11 @@
    "frequency": "Yearly",
    "period_start": "2018-01-01",
    "period_end": "2018-12-31",
-   "value": 30.601762186885175,
+   "value": 30.60179226551975,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -125,8 +138,8 @@
    "value": 29.878038170746564,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -138,8 +151,8 @@
    "value": 19.9891520884834,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -148,11 +161,11 @@
    "frequency": "Yearly",
    "period_start": "2021-01-01",
    "period_end": "2021-12-31",
-   "value": 30.58807119389283,
+   "value": 30.58809833108954,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -161,11 +174,11 @@
    "frequency": "Yearly",
    "period_start": "2022-01-01",
    "period_end": "2022-12-31",
-   "value": 38.74433663644197,
+   "value": 38.7443796792963,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -177,8 +190,8 @@
    "value": 31.892098659581723,
    "unit": "percent",
    "status": "Reported",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   },
   {
    "kpi_id": "K-039",
@@ -187,11 +200,24 @@
    "frequency": "Yearly",
    "period_start": "2024-01-01",
    "period_end": "2024-12-31",
-   "value": 30.37978290161511,
+   "value": 30.424329472007994,
+   "unit": "percent",
+   "status": "Reported",
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
+  },
+  {
+   "kpi_id": "K-039",
+   "series": "Gross saving rate (gross saving, % of GDP)",
+   "period": "2025",
+   "frequency": "Yearly",
+   "period_start": "2025-01-01",
+   "period_end": "2025-12-31",
+   "value": 28.400567762505087,
    "unit": "percent",
    "status": "Preliminary",
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual_National_Accounts_Publication_2024-EN_%282%29.xlsx_fixed_10331477/1e97cc66-d799-4e95-0786-f67ec1a75993?t=1767179550802",
-   "note": "Calculated from GASTAT Annual_National_Accounts_Publication_2024-EN_(2).xlsx_fixed_10331477, table 8: gross saving / GDP."
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%281%29.xlsx/8e2bd0d8-fbe6-6c9f-f002-510b7e79735f?t=1796705122818",
+   "note": "Calculated from GASTAT Annual National Accounts Publication 2025_EN (1).xlsx, table 5: gross saving / GDP."
   }
  ]
 }
