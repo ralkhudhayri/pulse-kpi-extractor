@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-08T16:58:40+03:00",
- "duration_seconds": 117.8,
+ "run_started_at": "2026-12-09T17:35:01+03:00",
+ "duration_seconds": 101.6,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -30,7 +30,7 @@
    "meta": {
     "index": "DSD_FDI_Q_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 342 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 343 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 12
   },
   {
@@ -351,12 +351,12 @@
     "Transactions (count)",
     "Transactions (value)"
    ],
-   "latest_period": "2026-11-22",
+   "latest_period": "2026-11-29",
    "meta": {
     "reports": 10,
     "report_errors": []
    },
-   "stored_observations": 28
+   "stored_observations": 30
   },
   {
    "kpi_id": "K-019",
@@ -383,7 +383,7 @@
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "observations": 364,
+   "observations": 372,
    "series": [
     "Business Confidence Index for the Construction Sector - Index",
     "Business Confidence Index for the Construction Sector - Monthly change",
@@ -394,12 +394,12 @@
     "Overall Business Confidence Index - Index",
     "Overall Business Confidence Index - Monthly change"
    ],
-   "latest_period": "2026-10-01",
+   "latest_period": "2026-11-01",
    "meta": {
-    "file": "Business Confidence Index AR_EN (4).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%284%29.xlsx/bd839c52-f83a-fdcd-df88-bcd13c15ed51?t=1794130311269"
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
    },
-   "stored_observations": 364
+   "stored_observations": 372
   },
   {
    "kpi_id": "K-022",
