@@ -2,7 +2,7 @@ name: PULSE KPI extraction
 
 on:
   schedule:
-    - cron: "47 12 * * *"   # daily 15:47 Riyadh, after the TASI close
+    - cron: "30 6 * * *"    # daily 09:30 Riyadh (06:30 UTC); GitHub can start scheduled runs late
   workflow_dispatch:
     inputs:
       extract:
