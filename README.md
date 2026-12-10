@@ -14,7 +14,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 
 ## How it runs
 
-- Schedule: daily at 12:47 UTC (15:47 Riyadh), after the TASI close.
+- Schedule: daily at 06:30 UTC (09:30 Riyadh). GitHub can start scheduled runs an hour or more late.
 - Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
 - A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
 - The last step turns the run red if an automated KPI failed, except K-015 (Saudi Exchange blocks GitHub-hosted runners).
