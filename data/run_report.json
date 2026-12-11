@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-10T13:01:19+03:00",
- "duration_seconds": 1043.0,
+ "run_started_at": "2026-12-11T11:26:07+03:00",
+ "duration_seconds": 434.0,
  "summary": {
   "excluded": 2,
-  "failed": 1,
+  "failed": 2,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 20,
   "on_hold": 4,
   "stale": 1
  },
@@ -30,7 +30,7 @@
    "meta": {
     "index": "DSD_FDI_Q_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 344 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 345 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 12
   },
   {
@@ -299,28 +299,16 @@
    "data_format": "MoF: Excel + PDF quarterly reports; DataSaudi: JSON API",
    "status": "ok",
    "jobs": [
-    "DataSaudi - capital expenditures",
-    "MoF - budget performance workbooks"
+    "DataSaudi - capital expenditures"
    ],
-   "observations": 54,
+   "observations": 39,
    "series": [
-    "DataSaudi (MoF)",
-    "MoF actual"
+    "DataSaudi (MoF)"
    ],
    "latest_period": "2026-07-01",
-   "meta": {
-    "files": [
-     "Quarterly Budget Performance Report_Q4_2022.xlsx",
-     "Q4-2023 Quarterly Budget Performance Table_Final.xlsx",
-     "Quarterly Budget Performance Report_Q4_2024.xlsx",
-     "Quarterly Budget Performance Report Q3 2026 - V2 - 26102026.xlsx"
-    ],
-    "errors": [
-     "2025: MoF 2025: no quarterly Excel report on https://www.mof.gov.sa/ar/w/budget-performance-report-2025-1"
-    ]
-   },
+   "meta": {},
    "warnings": [
-    "MoF - budget performance workbooks: 2025: MoF 2025: no quarterly Excel report on https://www.mof.gov.sa/ar/w/budget-performance-report-2025-1"
+    "MoF - budget performance workbooks: SourceError: MoF: no workbook could be read. 2022: Network error for https://www.mof.gov.sa/ar/w/budget-performance-report-2022-1: ConnectionError: HTTPSConnectionPool(host='www.mof.gov.sa', port=443): Max retries exceeded with url: /ar/w/budget-performance-report-2022-1 (Caused by NameResolutionError(\"HTTPSConnection(host='www.mof.gov.sa', port=443): Failed to resolve 'www.mof.gov.sa' ([Errno -3] Temporary failure in name resolution)\")); 2023: Skipped: www.mof.gov.sa failed twice earlier in this run; 2024: Skipped: www.mof.gov.sa failed twice earlier in this run"
    ],
    "stored_observations": 59
   },
@@ -580,22 +568,12 @@
    "kpi_name": "Capital Expenditure Budget Announcement",
    "catalog_status": "automated",
    "data_format": "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MoF - Budget Statement (CAPEX budget)"
    ],
-   "observations": 2,
-   "series": [
-    "Budgeted CAPEX (Budget Statement)"
-   ],
-   "latest_period": "2027-01-01",
-   "meta": {
-    "files": [
-     "https://www.mof.gov.sa/documents/d/group-328541/bud-ar-2026-final-pdf",
-     "https://www.mof.gov.sa/documents/d/group-328541/bud-2027-ar-final"
-    ],
-    "errors": []
-   },
+   "message": "SourceError: MoF Budget Statement: 2026: Skipped: www.mof.gov.sa failed twice earlier in this run; 2027: Skipped: www.mof.gov.sa failed twice earlier in this run",
+   "attempts": 2,
    "stored_observations": 2
   },
   {
