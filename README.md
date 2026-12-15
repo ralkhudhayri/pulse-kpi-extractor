@@ -77,7 +77,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-015 | TASI | Saudi Exchange | HTML + JSON | Loaded in headless Chrome (the CDN refuses plain HTTP clients); last ~22 trading days per run |
 | K-016 | Government CAPEX | MoF + DataSaudi | Excel + PDF; JSON API | Two series |
 | K-017 | PMI | DataSaudi | JSON API | Monthly |
-| K-018 | POS | SAMA | PDF only | Weekly totals |
+| K-018 | POS | SAMA | PDF only | Weekly totals from May 2020: every report in the page's list (10 a page); the newest 10 are read every run, older ones only until their weeks are stored |
 | K-021 | Business Confidence Index | GASTAT | Excel + PDF | Index and monthly change, overall and 3 sectors |
 | K-025 | Operating surplus | GASTAT | Excel + PDF (SBS) | Yearly total |
 | K-026 | SME credit share | SAMA | Interactive report; the same table is in the monthly bulletin (Excel, table 14) | 15 quarterly series: amounts and shares for banks, finance companies and total |

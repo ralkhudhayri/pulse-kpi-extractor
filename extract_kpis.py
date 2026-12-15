@@ -147,8 +147,8 @@ CATALOG: list[Kpi] = [
     Kpi("K-017", "Purchasing Managers Index (Non-oil)", "DataSaudi (Riyad Bank / S&P Global)",
         "https://datasaudi.sa/en/#purchasing-manager-index", "JSON API (DataSaudi)", "API: cube pmi", "Monthly", "automated"),
     Kpi("K-018", "Point of Sale (POS)", "SAMA", SAMA_POS_PAGE, "PDF only (weekly reports)",
-        "PDF: page-1 'Total' row of each weekly report", "Weekly", "automated",
-        "Page lists the latest 10 reports; older weeks come from stored history."),
+        "PDF: page-1 'Total' row of every weekly report in the page's list", "Weekly", "automated",
+        "The list has every report since June 2020, 10 a page; the newest 10 are read every run, older ones once."),
     Kpi("K-019", "Composite Investment Environment Index", "Unknown", "-", "-", "-", "Half Year", "no_source"),
     Kpi("K-020", "Investor Confidence Index", "Unknown", "-", "-", "-", "Half Year", "no_source"),
     Kpi("K-021", "Business Confidence Index", "GASTAT", GS_TAB.format("en", 1340144), "Excel + PDF (monthly BCI)",
@@ -1181,15 +1181,30 @@ def job_sama_bulletin():
     return {"K-006": out}, {"file_url": url}
 
 
-def sama_pos_report_urls(limit: int = 10) -> list[str]:
-    html = fetch(SAMA_POS_PAGE).text.replace(ESCAPED_SLASH, "/")
-    paths = [p for p in re.findall(r'"FileRef"\s*:\s*"([^"]+\.pdf)"', html, flags=re.I)
-             if "/statistics/indices/pos_en/" in p.lower()]
-    urls = list(dict.fromkeys(urljoin(SAMA_POS_PAGE, requests.utils.quote(p, safe="/%")) for p in paths))
-    if not urls:
-        title = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
-        raise SourceError(f"No weekly POS PDF links on SAMA page (title={title.group(1).strip() if title else '?'!r})")
-    return urls[:limit]
+POS_REREAD_NEWEST = 10  # read every run (SAMA revises recent weeks); older reports are read once
+
+
+def sama_pos_report_urls(known: set[str] = frozenset()) -> list[str]:
+    """Every weekly POS report, newest first. The page is a SharePoint list view of 10 reports a page whose
+    "NextHref" links to the next 10 (weekly reports since June 2020). Listing stops at a page past the first
+    whose reports are all stored (known): the older ones were read before."""
+    urls: list[str] = []
+    page, listed = SAMA_POS_PAGE, set()
+    while page not in listed and len(listed) < 100:
+        listed.add(page)
+        html = fetch(page).text.replace(ESCAPED_SLASH, "/")
+        paths = [p for p in re.findall(r'"FileRef"\s*:\s*"([^"]+\.pdf)"', html, flags=re.I)
+                 if "/statistics/indices/pos_en/" in p.lower()]
+        found = list(dict.fromkeys(urljoin(SAMA_POS_PAGE, requests.utils.quote(p, safe="/%")) for p in paths))
+        if not found and not urls:
+            title = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
+            raise SourceError(f"No weekly POS PDF links on SAMA page (title={title.group(1).strip() if title else '?'!r})")
+        urls += [url for url in found if url not in urls]
+        more = re.search(r'"NextHref"\s*:\s*"([^"]+)"', html)
+        if not more or (len(listed) > 1 and set(found) <= known):
+            break
+        page = urljoin(SAMA_POS_PAGE, json.loads(f'"{more.group(1)}"'))
+    return urls
 
 
 def parse_pos_text(text: str, source_url: str) -> list[Obs]:
@@ -1242,29 +1257,24 @@ def parse_pos_text(text: str, source_url: str) -> list[Obs]:
             sy = ey - int((sm, sd) > (em, ed))
         return date(sy, sm, sd), date(ey, em, ed)
 
-    sequences, matches = [], []
-    for line in text.splitlines():
-        found = [tuple(" ".join(v.split()) for v in p) for p in re.findall(period_re, line)
-                 if any(re.search(r"[A-Za-z]{3}", v) for v in p)]
-        matches.extend(found)
-        if len(found) >= 2:
-            sequences.append(found)
-    descending = next((s for s in reversed(sequences)
-                       if all(span(s[i])[0] > span(s[i + 1])[0] for i in range(len(s) - 1))), None)
-    if descending:
-        periods = sorted(set(matches), key=lambda p: span(p)[0], reverse=True)[:4]
-    elif sequences and len(sequences[-1]) >= 4:
-        periods = sequences[-1][-4:]
-    else:
-        periods = list(dict.fromkeys(matches))
+    matches = [tuple(" ".join(v.split()) for v in p) for line in text.splitlines()
+               for p in re.findall(period_re, line) if any(re.search(r"[A-Za-z]{3}", v) for v in p)]
+    # The Total row runs oldest week first in every report (all 322 from June 2020 on were checked), whatever
+    # order the text layer repeats the week headers in: some reports repeat them newest first on one line.
+    weeks = sorted({span(p) for p in matches})
     total = re.search(r"(?m)^\s*Total[ \t]*(?:\r?\n[ \t]*)?([^\r\n]+)", text)
-    if len(periods) != 4 or not total:
+    if len(weeks) != 4 or not total:
         raise SourceError("POS: four weekly periods or the Total row not found")
-    numbers = re.findall(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?", re.sub(r"(?<=\d),\s+(?=\d)", ",", total.group(1)))
+    row = re.sub(r"(?<=\d)-(?=\d)", " -", re.sub(r"(?<=\d),\s+(?=\d)", ",", total.group(1)))  # "-2.1-1.1"
+    numbers = re.findall(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?", row)
     if len(numbers) < 8:
         raise SourceError("POS: Total row has fewer than four count/value pairs")
+    figures = [float(n.replace(",", "")) for n in numbers[:10]]
+    if len(figures) == 10 and any(figures[4 + i] and abs((figures[6 + i] / figures[4 + i] - 1) * 100 - figures[8 + i])
+                                  > 0.1 for i in (0, 1)):
+        raise SourceError("POS: the Total row's weekly change does not match its last two weeks (column order?)")
     out = []
-    for (start, end), i in zip((span(p) for p in periods), range(0, 8, 2)):
+    for (start, end), i in zip(weeks, range(0, 8, 2)):
         count, value = float(numbers[i].replace(",", "")), float(numbers[i + 1].replace(",", ""))
         if end < start or count < 0 or value < 0:
             raise SourceError("POS: invalid weekly period or total")
@@ -1281,21 +1291,30 @@ def _pos_report(url: str) -> list[Obs]:
     return parse_pos_text(PdfReader(io.BytesIO(content)).pages[0].extract_text() or "", url)
 
 
-def job_sama_pos():
+def job_sama_pos(known: set[str] | None = None):
+    """The newest reports every run, plus every older report none of the stored weeks came from (all of them on
+    the first run or with --reset). Each report has four weeks; the newest report wins a week, and a week that
+    overlaps a newer report's week is dropped (the 30 Jun 2020 report prints "20 - 27 Jun" for 21 - 27 Jun)."""
     from concurrent.futures import ThreadPoolExecutor
-    urls = sama_pos_report_urls()
-    out, errors = {}, []
+    known = known or set()
+    listed = sama_pos_report_urls(known)
+    urls = listed[:POS_REREAD_NEWEST] + [url for url in listed[POS_REREAD_NEWEST:] if url not in known]
+    out, weeks, errors = {}, {}, []
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(_pos_report, url): url for url in urls}
-        for future, url in futures.items():
+        for future, url in futures.items():  # newest report first
             try:
                 for o in future.result():
-                    out.setdefault(o.key(), o)
+                    taken = weeks.setdefault(o.series, [])
+                    if any(start <= o.period_end and o.period_start <= end for start, end in taken):
+                        continue
+                    taken.append((o.period_start, o.period_end))
+                    out[o.key()] = o
             except Exception as error:  # noqa: BLE001 - keep going, report below
                 errors.append(f"{unquote(url.rsplit('/', 1)[-1])}: {error}")
     if not out:
         raise SourceError("No POS report could be read. " + "; ".join(errors[:3]))
-    meta = {"reports": len(urls), "report_errors": errors}
+    meta = {"reports": len(urls), "listed": len(listed), "report_errors": errors}
     return {"K-018": sorted(out.values(), key=lambda o: (o.series, o.period_start))}, meta
 
 
@@ -1780,7 +1799,7 @@ JOBS: list[Job] = [
     Job("GASTAT - quarterly GDP workbook", ("K-002",), job_gastat_gdp_quarterly),
     Job("GASTAT - annual national accounts", ("K-039",), job_gastat_national_accounts),
     Job("SAMA - monthly bulletin", ("K-006",), job_sama_bulletin),
-    Job("SAMA - weekly POS PDFs", ("K-018",), job_sama_pos),
+    Job("SAMA - weekly POS PDFs", ("K-018",), lambda: job_sama_pos(stored_sources("K-018"))),
     Job("SAMA - bulletin table 14 (MSME credit)", ("K-026",), job_sama_msme),
     Job("MC - quarterly bulletin PDF", ("K-035",), job_mc),
     Job("Yamama - cement sales", ("K-003",), job_yamama),
@@ -1904,12 +1923,24 @@ def consistency_problems(produced: dict[str, list[Obs]], stored: dict[tuple, Obs
     return problems
 
 
+_STORED_SOURCES: dict[str, set[str]] = {}  # KPI -> source URLs of its stored observations, filled by run()
+
+
+def stored_sources(kpi_id: str) -> set[str]:
+    """Files the stored history of a KPI came from (empty for a KPI being reset): lets a job skip old files."""
+    return _STORED_SOURCES.get(kpi_id, set())
+
+
 def run(only: set[str] | None, reset: set[str]) -> dict:
     """Run every job, retry the ones that failed on a network problem once after a pause,
     merge with the stored history and write all outputs."""
     started = time.time()
     history = load_history()
     stored = {o.key(): o for o in history}
+    _STORED_SOURCES.clear()
+    for o in history:
+        if o.kpi_id not in reset:
+            _STORED_SOURCES.setdefault(o.kpi_id, set()).add(o.source_url)
     selected = [job for job in JOBS if not only or set(job.kpis) & only]
     outcomes: dict[str, dict[str, dict]] = {}  # kpi -> job name -> outcome of the job's latest attempt
     produced_by: dict[str, dict] = {}  # job name -> {kpi: [Obs]} of its successful attempt

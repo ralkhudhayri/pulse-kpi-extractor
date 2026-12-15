@@ -1,12 +1,13 @@
 """Offline tests: parsers and storage logic with synthetic inputs (no network)."""
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -348,6 +349,105 @@ class Pos(unittest.TestCase):
         self.assertEqual(values[("Transactions (count)", "2026-11-02/2026-11-08")], 210500.0)
         self.assertAlmostEqual(values[("Transactions (value)", "2026-11-23/2026-11-29")], 15500.0)
 
+    def test_total_row_is_oldest_week_first_even_when_a_header_line_runs_newest_first(self):
+        # Report of 23 Nov 2024: the text layer repeats the week headers newest-first on one line, but the
+        # Total row runs oldest-first; the weekly change (-8.7%) is newest vs the week before.
+        text = ("Total الإجمالي 227,769 15,164,681 214,579 13,435,403 212,147 13,234,850 193,588 11,500,389 -8.7 -13.1\n"
+                "27 Oct,24  -  02 Nov,24 Weekly Change التغير الأسبوعي \n"
+                "17 Nov,24  -  23 Nov,24\n"
+                "27 Oct,24  -  02 Nov,24 03 Nov,24  -  09 Nov,24 10 Nov,24  -  16 Nov,24\n"
+                "17 Nov,24  -  23 Nov,2410 Nov,24  -  16 Nov,2403 Nov,24  -  09 Nov,24\n")
+        url = "https://www.sama.gov.sa/x/Weekly_Points_of_Sale_Transactions_Report_23rd_Nov_2024.pdf"
+        counts = {o.period: o.value for o in ek.parse_pos_text(text, url) if o.series == "Transactions (count)"}
+        self.assertEqual(counts, {"2024-10-27/2024-11-02": 227769.0, "2024-11-03/2024-11-09": 214579.0,
+                                  "2024-11-10/2024-11-16": 212147.0, "2024-11-17/2024-11-23": 193588.0})
+
+    def test_total_row_that_contradicts_its_weekly_change_is_an_error(self):
+        text = ("Sector 2 - 8 Nov 9 - 15 Nov 16 - 22 Nov 23 - 29 Nov\n"
+                "Total 230,000 15,500,000 220,100 15,000,000 215,000 14,600,100 210,500 14,250,300 4.5 3.3\n")
+        url = "https://www.sama.gov.sa/x/Weekly_Points_of_Sale_Transactions_Report_29_Nov_2026.pdf"
+        with self.assertRaisesRegex(ek.SourceError, "weekly change"):
+            ek.parse_pos_text(text, url)
+
+    def test_weekly_changes_printed_without_a_space(self):
+        # Report of 20 Mar 2021: "-2.1-1.1" is two changes, -2.1% (count) and -1.1% (value).
+        text = ("Total  الإجمالي 74,531 7,341,772 91,204 9,879,423 87,814 8,548,601 86,005 8,458,197 -2.1-1.1\n"
+                "21 Feb,21  -  27 Feb,21 28 Feb,21  -  06 Mar,21 07 Mar,21  -  13 Mar,21\n"
+                "14 Mar,21  -  20 Mar,2107 Mar,21  -  13 Mar,2128 Feb,21  -  06 Mar,2121 Feb,21  -  27 Feb,21 Weekly\n")
+        url = "https://www.sama.gov.sa/x/Weekly%20Point%20of%20Sales%20Transactions%20Report%2020Mar2021.pdf"
+        counts = {o.period: o.value for o in ek.parse_pos_text(text, url) if o.series == "Transactions (count)"}
+        self.assertEqual(counts["2021-02-21/2021-02-27"], 74531.0)
+        self.assertEqual(counts["2021-03-14/2021-03-20"], 86005.0)
+
+
+def pos_list_page(names, next_href="") -> str:
+    """One page of SAMA's POS list view: SharePoint list data, "/" written as \\u002f."""
+    rows = ", ".join('{"FileRef": "%s"}' % ("/en-US/Statistics/Indices/POS_EN/" + n).replace("/", ek.ESCAPED_SLASH)
+                     for n in names)
+    more = f'"NextHref" : "{next_href}", ' if next_href else ""
+    return 'var WPQ1ListData = { "Row" : [' + rows + '], "FirstRow" : 1, ' + more + '"RowLimit" : 10 };'
+
+
+def pos_week(end: date, value, url):
+    return ek.obs_range("K-018", "Transactions (count)", end - timedelta(days=6), end, value, "thousand transactions", url)
+
+
+class PosJob(unittest.TestCase):
+    """The page lists 10 reports per page, newest first; "NextHref" links to the next 10."""
+    PAGES = [[f"Report_{n:03d}.pdf" for n in range(start, start + 10)] for start in (1, 11, 21, 31)]
+
+    def run_job(self, known=None, reports=None):
+        """reports: file name -> observations; by default report n gives one week, n - 1 weeks before Dec 5."""
+        fetched, read = [], []
+
+        def fetch(url, **kwargs):
+            fetched.append(url)
+            first = re.search(r"PageFirstRow=(\d+)", url)
+            page = (int(first.group(1)) - 1) // 10 if first else 0
+            more = f"?Paged=TRUE&p_ID=9&PageFirstRow={page * 10 + 11}&View=x" if page + 1 < len(self.PAGES) else ""
+            return FakeResponse(text=pos_list_page(self.PAGES[page], more))
+
+        def report(url):
+            name = url.rsplit("/", 1)[-1]
+            read.append(name)
+            if reports is not None:
+                return reports[name]
+            n = int(re.search(r"(\d+)\.pdf", name).group(1))
+            return [pos_week(date(2026, 12, 5) - timedelta(weeks=n - 1), 1000 + n, url)]
+
+        with mock.patch.object(ek, "fetch", side_effect=fetch), \
+                mock.patch.object(ek, "_pos_report", side_effect=report):
+            out, meta = ek.job_sama_pos(known)
+        return out["K-018"], meta, fetched, read
+
+    def url(self, n):
+        return ek.SAMA + f"/en-US/Statistics/Indices/POS_EN/Report_{n:03d}.pdf"
+
+    def test_every_list_page_is_read(self):
+        out, meta, fetched, read = self.run_job()
+        self.assertEqual(len(fetched), 4)
+        self.assertEqual(len(read), 40)
+        self.assertEqual((out[0].period_end, out[-1].period_end), ("2026-03-07", "2026-12-05"))  # 40 weeks
+        self.assertEqual(meta["reports"], 40)
+
+    def test_stored_reports_are_not_downloaded_again_except_the_newest_ten(self):
+        known = {self.url(n) for n in range(1, 41) if n != 15}
+        out, meta, fetched, read = self.run_job(known)
+        self.assertEqual(read, [f"Report_{n:03d}.pdf" for n in list(range(1, 11)) + [15]])
+        self.assertEqual(len(fetched), 3)  # page 3 holds only stored reports: older pages are not listed
+
+    def test_week_overlapping_a_newer_reports_week_is_dropped(self):
+        # The 30 Jun 2020 report prints "20 - 27 Jun"; the next reports print 21 - 27 Jun.
+        self.PAGES = [["Report_001.pdf", "Report_002.pdf"]]
+        newer, older = self.url(1), self.url(2)
+        out, _, _, _ = self.run_job(reports={
+            "Report_001.pdf": [pos_week(date(2020, 6, 27), 53786, newer)],
+            "Report_002.pdf": [pos_week(date(2020, 6, 20), 46704, older),
+                               ek.obs_range("K-018", "Transactions (count)", date(2020, 6, 20), date(2020, 6, 27),
+                                            53786, "thousand transactions", older)]})
+        self.assertEqual([(o.period, o.source_url) for o in out],
+                         [("2020-06-14/2020-06-20", older), ("2020-06-21/2020-06-27", newer)])
+
 
 def visual(text: str) -> str:
     return text[::-1]  # pdfplumber returns Arabic lines in visual order
@@ -562,6 +662,14 @@ class Storage(unittest.TestCase):
                  reset={"K-016"})
         series = sorted({(o["series"], o["period"]) for o in stored_obs("K-016")})
         self.assertEqual(series, [("DataSaudi (MoF)", f"{y}-Q2"), ("MoF actual", f"{y}-Q1")])
+
+    def test_jobs_see_the_stored_report_urls_except_for_reset_kpis(self):
+        ek.write_outputs([pos_week(date(2026, 12, 5), 268886, "u1")], {"results": []})
+        seen = []
+        job = ek.Job("pos", ("K-018",), lambda: (seen.append(set(ek.stored_sources("K-018"))), ({}, {}))[1])
+        run_jobs([job])
+        run_jobs([job], reset={"K-018"})
+        self.assertEqual(seen, [{"u1"}, set()])
 
     def test_stale_source_is_flagged(self):
         old = [ek.obs_month("K-013", "Building permits issued", *months_ago(n), 5000, "permits", "u")
