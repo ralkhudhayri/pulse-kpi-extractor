@@ -489,10 +489,10 @@
    "value": 2542193.135010106,
    "unit": "SAR million",
    "status": "Reported",
-   "previous_year_period": null,
-   "previous_year_value": null,
-   "yoy_growth_pct": null,
-   "observations": 1,
+   "previous_year_period": "2024",
+   "previous_year_value": 2543720.2901713955,
+   "yoy_growth_pct": -0.06,
+   "observations": 7,
    "source_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
   },
   {
