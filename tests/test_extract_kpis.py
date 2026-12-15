@@ -349,36 +349,87 @@ class Pos(unittest.TestCase):
         self.assertAlmostEqual(values[("Transactions (value)", "2026-11-23/2026-11-29")], 15500.0)
 
 
+def visual(text: str) -> str:
+    return text[::-1]  # pdfplumber returns Arabic lines in visual order
+
+
+def mc_overview_page() -> str:
+    """Overview page of the Q3 2026 bulletin: the total only rounded ('1.9 million'; 1،9 with an Arabic comma)."""
+    lines = ["نظره عامه علي", "سجل تجاري قائم في", "9" + chr(0x60C) + "1 05 سجل تجاري مصدر خلال",
+             "المملكه حتي نهايه الربع", "مليون الف الربع الثالث 6202"]
+    return "\n".join(visual(line) for line in lines)
+
+
+def mc_statistics_page(establishments="1,259,108", companies="646,198", total="1,905,306", label="") -> str:
+    """Statistics page of a bulletin (Q3 2026 figures by default): rounded total, establishments and companies,
+    branch records, the 13 regions over two lines, then the exact total. Numbers come in reading order."""
+    return "\n".join(["1.9", f"{companies} {establishments}", "48", "563,140 1,024,439",
+                      "662,726 394,724 299,036 100,893 94,891 93,075 62,608",
+                      "60,703 44,473 40,862 21,419 17,275 12,621",
+                      total + (" " + visual(label) if label else "")])
+
+
 class Mc(unittest.TestCase):
-    visual = staticmethod(lambda text: text[::-1])  # pdfplumber returns Arabic lines in visual order
+    def test_exact_total_from_the_statistics_page(self):
+        self.assertEqual(ek.parse_mc_total_crs([mc_overview_page(), mc_statistics_page()]), 1905306.0)
 
-    def test_total_crs_full_number(self):
-        v = self.visual
-        pages = [v("عدد السجلات التجارية المصدرة") + " 120,000\n" +
-                 v("إجمالي السجلات التجارية القائمة") + " 1,712,345\n" +
-                 v("السجلات القائمة للتجارة الإلكترونية") + " 52,259\n"]
-        self.assertEqual(ek.parse_mc_total_crs(pages), (1712345.0, "exact"))
+    def test_total_labelled_for_all_regions(self):
+        # Q1 2023 layout: establishments + companies (1,320,207) do not add up to the printed total
+        page = mc_statistics_page(establishments="1,083,821", companies="236,386", total="1,319,907",
+                                  label="سجل تجاري قائم في جميع مناطق المملكة")
+        self.assertEqual(ek.parse_mc_total_crs([page]), 1319907.0)
+
+    def test_rounded_total_alone_is_an_error(self):
         with self.assertRaises(ek.SourceError):
-            ek.parse_mc_total_crs([v("إجمالي السجلات") + " 1,000,000 2,000,000"])
+            ek.parse_mc_total_crs([mc_overview_page()])
 
-    def test_total_crs_in_millions(self):
-        # Overview page of the Q3 2026 bulletin (two text columns interleaved; 1،9 = 1.9 with an Arabic comma)
-        lines = ["نظره عامه علي", "نمو السجلات التجاريه", "سجل تجاري قائم في",
-                 "9" + chr(0x60C) + "1 05 سجل تجاري مصدر خلال", "المملكه حتي نهايه الربع",
-                 "مليون الف الربع الثالث 6202", "الثالث 6202", "سجل تجاري قائم نمو السجلات القائمه",
-                 "2.1 للمؤسسات حتي نهايه 01% للمؤسسات خلال 5"]
-        page = "\n".join(self.visual(line) for line in lines)
-        ecommerce = "\n".join(self.visual(line) for line in ["52% 952,25", "سجل تجاري بنهايه الربع",
-                                                             "للتجاره الالكترونيه بنهايه"])
-        self.assertEqual(ek.parse_mc_total_crs([ecommerce, page]), (1900000, "rounded"))
+    def test_unconfirmed_large_numbers_are_ignored(self):
+        page = "\n".join(["22220022", "111122228888", "1,500,000"])  # doubled glyphs and an amount
+        with self.assertRaises(ek.SourceError):
+            ek.parse_mc_total_crs([page])
 
 
-class McWholeMillions(unittest.TestCase):
-    def test_total_crs_whole_millions(self):
-        lines = ["سجل تجاري قائم في", "2 05 سجل تجاري مصدر خلال", "المملكه حتي نهايه الربع",
-                 "مليون الف الربع الرابع 6202"]
-        page = "\n".join(line[::-1] for line in lines)
-        self.assertEqual(ek.parse_mc_total_crs([page]), (2000000, "rounded"))
+class McJob(unittest.TestCase):
+    PAGE = ('<a href="/ar/mediacenter/Documents/MCQ1-2026.pdf">Q1</a>'
+            '<a href="/ar/mediacenter/Documents/MCAQ2-2026.pdf">Q2</a>'
+            '<a href="/ar/mediacenter/Documents/MCAQ32026.pdf">Q3</a>')
+    BULLETINS = {"MCQ1-2026.pdf": [mc_statistics_page("1,272,264", "623,082", "1,895,346")],
+                 "MCAQ2-2026.pdf": [mc_statistics_page("1,280,505", "638,007", "1,918,512")],
+                 "MCAQ32026.pdf": [mc_overview_page(), mc_statistics_page()]}
+
+    def run_job(self, bulletins):
+        """bulletins: file name -> page texts, or an exception raised when that file is read."""
+        def fetch(url, **kwargs):
+            if url == ek.MC_BULLETINS:
+                return FakeResponse(text=self.PAGE)
+            return FakeResponse(content=url.rsplit("/", 1)[-1].encode())
+
+        def pdf_pages(content, max_pages=None):
+            pages = bulletins[content.decode()]
+            if isinstance(pages, Exception):
+                raise pages
+            return pages
+
+        with mock.patch.object(ek, "fetch", side_effect=fetch), \
+                mock.patch.object(ek, "pdf_text_pages", side_effect=pdf_pages):
+            return ek.job_mc()
+
+    def test_every_bulletin_on_the_page_is_read(self):
+        out, meta = self.run_job(self.BULLETINS)
+        self.assertEqual([(o.period, o.value) for o in out["K-035"]],
+                         [("2026-Q1", 1895346.0), ("2026-Q2", 1918512.0), ("2026-Q3", 1905306.0)])
+        self.assertTrue(out["K-035"][0].source_url.endswith("/MCQ1-2026.pdf"))
+        self.assertEqual(meta["report_errors"], [])
+
+    def test_unreadable_older_bulletin_is_a_warning(self):
+        out, meta = self.run_job(dict(self.BULLETINS, **{"MCQ1-2026.pdf": [mc_overview_page()]}))
+        self.assertEqual([o.period for o in out["K-035"]], ["2026-Q2", "2026-Q3"])
+        self.assertEqual(len(meta["report_errors"]), 1)
+        self.assertIn("MCQ1-2026.pdf", meta["report_errors"][0])
+
+    def test_unreadable_newest_bulletin_fails_the_job(self):
+        with self.assertRaisesRegex(ek.SourceError, "MCAQ32026.pdf"):
+            self.run_job(dict(self.BULLETINS, **{"MCAQ32026.pdf": [mc_overview_page()]}))
 
 
 class BudgetStatement(unittest.TestCase):

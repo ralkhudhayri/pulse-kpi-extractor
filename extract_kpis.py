@@ -175,8 +175,9 @@ CATALOG: list[Kpi] = [
         "Internal + external integration", "-", "Quarterly", "manual"),
     Kpi("K-034", "FDI Announcements", "fDi Markets / fDi Monitor", "Subscription needed", "-", "-", "-", "no_source"),
     Kpi("K-035", "Total Number of Commercial Registrations", "Ministry of Commerce", "https://mc.gov.sa/nl",
-        "PDF only (quarterly business-sector bulletin)", "PDF: newest bulletin text", "Quarterly", "automated",
-        "Bulletin is quarterly (Golden List says Monthly); the total is published rounded (e.g. 1.9 million)."),
+        "PDF only (quarterly business-sector bulletin)", "PDF: every bulletin on the page, statistics page",
+        "Quarterly", "automated",
+        "Bulletin is quarterly (Golden List says Monthly); exact total = establishments + companies, Q1 2023 on."),
     Kpi("K-036", "Capital Expenditure Budget Announcement", "MoF", "https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx",
         "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
         "PDF: Budget Statement, 'Non-financial assets (capital expenditure)', budget column", "Yearly", "automated",
@@ -1584,17 +1585,22 @@ def job_mof_budget_statement():
 # --------------------------------------------------------------------------------------
 # Ministry of Commerce - K-035 (quarterly business-sector bulletin, PDF)
 # --------------------------------------------------------------------------------------
-def mc_latest_bulletin():
+def mc_bulletins() -> list[tuple[tuple[int, int], str, str]]:
+    """Every quarterly bulletin PDF on the MC page as ((year, quarter), file name, url), oldest first."""
     html = unescape(fetch(MC_BULLETINS).text)
-    candidates = []
-    for href in set(re.findall(r"""href=["']([^"']+\.pdf)(?:\?[^"']*)?["']""", html, flags=re.I)):
+    found = {}
+    for href in sorted(set(re.findall(r"""href=["']([^"']+\.pdf)(?:\?[^"']*)?["']""", html, flags=re.I))):
         name = unquote(href.rsplit("/", 1)[-1])
         q = quarter_in_text(name)
         if q and "mediacenter" in href.lower():
-            candidates.append((q, name, urljoin(MC_BULLETINS, href)))
-    if not candidates:
+            found.setdefault(q, (q, name, urljoin(MC_BULLETINS, href)))
+    if not found:
         raise SourceError("No quarterly bulletin PDF found on the MC page")
-    return max(candidates)
+    return [found[q] for q in sorted(found)]
+
+
+def mc_latest_bulletin():
+    return mc_bulletins()[-1]
 
 
 def _ar(text: str) -> str:
@@ -1618,43 +1624,53 @@ def ar_lines(page: str) -> list[tuple[str, list[float]]]:
     return out
 
 
-ACTIVE_CRS = "سجل تجاري قائم في"  # "commercial registrations active in [the Kingdom]" (normalised by _ar)
+ALL_REGIONS_CRS = "سجل تجاري قائم في جميع مناطق"  # "registrations active in all regions" (normalised by _ar)
 
 
-def parse_mc_total_crs(pages: list[str]) -> tuple[float, str]:
-    """Total active commercial registrations. Recent bulletins state it on the overview page in millions with
-    one decimal ('1.9 million registrations active in the Kingdom until the end of Q3 2026'); a full number of
-    a million or more next to a registrations label is used when a bulletin prints one."""
-    exact, millions = set(), set()
+def parse_mc_total_crs(pages: list[str]) -> float:
+    """Total active commercial registrations, exact, from the bulletin's statistics page: it prints the
+    establishments and the companies on one line and their total further down (the total is also the sum of
+    the 13 regions). A figure of a million or more counts only when two numbers on one line of the same page
+    add up to it, or when it is labelled as the registrations in all regions (Q1 2023, whose parts do not add
+    up). Stray big numbers (doubled glyphs, amounts) are ignored. The overview page's rounded total
+    ('1.9 million') is not used: it is not the count."""
+    found = set()
     for page in pages:
         lines = ar_lines(page)
-        for i, (words, _) in enumerate(lines):
-            if "سجل" not in words or "الكترون" in words:
-                continue
-            for other, numbers in lines[max(0, i - 2):i + 3]:
-                if "الكترون" not in other:  # e-commerce registrations are reported separately
-                    exact.update(n for n in numbers if n >= 1_000_000)
-            if ACTIVE_CRS in words:
-                window = lines[i:i + 4]
-                if any("مليون" in w for w, _ in window):
-                    millions.update(n for _, numbers in window for n in numbers if 0.5 <= n <= 20)
-    if len(exact) == 1:
-        return exact.pop(), "exact"
-    if not exact and len(millions) == 1:
-        return round(millions.pop() * 1_000_000), "rounded"
-    raise SourceError("K-035: total active registrations not identified unambiguously "
-                      f"(full numbers: {sorted(exact)[:6]}, millions: {sorted(millions)[:6]})")
+        pair_sums = {numbers[0] + numbers[1] for _, numbers in lines if len(numbers) == 2}
+        for words, numbers in lines:
+            for n in numbers:
+                if 1_000_000 <= n < 10_000_000 and n == int(n) and (n in pair_sums or ALL_REGIONS_CRS in words):
+                    found.add(n)
+    if len(found) == 1:
+        return found.pop()
+    raise SourceError("K-035: total active registrations not identified unambiguously on the statistics page "
+                      f"(confirmed totals: {sorted(found)[:6]})")
+
+
+def _mc_bulletin_total(bulletin) -> Obs:
+    (year, quarter), name, url = bulletin
+    value = parse_mc_total_crs(pdf_text_pages(fetch(url, timeout=(20, 240)).content))
+    return obs_quarter("K-035", "Total active commercial registrations", year, quarter, value, "registrations",
+                       url, note=f"Ministry of Commerce quarterly bulletin {name}, statistics page (exact count)")
 
 
 def job_mc():
-    (year, quarter), name, url = mc_latest_bulletin()
-    pages = pdf_text_pages(fetch(url, timeout=(20, 240)).content)
-    value, precision = parse_mc_total_crs(pages)
-    note = f"Ministry of Commerce quarterly bulletin {name}"
-    if precision == "rounded":
-        note += "; published rounded to 0.1 million"
-    return {"K-035": [obs_quarter("K-035", "Total active commercial registrations", year, quarter, value,
-                                  "registrations", url, note=note)]}, {"file": name, "precision": precision}
+    """Every bulletin on the page (one per quarter since Q1 2023). An older bulletin that cannot be read is
+    reported as a warning; the newest must be read."""
+    from concurrent.futures import ThreadPoolExecutor
+    bulletins = mc_bulletins()
+    out, errors = [], []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [(bulletin, pool.submit(_mc_bulletin_total, bulletin)) for bulletin in bulletins]
+        for bulletin, future in futures:
+            try:
+                out.append(future.result())
+            except Exception as error:  # noqa: BLE001 - keep going, report below
+                if bulletin is bulletins[-1]:
+                    raise SourceError(f"Newest bulletin {bulletin[1]}: {error}") from error
+                errors.append(f"{bulletin[1]}: {error}")
+    return {"K-035": out}, {"bulletins": len(bulletins), "report_errors": errors}
 
 
 # --------------------------------------------------------------------------------------

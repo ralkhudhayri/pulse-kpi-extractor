@@ -82,7 +82,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-025 | Operating surplus | GASTAT | Excel + PDF (SBS) | Yearly total |
 | K-026 | SME credit share | SAMA | Interactive report; the same table is in the monthly bulletin (Excel, table 14) | 15 quarterly series: amounts and shares for banks, finance companies and total |
 | K-027 | Bank lending to private sector | DataSaudi (SAMA) | JSON API | Same series as K-004 |
-| K-035 | Total commercial registrations | Ministry of Commerce | PDF only | Quarterly bulletin; the total is published rounded (e.g. 1.9 million) |
+| K-035 | Total commercial registrations | Ministry of Commerce | PDF only | Every quarterly bulletin on the page (Q1 2023 on); exact total from each bulletin's statistics page |
 | K-036 | CAPEX budget announcement | MoF | Approved link is 404; Budget Statement (PDF) | Budgeted non-financial assets (capital expenditure) per fiscal year |
 | K-039 | Gross domestic savings rate | GASTAT | Excel + PDF (national accounts) | Calculated, yearly: (GDP - final consumption) / GDP; also gross saving / GDP |
 
@@ -94,7 +94,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 - K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one.
 - K-007: the approved link (9516309) has no capital-goods split; report 9516308 (end use = GFCF) is used.
 - K-026: table 14 has several shares. Which one is the KPI: banks' MSME share of bank credit, or the total including finance companies?
-- K-035: the bulletin gives the total rounded to 0.1 million. An exact count needs another source.
+- K-035: the overview page rounds the total (e.g. 1.9 million), but each bulletin's statistics page prints the exact count (establishments + companies, also the sum of the 13 regions). That exact count is used; Q1 2023's parts do not add up, so its labelled total is taken.
 - K-036: the approved MoF link returns 404. The figure is read from the Budget Statement on mof.gov.sa/general-budget-<year> (published in SAR billion).
 - K-039: two definitions are extracted: gross domestic savings (GDP minus final consumption) and gross national saving, both as % of GDP.
 - K-015: Saudi Exchange's CDN (Akamai) answers HTTP 403 to plain HTTP clients such as `requests` from any network, and to headless Chrome when it says "HeadlessChrome". The page is loaded in Chrome with a normal User-Agent instead. Not yet confirmed from GitHub-hosted runners, whose datacenter IPs may still be refused.
