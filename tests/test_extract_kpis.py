@@ -1,6 +1,7 @@
 """Offline tests: parsers and storage logic with synthetic inputs (no network)."""
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -309,16 +310,65 @@ class Browser(unittest.TestCase):
             ek.fetch_with_browser("https://example.test/page")
         self.assertRegex(str(caught.exception), ek.TRANSIENT_ERROR)
 
-    def test_tasi_job_loads_the_page_in_chrome(self):
-        page = ('<option class="opt" value="M:TASI" selected="selected">TASI</option><script>'
-                'populateDataTable(JSON.stringify([{"transactionDate":"2026/12/14",'
-                '"previousClosePrice":"9,992.91"}]), \'perfSummary\')</script>')
+    @unittest.skipIf(not ek.find_chrome() or os.environ.get("GITHUB_ACTIONS"), "drives a real Chrome: local runs only")
+    def test_script_result_comes_back_from_a_real_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "page.html"
+            page.write_text("<title>t</title><p id='x'>41</p>", encoding="utf-8")
+            script = "(async () => ({n: +document.getElementById('x').textContent + 1, ua: navigator.userAgent}))()"
+            value = ek.run_in_browser(page.as_uri(), script, timeout=60)
+        self.assertEqual(value["n"], 42)
+        self.assertNotIn("Headless", value["ua"])
+
+
+def tasi_close(day: str, value=10000.0):
+    return ek.obs_day("K-015", "TASI close", date.fromisoformat(day), value, "index points", "u")
+
+
+class Tasi(unittest.TestCase):
+    """The page embeds the last month of closes; its date filter reaches back to 6 Jan 2007."""
+    PAGE = ('<option class="opt" value="M:TASI" selected="selected">TASI</option><script>'
+            'populateDataTable(JSON.stringify([{"transactionDate":"2026/12/14","previousClosePrice":"9,992.91"},'
+            '{"transactionDate":"2026/12/13","previousClosePrice":"10,092.71"}]), \'perfSummary\')</script>')
+    OLD = {"transactionDate": "2007/01/06", "previousClosePrice": "7,967.70"}
+
+    def run_job(self, stored=(), history=None):
+        """history: what the date filter returns, or the exception it raises."""
         blocked = ek.SourceError("HTTP 403 - the site blocks this runner")  # what requests gets from the CDN
         with mock.patch.object(ek, "fetch", side_effect=blocked), \
-                mock.patch.object(ek, "fetch_with_browser", return_value=page) as browser:
-            out, _ = ek.job_tadawul()
-        self.assertEqual([(o.period, o.value) for o in out["K-015"]], [("2026-12-14", 9992.91)])
-        self.assertEqual(browser.call_args.args[0], ek.TADAWUL_HIST + "?locale=en")
+                mock.patch.object(ek, "fetch_with_browser", return_value=self.PAGE) as page, \
+                mock.patch.object(ek, "run_in_browser", side_effect=[history]) as script:
+            out, meta = ek.job_tadawul(list(stored))
+        self.assertEqual(page.call_args.args[0], ek.TADAWUL_HIST + "?locale=en")
+        return [(o.period, o.value) for o in out["K-015"]], meta, script
+
+    def test_complete_history_needs_only_the_page(self):
+        closes, meta, script = self.run_job([tasi_close("2007-01-06"), tasi_close("2026-12-13")])
+        self.assertEqual(closes, [("2026-12-13", 10092.71), ("2026-12-14", 9992.91)])
+        script.assert_not_called()
+
+    def test_missing_older_days_are_read_from_2007(self):
+        closes, meta, script = self.run_job([tasi_close("2026-12-13")], {"total": 1, "rows": [self.OLD]})
+        self.assertEqual(closes, [("2007-01-06", 7967.70), ("2026-12-13", 10092.71), ("2026-12-14", 9992.91)])
+        self.assertIn('"06-01-2007"', script.call_args.args[1])
+        self.assertEqual(meta["report_errors"], [])
+
+    def test_gap_after_an_outage_is_read_from_the_last_stored_day(self):
+        row = {"transactionDate": "2026/10/05", "previousClosePrice": "10,500.00"}
+        closes, _, script = self.run_job([tasi_close("2007-01-06"), tasi_close("2026-10-01")],
+                                         {"total": 1, "rows": [row]})
+        self.assertIn(("2026-10-05", 10500.0), closes)
+        self.assertIn('"01-10-2026"', script.call_args.args[1])
+
+    def test_failed_backfill_keeps_the_page_and_warns(self):
+        closes, meta, _ = self.run_job(history=ek.SourceError("Chrome timed out"))
+        self.assertEqual(len(closes), 2)
+        self.assertIn("Chrome timed out", meta["report_errors"][0])
+
+    def test_incomplete_backfill_is_a_warning_and_not_stored(self):
+        closes, meta, _ = self.run_job(history={"total": 4979, "rows": [self.OLD]})  # would look complete if stored
+        self.assertEqual(len(closes), 2)
+        self.assertIn("1 of 4979", meta["report_errors"][0])
 
 
 class Gastat(unittest.TestCase):

@@ -12,3 +12,4 @@ pypdf==7.2.0
 pdfplumber==0.11.11
 pdfminer.six==20260107
 pypdfium2==5.15.2
+websocket-client==1.9.2

@@ -74,7 +74,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-011 | Oil exports | GASTAT | Excel + PDF (ITR) | Table 1.2 |
 | K-012 | Exports | GASTAT database | JSON API | Monthly |
 | K-013 | Building permits | GASTAT | Excel + PDF (STS) | Table 7 |
-| K-015 | TASI | Saudi Exchange | HTML + JSON | Loaded in headless Chrome (the CDN refuses plain HTTP clients); last ~22 trading days per run |
+| K-015 | TASI | Saudi Exchange | HTML + JSON | Loaded in headless Chrome (the CDN refuses plain HTTP clients); daily closes since 6 Jan 2007: a run reads the page's last ~22 trading days, and older days only while they are not stored yet |
 | K-016 | Government CAPEX | MoF + DataSaudi | Excel + PDF; JSON API | Two series |
 | K-017 | PMI | DataSaudi | JSON API | Monthly |
 | K-018 | POS | SAMA | PDF only | Weekly totals from May 2020: every report in the page's list (10 a page); the newest 10 are read every run, older ones only until their weeks are stored |
@@ -97,7 +97,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 - K-035: the overview page rounds the total (e.g. 1.9 million), but each bulletin's statistics page prints the exact count (establishments + companies, also the sum of the 13 regions). That exact count is used; Q1 2023's parts do not add up, so its labelled total is taken.
 - K-036: the approved MoF link returns 404. The figure is read from the Budget Statement on mof.gov.sa/general-budget-<year> (published in SAR billion).
 - K-039: two definitions are extracted: gross domestic savings (GDP minus final consumption) and gross national saving, both as % of GDP.
-- K-015: Saudi Exchange's CDN (Akamai) answers HTTP 403 to plain HTTP clients such as `requests` from any network, and to headless Chrome when it says "HeadlessChrome". The page is loaded in Chrome with a normal User-Agent instead. Not yet confirmed from GitHub-hosted runners, whose datacenter IPs may still be refused.
+- K-015: Saudi Exchange's CDN (Akamai) answers HTTP 403 to plain HTTP clients such as `requests` from any network, and to headless Chrome when it says "HeadlessChrome". The page is loaded in Chrome with a normal User-Agent instead. This works from GitHub-hosted runners (since 15 Dec 2026). Older closes come from the page's own date filter, which has nothing before 6 Jan 2007.
 - K-004 and K-027 are the same DataSaudi series.
 
 ## Maintenance

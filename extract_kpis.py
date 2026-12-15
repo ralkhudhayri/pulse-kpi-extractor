@@ -139,7 +139,8 @@ CATALOG: list[Kpi] = [
     Kpi("K-015", "Stock Market Index Performance (TASI)", "Saudi Exchange", TADAWUL_HIST,
         "HTML page with embedded JSON", "Page loaded in headless Chrome; TASI daily closes from its embedded JSON",
         "Daily", "automated",
-        "The site's CDN answers HTTP 403 to plain HTTP clients; Chrome gets the page (needs Chrome/Chromium)."),
+        "Closes since 6 Jan 2007, read once through the page's date filter. The CDN answers HTTP 403 to plain HTTP "
+        "clients, so this needs Chrome/Chromium."),
     Kpi("K-016", "Government Capital Expenditures", "MoF + DataSaudi", MOF_LIST + " | https://datasaudi.sa/ar/#public-finances",
         "MoF: Excel + PDF quarterly reports; DataSaudi: JSON API",
         "Excel: MoF 'Expenditures' sheet, Non-financial assets (CAPEX); API: DataSaudi public finances",
@@ -350,6 +351,16 @@ def chrome_user_agent(version_output: str, platform: str = sys.platform) -> str:
     return f"Mozilla/5.0 ({system}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{m.group(1)}.0.0.0 Safari/537.36"
 
 
+def _chrome_command(chrome: str, profile: str) -> list[str]:
+    """Headless Chrome with a throwaway profile and the User-Agent of a normal Chrome."""
+    version = subprocess.run([chrome, "--version"], capture_output=True, text=True, timeout=30).stdout
+    command = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+               f"--user-data-dir={profile}", f"--user-agent={chrome_user_agent(version)}"]
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        command.insert(1, "--no-sandbox")  # throwaway CI VM; Chrome's sandbox can fail to start there
+    return command
+
+
 def fetch_with_browser(url: str, *, timeout: float = 120) -> str:
     """Page HTML as headless Chrome renders it. Saudi Exchange's CDN (Akamai) answers 403 "Access Denied"
     to scripted HTTP clients such as requests, whatever headers they send, but serves a real browser."""
@@ -357,13 +368,8 @@ def fetch_with_browser(url: str, *, timeout: float = 120) -> str:
     if not chrome:
         raise SourceError(f"Chrome/Chromium not found (install it or set CHROME_BIN); needed for {_short(url)}")
     try:
-        version = subprocess.run([chrome, "--version"], capture_output=True, text=True, timeout=30).stdout
         with tempfile.TemporaryDirectory() as profile:
-            command = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
-                       f"--user-data-dir={profile}", f"--user-agent={chrome_user_agent(version)}",
-                       "--virtual-time-budget=15000", "--dump-dom", url]
-            if os.environ.get("GITHUB_ACTIONS") == "true":
-                command.insert(1, "--no-sandbox")  # throwaway CI VM; Chrome's sandbox can fail to start there
+            command = _chrome_command(chrome, profile) + ["--virtual-time-budget=15000", "--dump-dom", url]
             done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   timeout=timeout)
     except subprocess.TimeoutExpired as error:
@@ -376,6 +382,76 @@ def fetch_with_browser(url: str, *, timeout: float = 120) -> str:
     if done.returncode != 0 or not html.strip():
         raise SourceError(f"Chrome failed (exit {done.returncode}) for {_short(url)}: {done.stderr.strip()[-300:]}")
     return html
+
+
+def run_in_browser(url: str, script: str, *, timeout: float = 180):
+    """Load a page in headless Chrome, run a JavaScript expression in it (a promise is awaited) and return its
+    value. For data a page only loads on request; Chrome is driven through its DevTools port on localhost."""
+    import websocket
+    chrome = find_chrome()
+    if not chrome:
+        raise SourceError(f"Chrome/Chromium not found (install it or set CHROME_BIN); needed for {_short(url)}")
+    deadline = time.monotonic() + timeout
+    late = SourceError(f"Chrome timed out after {timeout:.0f}s running a script on {_short(url)}")
+
+    def left() -> float:
+        if time.monotonic() >= deadline:
+            raise late
+        return deadline - time.monotonic()
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        browser = connection = None
+        try:
+            browser = subprocess.Popen(_chrome_command(chrome, profile) + ["--remote-debugging-port=0", url],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            port_file = Path(profile) / "DevToolsActivePort"  # Chrome writes the port it picked here
+            while not (port_file.exists() and port_file.read_text().strip()):
+                if browser.poll() is not None:
+                    raise SourceError(f"Chrome failed (exit {browser.returncode}) for {_short(url)}")
+                time.sleep(min(0.2, left()))
+            port = port_file.read_text().split()[0]
+            tabs = requests.get(f"http://127.0.0.1:{port}/json/list", timeout=min(10, left())).json()
+            target = next(tab["webSocketDebuggerUrl"] for tab in tabs if tab["type"] == "page")
+            connection = websocket.create_connection(target, timeout=left(), suppress_origin=True)
+            calls = 0
+
+            def evaluate(expression: str) -> dict:
+                nonlocal calls
+                calls += 1
+                connection.send(json.dumps({"id": calls, "method": "Runtime.evaluate", "params": {
+                    "expression": expression, "awaitPromise": True, "returnByValue": True}}))
+                while True:
+                    connection.settimeout(left())
+                    reply = json.loads(connection.recv())
+                    if reply.get("id") == calls:
+                        return reply.get("result", {})
+
+            loaded = "document.readyState === 'complete' && location.href !== 'about:blank' ? document.title : null"
+            while (title := evaluate(loaded).get("result", {}).get("value")) is None:
+                time.sleep(min(0.5, left()))
+            if re.match(r"\s*Access Denied", title, re.I):
+                raise SourceError(f"Access Denied (HTTP 403) for {_short(url)} even in Chrome - "
+                                  "the site blocks this runner")
+            answer = evaluate(script)
+            if "result" not in answer or "exceptionDetails" in answer:
+                detail = answer.get("exceptionDetails", {})
+                detail = detail.get("exception", {}).get("description") or detail.get("text") or "no result"
+                raise SourceError(f"Script failed on {_short(url)}: {detail[:300]}")
+            return answer["result"].get("value")
+        except websocket.WebSocketTimeoutException as error:
+            raise late from error
+        except (OSError, StopIteration, requests.RequestException, websocket.WebSocketException) as error:
+            raise SourceError(f"Chrome could not be driven for {_short(url)}: {type(error).__name__}: {error}") from error
+        finally:
+            if connection:
+                connection.close()
+            if browser:
+                browser.terminate()
+                try:
+                    browser.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    browser.kill()
+                    browser.wait()
 
 
 def fetch_json(url: str, **kwargs):
@@ -1785,22 +1861,80 @@ def parse_tasi_page(html: str) -> list[Obs]:
                   html, flags=re.I | re.S)
     if not m:
         raise SourceError("Saudi Exchange page has no TASI performance rows")
+    out = _tasi_closes(json.loads(m.group(1)))
+    if not out:
+        raise SourceError("Saudi Exchange page had no TASI closes")
+    return out
+
+
+def _tasi_closes(rows: list[dict]) -> list[Obs]:
+    """Rows of the performance table, oldest first. "previousClosePrice" is that day's own close."""
     out = {}
-    for row in json.loads(m.group(1)):
+    for row in rows:
         day = datetime.strptime(row.get("transactionDate") or row.get("transactionDateStr"), "%Y/%m/%d").date()
         close = num(row.get("previousClosePrice"))
         if close and close > 0:
             out[day] = obs_day("K-015", "TASI close", day, close, "index points", TADAWUL_HIST,
                                note="Saudi Exchange historical reports, TASI daily performance summary.")
-    if not out:
-        raise SourceError("Saudi Exchange page had no TASI closes")
     return [out[d] for d in sorted(out)]
 
 
-def job_tadawul():
-    # Loaded in Chrome: the site's CDN answers 403 to requests (see fetch_with_browser).
-    # The rows embedded in the page are the last ~22 trading days; history builds up from the daily runs.
-    return {"K-015": parse_tasi_page(fetch_with_browser(TADAWUL_HIST + "?locale=en"))}, {}
+TASI_FIRST_DAY = date(2007, 1, 6)  # the date filter has nothing older
+
+# What the page's own date filter sends; the server returns at most 100 rows a request, newest first.
+TASI_HISTORY_JS = """(async () => {
+  const link = document.documentElement.innerHTML.match(/'(p0\\/[^']*NJpopulateCompanyDetails=\\/)'/);
+  if (!link) throw new Error('date filter request not found on the page');
+  const rows = [];
+  let total = null;
+  while (total === null || rows.length < total) {
+    const form = new URLSearchParams({draw: 1, start: rows.length, length: 100, startIndex: rows.length,
+      endIndex: rows.length + 100, selectedMarket: 'INDICES', selectedSector: '', selectedEntity: 'M:TASI',
+      tableTabId: 0, startDate: START, endDate: END});
+    const reply = await fetch(link[1], {method: 'POST', body: form, headers: {'X-Requested-With': 'XMLHttpRequest'}});
+    if (!reply.ok) throw new Error('HTTP ' + reply.status);
+    const page = await reply.json();
+    total = page.recordsTotal;
+    if (!page.data.length) break;
+    for (const r of page.data)
+      rows.push({transactionDate: r.transactionDate, previousClosePrice: r.previousClosePrice});
+  }
+  return {total, rows};
+})()"""
+
+
+def fetch_tasi_history(start: date) -> list[Obs]:
+    """TASI closes from a day until today, through the page's date filter (all of 2007 on: 50 requests, ~20 s)."""
+    end = datetime.now(RIYADH).date()
+    script = (TASI_HISTORY_JS.replace("START", json.dumps(f"{start:%d-%m-%Y}"))
+              .replace("END", json.dumps(f"{end:%d-%m-%Y}")))
+    found = run_in_browser(TADAWUL_HIST + "?locale=en", script)
+    if len(found["rows"]) != found["total"]:  # a partial history must not be stored: it could pass for complete
+        raise SourceError(f"Saudi Exchange date filter returned {len(found['rows'])} of {found['total']} rows")
+    return _tasi_closes(found["rows"])
+
+
+def tasi_missing_since(stored: list[Obs], page: list[Obs]) -> date | None:
+    """First day to read through the date filter, or None when the stored closes and the page's month are enough."""
+    days = [o.period_start for o in stored]
+    if not days or min(days) > TASI_FIRST_DAY.isoformat():
+        return TASI_FIRST_DAY
+    return date.fromisoformat(max(days)) if max(days) < page[0].period_start else None
+
+
+def job_tadawul(stored: list[Obs]):
+    """The page embeds the last ~22 trading days: enough for a normal run. Older closes are read only when they
+    are not stored yet (first run, --reset, or an outage longer than the page's month).
+    Loaded in Chrome: the site's CDN answers 403 to requests (see fetch_with_browser)."""
+    page = parse_tasi_page(fetch_with_browser(TADAWUL_HIST + "?locale=en"))
+    closes, errors = {o.period: o for o in page}, []
+    since = tasi_missing_since(stored, page)
+    if since:
+        try:
+            closes = {o.period: o for o in fetch_tasi_history(since)} | closes
+        except SourceError as error:
+            errors.append(f"Closes since {since} not read, the next run tries again: {error}")
+    return {"K-015": [closes[day] for day in sorted(closes)]}, {"report_errors": errors}
 
 
 # --------------------------------------------------------------------------------------
@@ -1835,7 +1969,7 @@ JOBS: list[Job] = [
     Job("SAMA - bulletin table 14 (MSME credit)", ("K-026",), job_sama_msme),
     Job("MC - quarterly bulletin PDF", ("K-035",), job_mc),
     Job("Yamama - cement sales", ("K-003",), job_yamama),
-    Job("Saudi Exchange - TASI", ("K-015",), job_tadawul),
+    Job("Saudi Exchange - TASI", ("K-015",), lambda: job_tadawul(stored_observations("K-015"))),
 ]
 
 
@@ -1955,12 +2089,17 @@ def consistency_problems(produced: dict[str, list[Obs]], stored: dict[tuple, Obs
     return problems
 
 
-_STORED_SOURCES: dict[str, set[str]] = {}  # KPI -> source URLs of its stored observations, filled by run()
+_STORED: dict[str, list[Obs]] = {}  # KPI -> its stored observations, filled by run()
+
+
+def stored_observations(kpi_id: str) -> list[Obs]:
+    """Stored history of a KPI (empty for a KPI being reset): lets a job read only what is missing."""
+    return _STORED.get(kpi_id, [])
 
 
 def stored_sources(kpi_id: str) -> set[str]:
-    """Files the stored history of a KPI came from (empty for a KPI being reset): lets a job skip old files."""
-    return _STORED_SOURCES.get(kpi_id, set())
+    """Files the stored history of a KPI came from: lets a job skip old files."""
+    return {o.source_url for o in stored_observations(kpi_id)}
 
 
 def run(only: set[str] | None, reset: set[str]) -> dict:
@@ -1969,10 +2108,10 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
     started = time.time()
     history = load_history()
     stored = {o.key(): o for o in history}
-    _STORED_SOURCES.clear()
+    _STORED.clear()
     for o in history:
         if o.kpi_id not in reset:
-            _STORED_SOURCES.setdefault(o.kpi_id, set()).add(o.source_url)
+            _STORED.setdefault(o.kpi_id, []).append(o)
     selected = [job for job in JOBS if not only or set(job.kpis) & only]
     outcomes: dict[str, dict[str, dict]] = {}  # kpi -> job name -> outcome of the job's latest attempt
     produced_by: dict[str, dict] = {}  # job name -> {kpi: [Obs]} of its successful attempt
