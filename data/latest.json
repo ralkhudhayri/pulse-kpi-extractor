@@ -271,6 +271,21 @@
    "source_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
   },
   {
+   "kpi_id": "K-015",
+   "kpi_name": "Stock Market Index Performance (TASI)",
+   "series": "TASI close",
+   "frequency": "Daily",
+   "period": "2026-12-14",
+   "value": 9992.91,
+   "unit": "index points",
+   "status": "Reported",
+   "previous_year_period": null,
+   "previous_year_value": null,
+   "yoy_growth_pct": null,
+   "observations": 22,
+   "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports"
+  },
+  {
    "kpi_id": "K-016",
    "kpi_name": "Government Capital Expenditures",
    "series": "DataSaudi (MoF)",
@@ -726,13 +741,13 @@
    "series": "Total active commercial registrations",
    "frequency": "Quarterly",
    "period": "2026-Q3",
-   "value": 1900000.0,
+   "value": 1905306.0,
    "unit": "registrations",
    "status": "Reported",
-   "previous_year_period": null,
-   "previous_year_value": null,
-   "yoy_growth_pct": null,
-   "observations": 1,
+   "previous_year_period": "2025-Q3",
+   "previous_year_value": 1789903.0,
+   "yoy_growth_pct": 6.4474,
+   "observations": 15,
    "source_url": "https://mc.gov.sa/ar/mediacenter/Documents/MCAQ32026.pdf"
   },
   {
