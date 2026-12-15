@@ -17,7 +17,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 - Schedule: daily at 06:30 UTC (09:30 Riyadh). GitHub can start scheduled runs an hour or more late.
 - Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
 - A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
-- The last step turns the run red if an automated KPI failed, except K-015 (Saudi Exchange blocks GitHub-hosted runners).
+- The last step turns the run red if an automated KPI failed, except K-015 (kept out until a GitHub-hosted run confirms that Chrome gets past Saudi Exchange's CDN).
 - A KPI whose newest period is too old (monthly data older than 200 days after the period ends, quarterly 300, yearly 760, weekly 45) gets the status "stale": the source has stopped publishing. It does not turn the run red, but it shows in the summary and in `run_report.json`.
 - A push that changes the script also writes `debug/` (structure dumps of some source files).
 
@@ -30,7 +30,7 @@ Manual run: Actions > PULSE KPI extraction > Run workflow. The options are:
 | raw | Save the newest source files (Excel, PDF, HTML) to the `raw-sources` branch, for repairing a parser offline |
 | raw_only | With raw: only files whose name matches this regular expression (e.g. `mof_`) |
 
-Run locally (needs internet access to the Saudi sources):
+Run locally (needs internet access to the Saudi sources; K-015 also needs Google Chrome or Chromium):
 
     pip install -r requirements.txt
     python extract_kpis.py                  # all KPIs
@@ -74,7 +74,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-011 | Oil exports | GASTAT | Excel + PDF (ITR) | Table 1.2 |
 | K-012 | Exports | GASTAT database | JSON API | Monthly |
 | K-013 | Building permits | GASTAT | Excel + PDF (STS) | Table 7 |
-| K-015 | TASI | Saudi Exchange | HTML + JSON | Blocked from GitHub runners (HTTP 403) |
+| K-015 | TASI | Saudi Exchange | HTML + JSON | Loaded in headless Chrome (the CDN refuses plain HTTP clients); last ~22 trading days per run |
 | K-016 | Government CAPEX | MoF + DataSaudi | Excel + PDF; JSON API | Two series |
 | K-017 | PMI | DataSaudi | JSON API | Monthly |
 | K-018 | POS | SAMA | PDF only | Weekly totals |
@@ -97,7 +97,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 - K-035: the bulletin gives the total rounded to 0.1 million. An exact count needs another source.
 - K-036: the approved MoF link returns 404. The figure is read from the Budget Statement on mof.gov.sa/general-budget-<year> (published in SAR billion).
 - K-039: two definitions are extracted: gross domestic savings (GDP minus final consumption) and gross national saving, both as % of GDP.
-- K-015: Saudi Exchange answers HTTP 403 to GitHub-hosted runners. A self-hosted runner in Saudi Arabia would fix it.
+- K-015: Saudi Exchange's CDN (Akamai) answers HTTP 403 to plain HTTP clients such as `requests` from any network, and to headless Chrome when it says "HeadlessChrome". The page is loaded in Chrome with a normal User-Agent instead. Not yet confirmed from GitHub-hosted runners, whose datacenter IPs may still be refused.
 - K-004 and K-027 are the same DataSaudi series.
 
 ## Maintenance

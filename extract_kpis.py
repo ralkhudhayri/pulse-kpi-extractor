@@ -31,7 +31,10 @@ import csv
 import io
 import json
 import math
+import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -134,8 +137,9 @@ CATALOG: list[Kpi] = [
         "Excel: newest STS workbook, table 7", "Monthly", "automated"),
     Kpi("K-014", "CDS Spreads", "Bloomberg", "Subscription needed", "Paid terminal", "-", "Monthly", "no_source"),
     Kpi("K-015", "Stock Market Index Performance (TASI)", "Saudi Exchange", TADAWUL_HIST,
-        "HTML page with embedded JSON", "HTML scrape of the TASI performance table", "Daily", "automated",
-        "Saudi Exchange answers HTTP 403 to GitHub-hosted runners; failures are logged and history is kept."),
+        "HTML page with embedded JSON", "Page loaded in headless Chrome; TASI daily closes from its embedded JSON",
+        "Daily", "automated",
+        "The site's CDN answers HTTP 403 to plain HTTP clients; Chrome gets the page (needs Chrome/Chromium)."),
     Kpi("K-016", "Government Capital Expenditures", "MoF + DataSaudi", MOF_LIST + " | https://datasaudi.sa/ar/#public-finances",
         "MoF: Excel + PDF quarterly reports; DataSaudi: JSON API",
         "Excel: MoF 'Expenditures' sheet, Non-financial assets (CAPEX); API: DataSaudi public finances",
@@ -321,6 +325,55 @@ def _fetch(url, method, params, headers, json_body, timeout, max_seconds) -> req
         hint = " - the site blocks this runner" if r.status_code in (401, 403) else ""
         raise SourceError(f"HTTP {r.status_code} for {_short(url)}{hint}")
     return r
+
+
+CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+_UA_SYSTEMS = {"darwin": "Macintosh; Intel Mac OS X 10_15_7", "win32": "Windows NT 10.0; Win64; x64"}
+
+
+def find_chrome() -> str | None:
+    """Chrome or Chromium: $CHROME_BIN, else the usual names (GitHub's Ubuntu runners have google-chrome)."""
+    names = ((os.environ["CHROME_BIN"],) if os.environ.get("CHROME_BIN") else ()) + CHROME_NAMES
+    return next((path for path in map(shutil.which, names) if path), None)
+
+
+def chrome_user_agent(version_output: str, platform: str = sys.platform) -> str:
+    """The User-Agent a normal Chrome of this version sends. Headless Chrome says "HeadlessChrome",
+    which Saudi Exchange's CDN refuses."""
+    m = re.search(r"\b(\d+)\.\d+\.\d+\.\d+\b", version_output)
+    if not m:
+        raise SourceError(f"Unexpected Chrome version output: {version_output.strip()[:80]!r}")
+    system = _UA_SYSTEMS.get(platform, "X11; Linux x86_64")
+    return f"Mozilla/5.0 ({system}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{m.group(1)}.0.0.0 Safari/537.36"
+
+
+def fetch_with_browser(url: str, *, timeout: float = 120) -> str:
+    """Page HTML as headless Chrome renders it. Saudi Exchange's CDN (Akamai) answers 403 "Access Denied"
+    to scripted HTTP clients such as requests, whatever headers they send, but serves a real browser."""
+    chrome = find_chrome()
+    if not chrome:
+        raise SourceError(f"Chrome/Chromium not found (install it or set CHROME_BIN); needed for {_short(url)}")
+    try:
+        version = subprocess.run([chrome, "--version"], capture_output=True, text=True, timeout=30).stdout
+        with tempfile.TemporaryDirectory() as profile:
+            command = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+                       f"--user-data-dir={profile}", f"--user-agent={chrome_user_agent(version)}",
+                       "--virtual-time-budget=15000", "--dump-dom", url]
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                command.insert(1, "--no-sandbox")  # throwaway CI VM; Chrome's sandbox can fail to start there
+            done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                  timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        raise SourceError(f"Chrome timed out after {timeout:.0f}s loading {_short(url)}") from error
+    except OSError as error:
+        raise SourceError(f"Chrome could not start ({chrome}): {error}") from error
+    html = done.stdout
+    if re.search(r"<title>\s*Access Denied", html, re.I):
+        raise SourceError(f"Access Denied (HTTP 403) for {_short(url)} even in Chrome - the site blocks this runner")
+    if done.returncode != 0 or not html.strip():
+        raise SourceError(f"Chrome failed (exit {done.returncode}) for {_short(url)}: {done.stderr.strip()[-300:]}")
+    return html
 
 
 def fetch_json(url: str, **kwargs):
@@ -1678,9 +1731,9 @@ def parse_tasi_page(html: str) -> list[Obs]:
 
 
 def job_tadawul():
-    r = fetch(TADAWUL_HIST, params={"locale": "en"},
-              headers={"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
-    return {"K-015": parse_tasi_page(r.text)}, {}
+    # Loaded in Chrome: the site's CDN answers 403 to requests (see fetch_with_browser).
+    # The rows embedded in the page are the last ~22 trading days; history builds up from the daily runs.
+    return {"K-015": parse_tasi_page(fetch_with_browser(TADAWUL_HIST + "?locale=en"))}, {}
 
 
 # --------------------------------------------------------------------------------------

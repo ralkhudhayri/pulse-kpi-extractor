@@ -2,11 +2,13 @@
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import extract_kpis as ek  # noqa: E402
@@ -250,6 +252,75 @@ class Html(unittest.TestCase):
         out = ek.parse_tasi_page(html)
         self.assertEqual([(o.period, o.value) for o in out], [("2026-11-27", 11100.0), ("2026-11-30", 11234.5)])
 
+class Browser(unittest.TestCase):
+    """fetch_with_browser drives a local Chrome; subprocess is faked so the tests stay offline."""
+    DENIED = ("<html><head><title>Access Denied</title></head><body><h1>Access Denied</h1>"
+              "Reference #18.df21402.1797264245.27483be</body></html>")
+
+    def fake_chrome(self, page="", error=None):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            if "--version" in command:
+                return subprocess.CompletedProcess(command, 0, "Google Chrome 159.0.8154.58\n", "")
+            if error:
+                raise error
+            return subprocess.CompletedProcess(command, 0, page, "")
+
+        patches = [mock.patch.object(ek, "find_chrome", return_value="/fake/chrome"),
+                   mock.patch.object(ek.subprocess, "run", side_effect=run)]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        return calls
+
+    def test_user_agent_is_a_normal_chrome_one(self):
+        self.assertEqual(ek.chrome_user_agent("Google Chrome 159.0.8154.58", "linux"),
+                         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/159.0.0.0 Safari/537.36")
+        self.assertIn("(Macintosh; Intel Mac OS X 10_15_7)",
+                      ek.chrome_user_agent("Chromium 131.0.6778.85 built on Debian", "darwin"))
+
+    def test_page_is_loaded_without_the_headless_user_agent(self):
+        calls = self.fake_chrome(page="<html><title>Historical Reports</title></html>")
+        html = ek.fetch_with_browser("https://example.test/page")
+        self.assertIn("Historical Reports", html)
+        command = calls[-1]
+        self.assertEqual(command[-1], "https://example.test/page")
+        user_agent = next(a for a in command if a.startswith("--user-agent="))
+        self.assertNotIn("Headless", user_agent)
+        self.assertIn("Chrome/159.0.0.0", user_agent)
+
+    def test_access_denied_page_is_an_error_not_data(self):
+        self.fake_chrome(page=self.DENIED)
+        with self.assertRaisesRegex(ek.SourceError, "Access Denied"):
+            ek.fetch_with_browser("https://example.test/page")
+
+    def test_missing_chrome_is_a_clear_error(self):
+        with mock.patch.object(ek, "find_chrome", return_value=None):
+            with self.assertRaisesRegex(ek.SourceError, "Chrome"):
+                ek.fetch_with_browser("https://example.test/page")
+
+    def test_chrome_timeout_counts_as_a_network_problem(self):
+        self.fake_chrome(error=subprocess.TimeoutExpired("chrome", 120))
+        with self.assertRaises(ek.SourceError) as caught:
+            ek.fetch_with_browser("https://example.test/page")
+        self.assertRegex(str(caught.exception), ek.TRANSIENT_ERROR)
+
+    def test_tasi_job_loads_the_page_in_chrome(self):
+        page = ('<option class="opt" value="M:TASI" selected="selected">TASI</option><script>'
+                'populateDataTable(JSON.stringify([{"transactionDate":"2026/12/14",'
+                '"previousClosePrice":"9,992.91"}]), \'perfSummary\')</script>')
+        blocked = ek.SourceError("HTTP 403 - the site blocks this runner")  # what requests gets from the CDN
+        with mock.patch.object(ek, "fetch", side_effect=blocked), \
+                mock.patch.object(ek, "fetch_with_browser", return_value=page) as browser:
+            out, _ = ek.job_tadawul()
+        self.assertEqual([(o.period, o.value) for o in out["K-015"]], [("2026-12-14", 9992.91)])
+        self.assertEqual(browser.call_args.args[0], ek.TADAWUL_HIST + "?locale=en")
+
+
+class Gastat(unittest.TestCase):
     def test_gastat_documents(self):
         html = ('<a href="/documents/20117/2435267/ITR+Sep2026.xlsx/abc-123?t=1">x</a>'
                 '<a href="https://www.stats.gov.sa/documents/20117/2435267/ITR+non-oil+Oct2026.xlsx/zz?t=2">y</a>'
