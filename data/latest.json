@@ -279,10 +279,10 @@
    "value": 9906.55,
    "unit": "index points",
    "status": "Reported",
-   "previous_year_period": null,
-   "previous_year_value": null,
-   "yoy_growth_pct": null,
-   "observations": 23,
+   "previous_year_period": "2025-12-15",
+   "previous_year_value": 10590.17,
+   "yoy_growth_pct": -6.4552,
+   "observations": 4980,
    "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports"
   },
   {

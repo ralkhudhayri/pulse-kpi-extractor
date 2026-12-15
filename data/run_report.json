@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-15T21:15:44+03:00",
- "duration_seconds": 274.6,
+ "run_started_at": "2026-12-15T22:22:16+03:00",
+ "duration_seconds": 1098.2,
  "summary": {
   "excluded": 2,
-  "failed": 1,
+  "failed": 7,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 15,
   "on_hold": 4,
   "stale": 1
  },
@@ -46,24 +46,12 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "observations": 134,
-   "series": [
-    "GFCF (current prices)",
-    "GFCF (real, chain-linked 2023 prices)"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "file": "GDP_Q3_2026_EN (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
-    "tables": {
-     "nominal": "1.7",
-     "real": "2.17"
-    }
-   },
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
+   "attempts": 2,
    "stored_observations": 134
   },
   {
@@ -171,21 +159,12 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 351,
-   "series": [
-    "National non-oil exports",
-    "Non-oil exports incl. re-exports",
-    "Re-exports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "attempts": 2,
    "stored_observations": 351
   },
   {
@@ -218,19 +197,12 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 117,
-   "series": [
-    "Oil exports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /ar/statistics-tabs?tab=436312&category=123481 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "attempts": 2,
    "stored_observations": 117
   },
   {
@@ -257,19 +229,12 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "observations": 45,
-   "series": [
-    "Building permits issued"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "file": "STS Sep 2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
-   },
+   "message": "SourceError: HTTP 502 for https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123342",
+   "attempts": 2,
    "stored_observations": 45
   },
   {
@@ -289,13 +254,15 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 23,
+   "observations": 4980,
    "series": [
     "TASI close"
    ],
    "latest_period": "2026-12-15",
-   "meta": {},
-   "stored_observations": 23
+   "meta": {
+    "report_errors": []
+   },
+   "stored_observations": 4980
   },
   {
    "kpi_id": "K-016",
@@ -389,7 +356,8 @@
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: WPI_Tables_Nov  2026-AR-EN.xlsx: sheet 2 missing",
+   "message": "SourceError: HTTP 502 for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=1340144",
+   "attempts": 2,
    "stored_observations": 372
   },
   {
@@ -421,19 +389,12 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "observations": 1,
-   "series": [
-    "Total operating surplus"
-   ],
-   "latest_period": "2025-01-01",
-   "meta": {
-    "file": "Structural Business Statistics 2025.xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
-   },
+   "message": "SourceError: Network error for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123038: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /en/statistics-tabs?tab=436312&category=123038 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
+   "attempts": 2,
    "stored_observations": 1
   },
   {
@@ -606,21 +567,12 @@
    "kpi_name": "Gross Domestic Savings Rate",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (annual national accounts)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "observations": 16,
-   "series": [
-    "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
-    "Gross saving rate (gross saving, % of GDP)"
-   ],
-   "latest_period": "2025-01-01",
-   "meta": {
-    "file": "Annual National Accounts Publication 2025_EN (3).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
-    "sheet": "5"
-   },
+   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
+   "attempts": 2,
    "stored_observations": 16
   },
   {

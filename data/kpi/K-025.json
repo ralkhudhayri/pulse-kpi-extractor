@@ -5,10 +5,10 @@
   "source": "GASTAT",
   "link": "https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123038",
   "data_format": "Excel + PDF (yearly SBS)",
-  "method": "Excel: newest Structural Business Statistics workbook, total operating surplus",
+  "method": "Excel: newest Structural Business Statistics workbook, time series of total operating surplus",
   "frequency": "Yearly",
   "status": "automated",
-  "note": ""
+  "note": "2019 on. GASTAT's older Economic Survey (2005-2018) is a different survey and is not mixed in."
  },
  "observations": [
   {
