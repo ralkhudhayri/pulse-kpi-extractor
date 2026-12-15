@@ -337,6 +337,43 @@ class Gastat(unittest.TestCase):
         self.assertTrue(url.startswith("https://www.stats.gov.sa/documents/20117/2435267/ITR+Sep2026.xlsx/abc-123"))
 
 
+class Sbs(unittest.TestCase):
+    """GASTAT Structural Business Statistics: a one-year summary (sheet 1) and, since 2025, a time series by year
+    with three columns each (small and medium, large, total)."""
+    NAME = "Structural Business Statistics 2025.xlsx"
+    SUMMARY = [["Statistical Indicators Summary for Structural Business Statistics 2025"], ["Thousands of riyals"],
+               [6, "إجمالي فائض التشغيل", 2542193135.0, -0.0006, "Total Operating Surplus", 6]]
+    SIZES_AR = ["*المنشآت متناهية الصغر والصغيرة والمتوسطة", "المنشآت الكبيرة**", "الإجمالي"]
+    SIZES = ["Micro, small and medium establishments*", "Large establishments**", "Total"]
+    SERIES = [["Time Series of Operating Surplus by Economic Activity and Establishment Size"],
+              ["( آلاف الريالات    Thousand SR)"],
+              ["الرمز", "النشاط الاقتصادي", 2024, None, None, 2025, None, None, "Economic activity", "Code"],
+              [None, None, *SIZES_AR, *SIZES_AR],
+              [None, None, *SIZES, *SIZES],
+              ["ب", "التعدين", 5521204.0, 871030174.0, 876551378.0, 5796084.0, 758701356.0, 764497440.0, "Mining", "B"],
+              ["الإجمالي", None, 713545798.0, 1830174491.0, 2543720289.0, 777472792.0, 1764720343.0, 2542193135.0,
+               "Total"]]
+    OTHER = [["Time Series of Operating Revenues by Economic Activity and Establishment Size"], *SERIES[1:]]
+
+    def run_job(self, sheets):
+        doc = (self.NAME, "https://www.stats.gov.sa/documents/sbs.xlsx", 0)
+        with mock.patch.object(ek, "gastat_documents", return_value=("page", [doc], "html")), \
+                mock.patch.object(ek, "fetch", return_value=FakeResponse(content=xlsx_bytes(sheets))):
+            return [(o.period, o.value) for o in ek.job_gastat_sbs()[0]["K-025"]]
+
+    def test_every_year_of_the_time_series_is_read(self):
+        self.assertEqual(self.run_job({"1": self.SUMMARY, "8": self.OTHER, "11": self.SERIES}),
+                         [("2024", 2543720.289), ("2025", 2542193.135)])
+
+    def test_workbook_without_a_time_series_gives_its_own_year(self):
+        self.assertEqual(self.run_job({"1": self.SUMMARY, "8": self.OTHER}), [("2025", 2542193.135)])
+
+    def test_time_series_that_contradicts_the_summary_is_an_error(self):
+        shifted = [*self.SERIES[:-1], ["الإجمالي", *self.SERIES[-1][2:], None]]  # total row one column to the left
+        with self.assertRaisesRegex(ek.SourceError, "time series"):
+            self.run_job({"1": self.SUMMARY, "11": shifted})
+
+
 class Pos(unittest.TestCase):
     def test_pos_text(self):
         text = ("Weekly Points of Sale Transactions\n"

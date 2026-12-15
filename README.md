@@ -79,7 +79,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-017 | PMI | DataSaudi | JSON API | Monthly |
 | K-018 | POS | SAMA | PDF only | Weekly totals from May 2020: every report in the page's list (10 a page); the newest 10 are read every run, older ones only until their weeks are stored |
 | K-021 | Business Confidence Index | GASTAT | Excel + PDF | Index and monthly change, overall and 3 sectors |
-| K-025 | Operating surplus | GASTAT | Excel + PDF (SBS) | Yearly total |
+| K-025 | Operating surplus | GASTAT | Excel + PDF (SBS) | Yearly total from 2019, from the newest workbook's time-series sheet |
 | K-026 | SME credit share | SAMA | Interactive report; the same table is in the monthly bulletin (Excel, table 14) | 15 quarterly series: amounts and shares for banks, finance companies and total |
 | K-027 | Bank lending to private sector | DataSaudi (SAMA) | JSON API | Same series as K-004 |
 | K-035 | Total commercial registrations | Ministry of Commerce | PDF only | Every quarterly bulletin on the page (Q1 2023 on); exact total from each bulletin's statistics page |

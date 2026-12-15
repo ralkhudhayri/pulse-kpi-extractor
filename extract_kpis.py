@@ -159,7 +159,8 @@ CATALOG: list[Kpi] = [
         "Quarterly", "manual"),
     Kpi("K-024", "Corporate Bond Issuances", "Unknown", "-", "-", "-", "Monthly", "no_source"),
     Kpi("K-025", "Operating Surplus Value", "GASTAT", GS_TAB.format("en", 123038), "Excel + PDF (yearly SBS)",
-        "Excel: newest Structural Business Statistics workbook, total operating surplus", "Yearly", "automated"),
+        "Excel: newest Structural Business Statistics workbook, time series of total operating surplus", "Yearly",
+        "automated", "2019 on. GASTAT's older Economic Survey (2005-2018) is a different survey and is not mixed in."),
     Kpi("K-026", "Credit Facilities to SMEs (% Share)", "SAMA", SAMA_SME_REPORT,
         "Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)",
         "Excel: SAMA Monthly Statistical Bulletin, table 14", "Quarterly", "automated"),
@@ -923,7 +924,32 @@ def job_gastat_bci():
     return {"K-021": out}, {"file": name, "file_url": url}
 
 
+def sbs_surplus_by_year(rows: list[list]) -> dict[int, float]:
+    """Total operating surplus per year from the workbook's time-series sheet. A header row has the years, each
+    over three columns (small and medium, large, total) named below it in Arabic, then in English."""
+    def years_in(row):
+        return [(i, int(c)) for i, c in enumerate(row) if isinstance(c, (int, float)) and 2000 < c < 2100]
+
+    head = next((k for k, row in enumerate(rows) if len(years_in(row)) >= 2), None)
+    total = next((row for row in rows if any(norm(c) == "total" for c in row)
+                  and any(isinstance(c, (int, float)) for c in row)), None)
+    sizes = next((row for row in rows[head + 1:head + 4] if sum(norm(c) == "total" for c in row) >= 2),
+                 None) if head is not None else None
+    if sizes is None or total is None:
+        raise SourceError("SBS time series: years, size headings or Total row not found")
+    years, out = years_in(rows[head]), {}
+    for (start, year), (end, _) in zip(years, years[1:] + [(len(sizes), None)]):
+        column = next((i for i in range(start, end) if norm(at(sizes, i)) == "total"), None)
+        value = num(at(total, column)) if column is not None else None
+        if value is None:
+            raise SourceError(f"SBS time series: no total for {year}")
+        out[year] = value
+    return out
+
+
 def job_gastat_sbs():
+    """The summary sheet has the workbook's own year; the time-series sheet (since the 2025 workbook) has every
+    year from 2019. Both must agree on the newest year."""
     _, docs, _ = gastat_documents(123038, "en")
     year_of = lambda n: (int(m.group(1)),) if (m := re.search(r"(20\d{2})", n)) else None  # noqa: E731
     _, name, url = newest_doc(docs, include=r"Structural\s+Business\s+Statistics", exclude=None, ext=".xlsx",
@@ -932,6 +958,9 @@ def job_gastat_sbs():
     try:
         sheet = find_sheet(wb, "1") or wb.sheetnames[0]
         rows = sheet_rows(wb, sheet)
+        series = next((r for r in (sheet_rows(wb, n) for n in wb.sheetnames)  # found by title, not sheet number
+                       if any(re.search(r"^\s*Time Series of Operating Surplus", str(c), re.I)
+                              for row in r[:5] for c in row)), None)
     finally:
         wb.close()
     text = " ".join(str(c) for r in rows for c in r if isinstance(c, str))
@@ -951,8 +980,11 @@ def job_gastat_sbs():
         raise SourceError(f"{name}: expected one 'Total operating surplus' row, found {len(hits)}")
     if "thousands of riyals" not in text.lower() and "thousand" not in text.lower():
         raise SourceError(f"{name}: unit (thousand riyals) not stated")
-    out = [obs_year("K-025", "Total operating surplus", year, hits[0] / 1000, SAR_MN, url,
-                    note=f"GASTAT {name}; thousand SAR converted to SAR million.")]
+    totals = sbs_surplus_by_year(series) if series else {year: hits[0]}
+    if abs(totals.get(year, 0) - hits[0]) > 1:  # thousand SAR
+        raise SourceError(f"{name}: time series says {totals.get(year)} for {year}, the summary {hits[0]}")
+    out = [obs_year("K-025", "Total operating surplus", y, totals[y] / 1000, SAR_MN, url,
+                    note=f"GASTAT {name}; thousand SAR converted to SAR million.") for y in sorted(totals)]
     return {"K-025": out}, {"file": name, "file_url": url}
 
 
