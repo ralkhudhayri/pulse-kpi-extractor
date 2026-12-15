@@ -2,7 +2,10 @@ name: PULSE KPI extraction
 
 on:
   schedule:
-    - cron: "30 6 * * *"    # daily 09:30 Riyadh (06:30 UTC); GitHub can start scheduled runs late
+    # Every 90 minutes (cron has no 90-minute step, so two lines alternate): 00:30, 02:00, 03:30 ... 23:00 UTC,
+    # which keeps the 09:30 Riyadh (06:30 UTC) run. GitHub can start scheduled runs late.
+    - cron: "30 0-21/3 * * *"
+    - cron: "0 2-23/3 * * *"
   workflow_dispatch:
     inputs:
       extract:

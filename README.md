@@ -6,7 +6,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 
 ## الخلاصة
 
-- سكربت واحد (`extract_kpis.py`) يسحب كل الـKPIs اللي لها مصدر عام، ويشتغل يومياً على GitHub Actions الساعة 3:47 العصر بتوقيت الرياض.
+- سكربت واحد (`extract_kpis.py`) يسحب كل الـKPIs اللي لها مصدر عام، ويشتغل على GitHub Actions كل ساعة ونص (16 مرة باليوم، منها 9:30 الصبح بتوقيت الرياض).
 - المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
 - يُقرأ من PDF في ثلاث KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة)، K-036 (بيان الميزانية). الباقي يُقرأ من Excel أو API لأنها أدق.
 - لو فشل مصدر بسبب الشبكة، السكربت يعيد المحاولة مرة ثانية بعد دقيقتين. لو فشل نهائياً، يتسجل الخطأ في `data/run_report.json` وتبقى آخر قيم محفوظة كما هي.
@@ -14,7 +14,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 
 ## How it runs
 
-- Schedule: daily at 06:30 UTC (09:30 Riyadh). GitHub can start scheduled runs an hour or more late.
+- Schedule: every 90 minutes, 16 runs a day (00:30, 02:00, 03:30 ... 23:00 UTC; this includes 06:30 UTC, 09:30 Riyadh). GitHub can start scheduled runs late or skip one under heavy load.
 - Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
 - A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
 - The last step turns the run red if an automated KPI failed, except K-015 (kept out until a GitHub-hosted run confirms that Chrome gets past Saudi Exchange's CDN).
