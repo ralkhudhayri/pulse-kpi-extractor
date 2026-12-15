@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-15T13:35:21+03:00",
- "duration_seconds": 711.3,
+ "run_started_at": "2026-12-15T14:09:17+03:00",
+ "duration_seconds": 309.2,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -351,15 +351,15 @@
    "jobs": [
     "SAMA - weekly POS PDFs"
    ],
-   "observations": 686,
+   "observations": 30,
    "series": [
     "Transactions (count)",
     "Transactions (value)"
    ],
    "latest_period": "2026-11-29",
    "meta": {
-    "reports": 320,
-    "listed": 322,
+    "reports": 12,
+    "listed": 30,
     "report_errors": []
    },
    "stored_observations": 686
