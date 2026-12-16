@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-16T14:40:31+03:00",
- "duration_seconds": 139.5,
+ "run_started_at": "2026-12-16T16:31:05+03:00",
+ "duration_seconds": 286.3,
  "summary": {
   "excluded": 2,
-  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 22,
   "on_hold": 4,
   "stale": 1
  },
@@ -289,15 +288,15 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 22,
+   "observations": 23,
    "series": [
     "TASI close"
    ],
-   "latest_period": "2026-12-15",
+   "latest_period": "2026-12-16",
    "meta": {
     "report_errors": []
    },
-   "stored_observations": 4980
+   "stored_observations": 4981
   },
   {
    "kpi_id": "K-016",
@@ -564,11 +563,19 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "message": "SourceError: No quarterly bulletin PDF found on the MC page",
+   "observations": 15,
+   "series": [
+    "Total active commercial registrations"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "bulletins": 15,
+    "report_errors": []
+   },
    "stored_observations": 15
   },
   {
