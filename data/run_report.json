@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-16T13:23:13+03:00",
- "duration_seconds": 253.4,
+ "run_started_at": "2026-12-16T14:40:31+03:00",
+ "duration_seconds": 139.5,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -387,11 +387,26 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: WPI_Tables_Nov  2026-AR-EN.xlsx: sheet 2 missing",
+   "observations": 372,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
+   },
    "stored_observations": 372
   },
   {
@@ -549,19 +564,11 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "observations": 15,
-   "series": [
-    "Total active commercial registrations"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "bulletins": 15,
-    "report_errors": []
-   },
+   "message": "SourceError: No quarterly bulletin PDF found on the MC page",
    "stored_observations": 15
   },
   {
