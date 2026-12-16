@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-16T07:16:05+03:00",
- "duration_seconds": 291.0,
+ "run_started_at": "2026-12-16T08:38:15+03:00",
+ "duration_seconds": 753.0,
  "summary": {
   "excluded": 2,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 22,
+  "ok": 21,
   "on_hold": 4,
   "stale": 1
  },
@@ -63,6 +64,7 @@
      "real": "2.17"
     }
    },
+   "attempts": 2,
    "stored_observations": 134
   },
   {
@@ -185,6 +187,7 @@
     "file": "ITR_Sep2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
    },
+   "attempts": 2,
    "stored_observations": 351
   },
   {
@@ -230,6 +233,7 @@
     "file": "ITR_Sep2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
    },
+   "attempts": 2,
    "stored_observations": 117
   },
   {
@@ -269,6 +273,7 @@
     "file": "STS Sep 2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
    },
+   "attempts": 2,
    "stored_observations": 45
   },
   {
@@ -386,26 +391,12 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "observations": 372,
-   "series": [
-    "Business Confidence Index for the Construction Sector - Index",
-    "Business Confidence Index for the Construction Sector - Monthly change",
-    "Business Confidence Index for the Industry Sector - Index",
-    "Business Confidence Index for the Industry Sector - Monthly change",
-    "Business Confidence Index for the Services Sector - Index",
-    "Business Confidence Index for the Services Sector - Monthly change",
-    "Overall Business Confidence Index - Index",
-    "Overall Business Confidence Index - Monthly change"
-   ],
-   "latest_period": "2026-11-01",
-   "meta": {
-    "file": "Business Confidence Index AR_EN (6).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
-   },
+   "message": "SourceError: WPI_Tables_Nov  2026-AR-EN.xlsx: sheet 2 missing",
+   "attempts": 2,
    "stored_observations": 372
   },
   {
@@ -450,6 +441,7 @@
     "file": "Structural Business Statistics 2025.xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
    },
+   "attempts": 2,
    "stored_observations": 7
   },
   {
@@ -637,6 +629,7 @@
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
     "sheet": "5"
    },
+   "attempts": 2,
    "stored_observations": 16
   },
   {
