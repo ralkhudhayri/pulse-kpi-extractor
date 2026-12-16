@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-16T04:41:58+03:00",
- "duration_seconds": 1185.4,
+ "run_started_at": "2026-12-16T05:39:24+03:00",
+ "duration_seconds": 247.9,
  "summary": {
   "excluded": 2,
-  "failed": 2,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 20,
+  "ok": 21,
   "on_hold": 4,
   "stale": 1
  },
@@ -46,12 +46,24 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "SourceError: Network error for https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038: ConnectionError: HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Max retries exceeded with url: /en/statistics-tabs?tab=436312&category=120038 (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.stats.gov.sa', port=443): Read timed out. (read timeout=60)\"))",
-   "attempts": 2,
+   "observations": 134,
+   "series": [
+    "GFCF (current prices)",
+    "GFCF (real, chain-linked 2023 prices)"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "file": "GDP_Q3_2026_EN (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+    "tables": {
+     "nominal": "1.7",
+     "real": "2.17"
+    }
+   },
    "stored_observations": 134
   },
   {
@@ -611,7 +623,6 @@
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
     "sheet": "5"
    },
-   "attempts": 2,
    "stored_observations": 16
   },
   {
