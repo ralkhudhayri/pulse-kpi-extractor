@@ -7,8 +7,8 @@ dated observations to `data/`. GitHub Actions runs it every day.
 ## الخلاصة
 
 - سكربت واحد (`extract_kpis.py`) يسحب كل الـKPIs اللي لها مصدر عام، ويشتغل على GitHub Actions كل ساعة ونص (16 مرة باليوم، منها 9:30 الصبح بتوقيت الرياض).
-- المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
-- يُقرأ من PDF في ثلاث KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة)، K-036 (بيان الميزانية). الباقي يُقرأ من Excel أو API لأنها أدق.
+- المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF + JSON)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
+- يُقرأ من PDF في اثنين من الـ KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة). الباقي يُقرأ من Excel أو API لأنها أدق.
 - لو فشل مصدر بسبب الشبكة، السكربت يعيد المحاولة مرة ثانية بعد دقيقتين. لو فشل نهائياً، يتسجل الخطأ في `data/run_report.json` وتبقى آخر قيم محفوظة كما هي.
 - التاريخ ما ينمسح أبداً في التشغيل العادي. ولو تغيّر شكل ملف المصدر، السكربت يفشل بوضوح بدل ما يكتب أرقام غلط. ولو مصدر وقف تحديث، تطلع حالته "stale".
 
@@ -83,7 +83,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 | K-026 | SME credit share | SAMA | Interactive report; the same table is in the monthly bulletin (Excel, table 14) | 15 quarterly series: amounts and shares for banks, finance companies and total |
 | K-027 | Bank lending to private sector | DataSaudi (SAMA) | JSON API | Same series as K-004 |
 | K-035 | Total commercial registrations | Ministry of Commerce | PDF only | Every quarterly bulletin on the page (Q1 2023 on); exact total from each bulletin's statistics page |
-| K-036 | CAPEX budget announcement | MoF | Approved link is 404; Budget Statement (PDF) | Budgeted non-financial assets (capital expenditure) per fiscal year |
+| K-036 | CAPEX budget announcement | MoF | JSON | Category "Non-Financial Assets (CAPEX)", yearly: Actual (2018 on), Estimated and Budget as separate series |
 | K-039 | Gross domestic savings rate | GASTAT | Excel + PDF (national accounts) | Calculated, yearly: (GDP - final consumption) / GDP; also gross saving / GDP |
 
 Not automated (no public link): K-001-B, K-002-B, K-010, K-022, K-023, K-033 (internal/manual);
@@ -95,7 +95,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 - K-007: the approved link (9516309) has no capital-goods split; report 9516308 (end use = GFCF) is used.
 - K-026: table 14 has several shares. Which one is the KPI: banks' MSME share of bank credit, or the total including finance companies?
 - K-035: the overview page rounds the total (e.g. 1.9 million), but each bulletin's statistics page prints the exact count (establishments + companies, also the sum of the 13 regions). That exact count is used; Q1 2023's parts do not add up, so its labelled total is taken.
-- K-036: the approved MoF link returns 404. The figure is read from the Budget Statement on mof.gov.sa/general-budget-<year> (published in SAR billion).
+- K-036: the source gives each year one type (in December 2026: Actual to 2025, Estimated 2026, Budget 2027). When a year moves on, its earlier figure stays stored, so budget, estimate and actual can be compared. Budget 2026 (SAR 162 billion) is not in this source; it was read from the MoF Budget Statement (PDF), the source until December 2026. `--reset K-036` would lose it.
 - K-039: two definitions are extracted: gross domestic savings (GDP minus final consumption) and gross national saving, both as % of GDP.
 - K-015: Saudi Exchange's CDN (Akamai) answers HTTP 403 to plain HTTP clients such as `requests` from any network, and to headless Chrome when it says "HeadlessChrome". The page is loaded in Chrome with a normal User-Agent instead. This works from GitHub-hosted runners (since 15 Dec 2026). Older closes come from the page's own date filter, which has nothing before 6 Jan 2007.
 - K-004 and K-027 are the same DataSaudi series.

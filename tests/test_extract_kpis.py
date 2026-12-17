@@ -619,20 +619,45 @@ class McJob(unittest.TestCase):
             self.run_job(dict(self.BULLETINS, **{"MCAQ32026.pdf": [mc_overview_page()]}))
 
 
-class BudgetStatement(unittest.TestCase):
-    def test_capex_budget_of_the_statement_year(self):
-        visual = lambda lines: "\n".join(line[::-1] for line in lines)  # noqa: E731
-        outturn = visual(["تطورات اداء الماليه العامه (مليار ما لم يذكر غير ذلك)",
-                          "فعلي ميزانيه توقعات التغير السنوي *", "5202م 6202م 6202م",
-                          "االصول غير الماليه (النفقات الراسماليه) 961 261 281 0.8%"])
-        estimates = visual(["تقديرات اداء الماليه العامه (مليار ما لم يذكر غير ذلك)", "ميزانيه توقعات ميزانيه",
-                            "6202م 6202م 7202م", "االيرادات", "اجمالي االيرادات 741,1 191,1 202,1",
-                            "المصروفات (النفقات التشغيليه) 151,1 452,1 412,1",
-                            "االصول غير الماليه (النفقات الراسماليه) 261 281 871", "عجز الميزانيه -561 -542 -191"])
-        obs = ek.parse_budget_statement_capex([outturn, estimates], "u")
-        self.assertEqual((obs.period, obs.value, obs.unit), ("2027", 178000.0, "SAR million"))
-        with self.assertRaises(ek.SourceError):
-            ek.parse_budget_statement_capex([outturn], "u")  # budget year appears twice: not the estimates table
+def capex_row(kind, year, value, category="Non-Financial Assets (CAPEX)", unit="Billion Riyals"):
+    return {"Category": category, "Classification Level": "Non-Financial Assets", "Classification": "Expenditures",
+            "Type": kind, "Year": year, "Unit": unit, "Value": value}
+
+
+class MofCapexTypes(unittest.TestCase):
+    """MoF operational and capital expenditures (JSON): one type per year, and some type names end with a space."""
+    ROWS = [capex_row("Actual ", 2024, 190.6642), capex_row("Actual ", 2025, 168.5133149),
+            capex_row("Actual ", 2025, 560.2, category="Expenses (OPEX)"),
+            capex_row("Estimated", 2026, 182.04), capex_row("Budget ", 2027, 178.2)]
+
+    def run_job(self, rows):
+        with mock.patch.object(ek, "fetch_json", return_value={"fileName": "x.csv", "values": rows}):
+            return ek.job_mof_capex_types()[0]["K-036"]
+
+    def test_actual_estimated_and_budget_capex_are_separate_series(self):
+        out = self.run_job(self.ROWS)
+        self.assertEqual([(o.series, o.period, o.value, o.unit) for o in out],
+                         [("Actual", "2024", 190664.2, "SAR million"), ("Actual", "2025", 168513.3149, "SAR million"),
+                          ("Estimated", "2026", 182040.0, "SAR million"), ("Budget", "2027", 178200.0, "SAR million")])
+
+    def test_rows_that_cannot_be_trusted_are_an_error(self):
+        for problem, rows in {
+            "no CAPEX rows": [r for r in self.ROWS if "OPEX" in r["Category"]],
+            "unit": [*self.ROWS, capex_row("Budget ", 2028, 180000.0, unit="Million Riyals")],
+            "type": [*self.ROWS, capex_row("Forecast", 2028, 180.0)],
+            "twice": [*self.ROWS, capex_row("Budget", 2027, 179.0)],
+            "value None": [*self.ROWS, capex_row("Budget ", 2028, None)],
+            "value 178200": [*self.ROWS, capex_row("Budget ", 2028, 178200.0)],
+            "year": [*self.ROWS, capex_row("Budget ", None, 180.0)],
+        }.items():
+            with self.subTest(problem), self.assertRaisesRegex(ek.SourceError, problem):
+                self.run_job(rows)
+
+    def test_answer_without_values_is_an_error(self):
+        for answer in ([], {"message": "no data"}, {"values": None}):
+            with self.subTest(answer), mock.patch.object(ek, "fetch_json", return_value=answer), \
+                    self.assertRaisesRegex(ek.SourceError, "no CAPEX rows"):
+                ek.job_mof_capex_types()
 
 
 class Sama14(unittest.TestCase):
@@ -713,6 +738,13 @@ class Storage(unittest.TestCase):
         latest = json.loads((ek.DATA_DIR / "latest.json").read_text())["latest"]
         self.assertAlmostEqual(latest[0]["yoy_growth_pct"], round((74131.1 / 60000 - 1) * 100, 4))
         self.assertIn("K-005", ek.markdown_summary(report))
+
+    def test_budget_of_a_year_is_kept_when_the_source_turns_it_into_an_estimate(self):
+        for kind, value in (("Budget ", 178.2), ("Estimated", 181.5), ("Actual ", 180.9)):  # 2027, a year apart
+            with mock.patch.object(ek, "fetch_json", return_value={"values": [capex_row(kind, 2027, value)]}):
+                run_jobs([next(job for job in ek.JOBS if job.kpis == ("K-036",))])
+        self.assertEqual({o["series"]: round(o["value"]) for o in stored_obs("K-036")},
+                         {"Budget": 178200, "Estimated": 181500, "Actual": 180900})
 
     def test_shrinking_source_does_not_delete_history(self):
         ek.write_outputs(self.permits(24), {"results": []})

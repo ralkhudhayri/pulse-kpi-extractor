@@ -68,6 +68,8 @@ SAMA_MONTHLY_PAGES = (
 SAMA_POS_PAGE = SAMA + "/en-US/Statistics/Indices/Pages/POS.aspx"
 SAMA_SME_REPORT = SAMA + "/en-US/Publications/EconomicReports/Pages/report.aspx?cid=55"
 MOF_LIST = "https://www.mof.gov.sa/ar/budget-performance-reports"
+MOF_CAPEX_TYPES = ("https://ncgrintegration-ncgr-prod.lfr.cloud/dashboard-data/en_US/expenditures/"
+                   "operational-capital")
 MC_BULLETINS = "https://mc.gov.sa/ar/mediacenter/Pages/newslettes.aspx"
 YAMAMA = "https://www.yamamacement.com/ar/Reports/FullReport"
 TADAWUL_HIST = ("https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/"
@@ -180,10 +182,11 @@ CATALOG: list[Kpi] = [
         "PDF only (quarterly business-sector bulletin)", "PDF: every bulletin on the page, statistics page",
         "Quarterly", "automated",
         "Bulletin is quarterly (Golden List says Monthly); exact total = establishments + companies, Q1 2023 on."),
-    Kpi("K-036", "Capital Expenditure Budget Announcement", "MoF", "https://www.mof.gov.sa/Quarterly_reports/Pages/default.aspx",
-        "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
-        "PDF: Budget Statement, 'Non-financial assets (capital expenditure)', budget column", "Yearly", "automated",
-        "Approved link is broken; read from the Budget Statement on mof.gov.sa/general-budget-<year> (SAR billion)."),
+    Kpi("K-036", "Capital Expenditure Budget Announcement", "MoF", MOF_CAPEX_TYPES,
+        "JSON", "JSON: category 'Non-Financial Assets (CAPEX)', one series per type", "Yearly", "automated",
+        "Actual, Estimated and Budget (SAR billion converted to SAR million). The source has one type per year; a "
+        "year's earlier figures are kept. Budget 2026 is from the MoF Budget Statement (PDF), the source until "
+        "Dec 2026."),
     Kpi("K-037", "Domestic Investment Flow Series", "Unknown", "-", "-", "-", "-", "no_source"),
     Kpi("K-038", "Committed Capex Plan - National Center for Privatization", "-", "Excluded", "-", "-", "-", "excluded"),
     Kpi("K-039", "Gross Domestic Savings Rate", "GASTAT", GS_TAB.format("en", 120038),
@@ -1542,7 +1545,7 @@ def job_sama_msme():
 
 
 # --------------------------------------------------------------------------------------
-# MoF - K-016 (actual CAPEX), K-036 (budgeted CAPEX)
+# MoF - K-016 (actual CAPEX), K-036 (actual, estimated and budgeted CAPEX)
 # --------------------------------------------------------------------------------------
 MOF_FALLBACK_PAGES = {
     2022: "https://www.mof.gov.sa/ar/w/budget-performance-report-2022-1",
@@ -1646,67 +1649,30 @@ def job_mof():
     return {"K-016": k16}, {"files": files, "errors": errors}
 
 
-MOF_SITE = "https://www.mof.gov.sa/"
-BUDGET_PAGE = MOF_SITE + "general-budget-{}"
-CAPEX_BUDGET_LINE = "غير الماليه"  # 'الأصول غير المالية (النفقات الرأسمالية)' after _ar normalisation
-
-
-def mof_budget_statement_url(year: int) -> tuple[str, str]:
-    """The Budget Statement (بيان الميزانية) PDF linked from the general-budget page of a fiscal year."""
-    page = BUDGET_PAGE.format(year)
-    html = unescape(fetch(page).text)
-    m = re.search(r"card-title[^>]*>\s*بيان الميزانية\s*</h3>.{0,2000}?href=[\"']([^\"']+)[\"']", html, flags=re.S)
-    href = m.group(1) if m else next(iter(re.findall(r"""href=["']([^"']*/documents/d/[^"']*bud[^"']*)["']""", html,
-                                                     flags=re.I)), None)
-    if not href:
-        raise SourceError(f"No Budget Statement link on {page}")
-    return page, urljoin(MOF_SITE, href.split("?")[0])
-
-
-def parse_budget_statement_capex(pages: list[str], url: str) -> Obs:
-    """Budgeted capital expenditure of the statement's fiscal year. The 'public finance estimates' table has
-    the columns budget(Y-1), expected(Y-1), budget(Y) in SAR billion; Y is the only year that appears once
-    in the table's year row. (Numbers come in visual order; years and values are matched by position.)"""
-    found = []
-    for page in pages:
-        lines = ar_lines(page)
-        for i, (words, values) in enumerate(lines):
-            if CAPEX_BUDGET_LINE not in words or len(values) < 3:
-                continue
-            for _, years in reversed(lines[max(0, i - 25):i]):
-                if len(years) == len(values) and all(v.is_integer() and 2000 < v < 2100 for v in years):
-                    top = max(years)
-                    if years.count(top) == 1:
-                        found.append((int(top), values[years.index(top)]))
-                    break
-    if not found:
-        raise SourceError("Budget Statement: capital expenditure budget line not found")
-    year, value = max(found)
-    if not 10 <= value <= 1000:
-        raise SourceError(f"Budget Statement: implausible capital expenditure budget {value} (SAR billion)")
-    return obs_year("K-036", "Budgeted CAPEX (Budget Statement)", year, value * 1000, SAR_MN, url,
-                    note=f"MoF Budget Statement FY{year}: non-financial assets (capital expenditure), "
-                         f"SAR {value:g} billion as published.")
-
-
-def job_mof_budget_statement():
-    this_year = datetime.now(RIYADH).year
-    out, files, errors = [], [], []
-    for year in (this_year, this_year + 1):  # the next year's statement appears in December
-        try:
-            page, url = mof_budget_statement_url(year)
-            pages = pdf_text_pages(fetch(url, timeout=(20, 240), max_seconds=300).content)
-            obs = parse_budget_statement_capex(pages, url)
-            if obs.period != str(year):
-                raise SourceError(f"the statement on {page} is for FY{obs.period}")
-            out.append(obs)
-            files.append(url)
-        except SourceError as error:
-            if year == this_year or not re.search(r"HTTP 404|No Budget Statement link", str(error)):
-                errors.append(f"{year}: {error}")  # next year's page normally appears in December
-    if not out:
-        raise SourceError("MoF Budget Statement: " + ("; ".join(errors) or "no statement found"))
-    return {"K-036": out}, {"files": files, "errors": errors}
+def job_mof_capex_types():
+    """Yearly CAPEX by type. The source gives each year one type (past years Actual, the current one Estimated, the
+    next one Budget), so every type is a series of its own: a budget stays stored after its year becomes actual."""
+    payload = fetch_json(MOF_CAPEX_TYPES)
+    values = payload.get("values") if isinstance(payload, dict) else None
+    rows = [r for r in values or [] if norm(r.get("Category")) in CAPEX_LABELS]
+    if not rows:
+        raise SourceError("MoF CAPEX by type: no CAPEX rows")
+    out: dict[tuple[str, int], Obs] = {}
+    for row in rows:
+        kind, year, value = str(row.get("Type")).strip(), row.get("Year"), row.get("Value")
+        if norm(row.get("Unit")) != "billion riyals":
+            raise SourceError(f"MoF CAPEX by type: unit is {row.get('Unit')!r}, expected 'Billion Riyals'")
+        if kind not in ("Actual", "Estimated", "Budget"):
+            raise SourceError(f"MoF CAPEX by type: unknown type {kind!r}")
+        if not isinstance(year, int) or not 2000 < year < 2100:
+            raise SourceError(f"MoF CAPEX by type: invalid year {year!r}")
+        if not isinstance(value, (int, float)) or not 10 <= value <= 1000:
+            raise SourceError(f"MoF CAPEX by type: implausible value {value} for {kind} {year}")
+        if (kind, year) in out:
+            raise SourceError(f"MoF CAPEX by type: {kind} {year} appears twice")
+        out[kind, year] = obs_year("K-036", kind, year, round(value * 1000, 4), SAR_MN, MOF_CAPEX_TYPES,
+                                   note="MoF non-financial assets (CAPEX); SAR billion converted to SAR million.")
+    return {"K-036": list(out.values())}, {}
 
 
 # --------------------------------------------------------------------------------------
@@ -1957,7 +1923,7 @@ JOBS: list[Job] = [
     Job("DataSaudi - SAIBOR", ("K-009",), job_datasaudi_saibor),
     Job("DataSaudi - capital expenditures", ("K-016",), job_datasaudi_capex),
     Job("MoF - budget performance workbooks", ("K-016",), job_mof),
-    Job("MoF - Budget Statement (CAPEX budget)", ("K-036",), job_mof_budget_statement),
+    Job("MoF - CAPEX by type", ("K-036",), job_mof_capex_types),
     Job("GASTAT - ITR workbook", ("K-008", "K-011"), job_gastat_itr),
     Job("GASTAT - STS workbook", ("K-013",), job_gastat_sts),
     Job("GASTAT - BCI workbook", ("K-021",), job_gastat_bci),
@@ -2397,8 +2363,6 @@ def save_raw(target: Path, only: str | None = None) -> int:
         "mof_quarterly_latest.xlsx": lambda: fetch(mof_latest_workbook(max(mof_year_pages(this_year - 1)),
                                                                         mof_latest_page())[2], timeout=(20, 240)).content,
         "mof_quarterly_latest_ar.pdf": mof_pdf,
-        f"mof_general_budget_{this_year}.html": lambda: fetch(BUDGET_PAGE.format(this_year)).content,
-        f"mof_general_budget_{this_year + 1}.html": lambda: fetch(BUDGET_PAGE.format(this_year + 1)).content,
     }
     if only:
         producers = {k: v for k, v in producers.items() if re.search(only, k)}
@@ -2422,16 +2386,6 @@ def save_raw(target: Path, only: str | None = None) -> int:
         _HOST_FAILURES.clear()
         _PAGES.clear()
         failed = [name for name in failed if not grab(name)]
-    for page in sorted(target.glob("mof_general_budget_*.html")):  # the budget statement documents
-        html = unescape(page.read_text(encoding="utf-8", errors="replace"))
-        links = list(dict.fromkeys(h.split("?")[0] for h in re.findall(
-            r"""href=["']([^"']+\.pdf[^"']*|[^"']*/documents/d/[^"']+)["']""", html, flags=re.I)))
-        log.append(f"{page.name}: {len(links)} PDF links: " + " ; ".join(unquote(h)[-90:] for h in links[:20]))
-        for n, href in enumerate(links[:8], start=1):
-            name = f"{page.stem}_{n}.pdf"
-            producers[name] = lambda href=href, base=page.stem: fetch(
-                urljoin("https://www.mof.gov.sa/", href), timeout=(20, 240), max_seconds=300).content
-            grab(name)
     (target / "log.txt").write_text("\n".join(log) + "\n", encoding="utf-8")
     return len(failed)
 
