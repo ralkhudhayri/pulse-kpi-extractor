@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-17T05:40:44+03:00",
- "duration_seconds": 229.9,
+ "run_started_at": "2026-12-17T07:17:02+03:00",
+ "duration_seconds": 247.5,
  "summary": {
   "excluded": 2,
-  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 22,
   "on_hold": 4,
   "stale": 1
  },
@@ -387,11 +386,26 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: WPI_Tables_Nov  2026-AR-EN.xlsx: sheet 2 missing",
+   "observations": 372,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
+   },
    "stored_observations": 372
   },
   {
