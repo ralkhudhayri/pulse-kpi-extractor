@@ -100,8 +100,12 @@ GS_TAB = GASTAT + "/{}/statistics-tabs?tab=436312&category={}"
 
 CATALOG: list[Kpi] = [
     Kpi("K-001", "Foreign Direct Investment (FDI) [Actual]", "GASTAT", GS_DB.format(9514900),
-        "JSON API (GASTAT database)", "API: flexmonster select on DSD_FDI_Q_BIIT_V_MV", "Quarterly", "automated",
-        "Approved report 9514900 is 'Quarterly Outflow'. Per decision, Inflow, Outflow and Net inflow are all extracted."),
+        "JSON API (GASTAT database)", "API: flexmonster select on DSD_FDI_Q_BIIT_V_MV; yearly by sector and by country "
+        "on DSD_FDI_Y_ISIC_BIIT_V_MV and DSD_FDI_Y_COUNTRY_BIIT_V_MV", "Quarterly; yearly by sector and country",
+        "automated",
+        "Approved report 9514900 is 'Quarterly Outflow'. Per decision, Inflow, Outflow and Net inflow are all extracted. "
+        "Yearly totals and by sector and by country come from the database's yearly FDI reports (9514898 to 9514905). "
+        "Net inflow by country = inflow minus outflow: the database has 0 for most countries before 2024."),
     Kpi("K-001-B", "Foreign Direct Investment (FDI) [Forecasting]", "MISA (E-Views)", "OneDrive (internal)",
         "Internal Excel", "Manual upload", "Quarterly", "manual"),
     Kpi("K-002", "Gross Fixed Capital Formation (GFCF) [Actual]", "GASTAT",
@@ -566,7 +570,7 @@ def pdf_text_pages(content: bytes, max_pages: int | None = None) -> list[str]:
 
 
 # --------------------------------------------------------------------------------------
-# GASTAT database (flexmonster) - K-001, K-005, K-007, K-012
+# GASTAT database (flexmonster) - K-001 (quarterly; yearly by sector and country), K-005, K-007, K-012
 # --------------------------------------------------------------------------------------
 def gastat_report_index(report_id: int, fallback: str) -> str:
     """Resolve the data source (index) behind a saved GASTAT database report."""
@@ -646,6 +650,81 @@ def job_gastat_fdi():
     if found != set(names.values()):
         raise SourceError(f"FDI series missing: expected {sorted(names.values())}, got {sorted(found)}")
     return {"K-001": out}, {"index": index}
+
+
+FDI_YEARLY_REPORTS = {  # flow: (indicator, report by sector, report by country)
+    "Inflow": ("INFLOW_Y", 9514898, 9514899),
+    "Outflow": ("OUTFLOW_Y", 9514901, 9514902),
+    "Net inflow": ("NETINFLOW_Y", 9514904, 9514905),
+}
+FDI_NAME_REPAIRS = {"C?te d'Ivoire": "C\u00f4te d'Ivoire"}  # the database lost the accent
+
+
+def fdi_yearly(index: str, dim: str) -> dict[str, dict[str, dict[int, float]]]:
+    """Flow -> member name -> year -> SAR million, from a yearly FDI dataset (member 'TOT' is named 'Total')."""
+    aggs = gastat_select(index, {"rows": [{"uniqueName": "CL_INDICATORS_BIIT_EN"}, {"uniqueName": dim},
+                                          {"uniqueName": dim + "_EN"}], "cols": [{"uniqueName": "PERIOD"}]})
+    flows = {indicator: flow for flow, (indicator, *_) in FDI_YEARLY_REPORTS.items()}
+    out: dict[str, dict[str, dict[int, float]]] = {}
+    codes: dict[str, str] = {}
+    for item in aggs:
+        keys = item.get("keys") or {}
+        flow = flows.get(str(keys.get("CL_INDICATORS_BIIT_EN")).strip().upper())
+        code, name, year = keys.get(dim), keys.get(dim + "_EN"), keys.get("PERIOD")
+        if flow is None or code is None or name is None or year is None:
+            continue  # stock, and sub-totals without a member or year
+        name = "Total" if str(code) == "TOT" else " ".join(str(name).split())
+        name = FDI_NAME_REPAIRS.get(name, name)
+        if codes.setdefault(name, str(code)) != str(code):
+            raise SourceError(f"GASTAT {index}: two members named {name!r}")
+        value = _agg_sum(item)
+        if value is None:
+            raise SourceError(f"GASTAT {index}: observation without a value: {keys}")
+        out.setdefault(flow, {}).setdefault(name, {})[int(year)] = float(value) / 1e6
+    return out
+
+
+def _fdi_adds_up(table: dict[str, dict[int, float]], label: str) -> None:
+    total = table.get("Total")
+    if not total:
+        raise SourceError(f"FDI {label}: no total")
+    for year, value in total.items():
+        parts = sum(years.get(year, 0.0) for name, years in table.items() if name != "Total")
+        if abs(parts - value) > 0.01 * abs(value) + 1:  # SAR million
+            raise SourceError(f"{label} does not add up to the total for {year}")
+
+
+def job_gastat_fdi_breakdown():
+    """Yearly FDI flows: totals and by sector as published; by country, net inflow = inflow minus outflow, because
+    the database's net inflow by country is 0 for most countries before 2024 (GASTAT's own tables have the values)."""
+    sector_index = gastat_report_index(9514898, "DSD_FDI_Y_ISIC_BIIT_V_MV")
+    country_index = gastat_report_index(9514899, "DSD_FDI_Y_COUNTRY_BIIT_V_MV")
+    sectors = fdi_yearly(sector_index, "CL_ISIC_FT")
+    countries = fdi_yearly(country_index, "CL_COUNTRY_ENR")
+    for table, what, flows in ((sectors, "sector", ("Inflow", "Outflow", "Net inflow")),
+                               (countries, "country", ("Inflow", "Outflow"))):
+        for flow in flows:
+            if flow not in table:
+                raise SourceError(f"{flow} by {what} missing in the GASTAT database")
+            _fdi_adds_up(table[flow], f"{flow} by {what}")
+    countries["Net inflow"] = {name: {y: v - countries["Outflow"][name][y] for y, v in years.items()
+                                      if y in countries["Outflow"].get(name, {})}
+                               for name, years in countries["Inflow"].items()}
+    out = []
+    for flow, (_, by_sector, by_country) in FDI_YEARLY_REPORTS.items():
+        note = "GASTAT database {}; SAR converted to SAR million."
+        for name, years in sectors[flow].items():
+            series = f"{flow} (yearly)" if name == "Total" else f"{flow} by sector: {name}"
+            out += [obs_year("K-001", series, y, v, SAR_MN, GS_DB.format(by_sector), note=note.format(sector_index))
+                    for y, v in sorted(years.items())]
+        country_note = (f"Calculated: inflow minus outflow (GASTAT database {country_index}, reports "
+                        f"{FDI_YEARLY_REPORTS['Inflow'][2]} and {FDI_YEARLY_REPORTS['Outflow'][2]}); SAR converted to "
+                        "SAR million." if flow == "Net inflow" else note.format(country_index))
+        for name, years in countries[flow].items():
+            if name != "Total":
+                out += [obs_year("K-001", f"{flow} by country: {name}", y, v, SAR_MN, GS_DB.format(by_country),
+                                 note=country_note) for y, v in sorted(years.items())]
+    return {"K-001": out}, {"sector_index": sector_index, "country_index": country_index}
 
 
 def job_gastat_imports_total():
@@ -1915,6 +1994,7 @@ class Job:
 
 JOBS: list[Job] = [
     Job("GASTAT DB - FDI", ("K-001",), job_gastat_fdi),
+    Job("GASTAT DB - FDI by sector and country", ("K-001",), job_gastat_fdi_breakdown),
     Job("GASTAT DB - total imports", ("K-005",), job_gastat_imports_total),
     Job("GASTAT DB - capital goods imports", ("K-007",), job_gastat_imports_gfcf),
     Job("GASTAT DB - exports", ("K-012",), job_gastat_exports),

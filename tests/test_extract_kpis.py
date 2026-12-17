@@ -127,6 +127,127 @@ class GastatDb(unittest.TestCase):
         self.assertEqual([(o.period, round(o.value, 1)) for o in out["K-012"]], [("2026-09", 16332.8)])
 
 
+def fdi_agg(dim, flow, code, name, year, million):
+    return {"keys": {"CL_INDICATORS_BIIT_EN": flow, dim: code, dim + "_EN": name, "PERIOD": year},
+            "values": {"OBS_VALUE": {"sum": None if million is None else million * 1e6}}}
+
+
+class FdiBreakdown(unittest.TestCase):
+    """GASTAT database, yearly FDI by sector (ISIC) and by country, in SAR. Each dataset has a 'TOT' member. The
+    database's net inflow by country is 0 for most countries before 2024, so it is calculated."""
+    SECTORS = {  # code, name: year: (inflow, outflow, net) in SAR million; net as published
+        ("TOT", "All economic activities"): {2023: (35439.8, 2537.9, 32901.9), 2024: (35629.4, 16812.6, 18866.8)},
+        ("A", "Agriculture, forestry and fishing"): {2023: (1000.0, 200.0, 800.0), 2024: (500.0, 100.0, 450.0)},
+        ("C", "Manufacturing"): {2023: (34439.8, 2337.9, 32101.9), 2024: (35129.4, 16712.6, 18416.8)},
+    }
+    COUNTRIES = {
+        ("TOT", "World"): {2023: (22005.2, 3158.8, 18846.4), 2024: (34690.4, 20023.6, 14666.8)},  # found by code
+        ("784", "United Arab Emirates"): {2023: (18463.6, 2158.2, 0.0), 2024: (18381.1, 9149.7, 9231.4)},
+        ("276", "Germany"): {2023: (2500.3, 514.5, 0.0), 2024: (14947.6, 10774.0, 4173.6)},
+        ("NOT_DEFINED", "Not Defined"): {2023: (1041.3, 486.1, 555.2), 2024: (1361.7, 99.9, 1261.8)},
+    }
+    FLOWS = ("INFLOW_Y", "OUTFLOW_Y", "NETINFLOW_Y")
+
+    def aggs(self, dim, table, skip=()):
+        out = [{"keys": {}, "values": {"OBS_VALUE": {"sum": 1}}},  # grand total and sub-totals have fewer keys
+               {"keys": {"CL_INDICATORS_BIIT_EN": "INFLOW_Y", "PERIOD": 2024}, "values": {"OBS_VALUE": {"sum": 1}}}]
+        for (code, name), years in table.items():
+            for year, values in years.items():
+                out += [fdi_agg(dim, flow, code, name, year, v) for flow, v in zip(self.FLOWS, values)
+                        if flow not in skip]
+                out.append(fdi_agg(dim, "Stock", code, name, year, 999999.0))
+        return out
+
+    def run_job(self, sectors=None, countries=None):
+        answers = {"DSD_FDI_Y_ISIC_BIIT_V_MV": sectors or self.aggs("CL_ISIC_FT", self.SECTORS),
+                   "DSD_FDI_Y_COUNTRY_BIIT_V_MV": countries or self.aggs("CL_COUNTRY_ENR", self.COUNTRIES)}
+
+        def fake(url, **kw):
+            if "reportapi" in url:  # report definitions are down: the known datasets are used
+                raise ek.SourceError("HTTP 502 for " + url)
+            return {"pageTotal": 1, "aggs": answers[kw["json_body"]["index"]]}
+        with mock.patch.object(ek, "fetch_json", side_effect=fake):
+            return {(o.series, o.period): o for o in ek.job_gastat_fdi_breakdown()[0]["K-001"]}
+
+    def test_yearly_totals_and_sectors_as_published(self):
+        out = self.run_job()
+        self.assertEqual({k: round(o.value, 1) for k, o in out.items() if "country" not in k[0]}, {
+            ("Inflow (yearly)", "2023"): 35439.8, ("Inflow (yearly)", "2024"): 35629.4,
+            ("Outflow (yearly)", "2023"): 2537.9, ("Outflow (yearly)", "2024"): 16812.6,
+            ("Net inflow (yearly)", "2023"): 32901.9, ("Net inflow (yearly)", "2024"): 18866.8,
+            ("Inflow by sector: Agriculture, forestry and fishing", "2023"): 1000.0,
+            ("Inflow by sector: Agriculture, forestry and fishing", "2024"): 500.0,
+            ("Outflow by sector: Agriculture, forestry and fishing", "2023"): 200.0,
+            ("Outflow by sector: Agriculture, forestry and fishing", "2024"): 100.0,
+            ("Net inflow by sector: Agriculture, forestry and fishing", "2023"): 800.0,
+            ("Net inflow by sector: Agriculture, forestry and fishing", "2024"): 450.0,  # published, not 500 - 100
+            ("Inflow by sector: Manufacturing", "2023"): 34439.8, ("Inflow by sector: Manufacturing", "2024"): 35129.4,
+            ("Outflow by sector: Manufacturing", "2023"): 2337.9, ("Outflow by sector: Manufacturing", "2024"): 16712.6,
+            ("Net inflow by sector: Manufacturing", "2023"): 32101.9,
+            ("Net inflow by sector: Manufacturing", "2024"): 18416.8})
+        self.assertEqual({o.frequency for o in out.values()}, {"Yearly"})
+        self.assertIn("reportData=9514898", out[("Inflow by sector: Manufacturing", "2024")].source_url)
+        self.assertIn("reportData=9514904", out[("Net inflow (yearly)", "2024")].source_url)
+
+    def test_country_net_inflow_is_inflow_minus_outflow(self):
+        out = self.run_job()
+        self.assertEqual({k: round(o.value, 1) for k, o in out.items() if "country" in k[0]}, {
+            ("Inflow by country: United Arab Emirates", "2023"): 18463.6,
+            ("Inflow by country: United Arab Emirates", "2024"): 18381.1,
+            ("Outflow by country: United Arab Emirates", "2023"): 2158.2,
+            ("Outflow by country: United Arab Emirates", "2024"): 9149.7,
+            ("Net inflow by country: United Arab Emirates", "2023"): 16305.4,  # the database says 0
+            ("Net inflow by country: United Arab Emirates", "2024"): 9231.4,
+            ("Inflow by country: Germany", "2023"): 2500.3, ("Inflow by country: Germany", "2024"): 14947.6,
+            ("Outflow by country: Germany", "2023"): 514.5, ("Outflow by country: Germany", "2024"): 10774.0,
+            ("Net inflow by country: Germany", "2023"): 1985.8, ("Net inflow by country: Germany", "2024"): 4173.6,
+            ("Inflow by country: Not Defined", "2023"): 1041.3, ("Inflow by country: Not Defined", "2024"): 1361.7,
+            ("Outflow by country: Not Defined", "2023"): 486.1, ("Outflow by country: Not Defined", "2024"): 99.9,
+            ("Net inflow by country: Not Defined", "2023"): 555.2, ("Net inflow by country: Not Defined", "2024"): 1261.8})
+        net = out[("Net inflow by country: Germany", "2023")]
+        self.assertIn("inflow minus outflow", net.note)
+        self.assertIn("reportData=9514905", net.source_url)
+        self.assertIn("reportData=9514902", out[("Outflow by country: Germany", "2023")].source_url)
+
+    def test_sectors_that_do_not_add_up_to_the_total_are_an_error(self):
+        sectors = {**self.SECTORS, ("C", "Manufacturing"): {**self.SECTORS[("C", "Manufacturing")],
+                                                             2024: (25129.4, 16712.6, 18416.8)}}
+        with self.assertRaisesRegex(ek.SourceError, "Inflow by sector does not add up to the total for 2024"):
+            self.run_job(sectors=self.aggs("CL_ISIC_FT", sectors))
+
+    def test_countries_that_do_not_add_up_to_the_total_are_an_error(self):
+        countries = {**self.COUNTRIES, ("276", "Germany"): {2023: (2500.3, 1514.5, 0.0),
+                                                           2024: self.COUNTRIES[("276", "Germany")][2024]}}
+        with self.assertRaisesRegex(ek.SourceError, "Outflow by country does not add up to the total for 2023"):
+            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
+
+    def test_missing_flow_is_an_error(self):
+        with self.assertRaisesRegex(ek.SourceError, "Outflow by country"):
+            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", self.COUNTRIES, skip=("OUTFLOW_Y",)))
+
+    def test_missing_total_is_an_error(self):
+        sectors = {k: v for k, v in self.SECTORS.items() if k[0] != "TOT"}
+        with self.assertRaisesRegex(ek.SourceError, "no total"):
+            self.run_job(sectors=self.aggs("CL_ISIC_FT", sectors))
+
+    def test_two_members_with_one_name_are_an_error(self):
+        countries = {**self.COUNTRIES, ("785", "Germany"): {2023: (0.0, 0.0, 0.0), 2024: (0.0, 0.0, 0.0)}}
+        with self.assertRaisesRegex(ek.SourceError, "two members named 'Germany'"):
+            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
+
+    def test_country_name_with_a_lost_accent_is_repaired(self):
+        countries = {**self.COUNTRIES, ("384", "C?te d'Ivoire"): {2023: (0.0, 0.0, 0.0), 2024: (0.0, 0.0, 0.0)}}
+        out = self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
+        self.assertIn(("Inflow by country: C\u00f4te d'Ivoire", "2024"), out)
+        self.assertFalse([k for k in out if "?" in k[0]])
+
+    def test_value_missing_is_an_error(self):
+        countries = {**self.COUNTRIES, ("276", "Germany"): {2023: (2500.3, None, 0.0),
+                                                           2024: self.COUNTRIES[("276", "Germany")][2024]}}
+        with self.assertRaisesRegex(ek.SourceError, "without a value"):
+            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
+
+
 class DataSaudi(unittest.TestCase):
     def setUp(self):
         self._fetch_json = ek.fetch_json

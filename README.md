@@ -62,7 +62,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 
 | KPI | Name | Source | Data format | Method |
 |---|---|---|---|---|
-| K-001 | FDI (Actual) | GASTAT database | JSON API | Inflow, Outflow and Net inflow, quarterly |
+| K-001 | FDI (Actual) | GASTAT database | JSON API | Inflow, Outflow and Net inflow: quarterly (approved report, 2025 only), and yearly from 2016 as totals, by sector (19 ISIC sections) and by country (164 countries and "Not Defined") |
 | K-002 | GFCF (Actual) | GASTAT | Excel + PDF (quarterly GDP) | Tables 1.7 (current prices) and 2.17 (real, chain-linked) |
 | K-003 | Cement sales | Yamama Cement | HTML table | Sum of companies, monthly |
 | K-004 | Bank credit to private sector (12a) | DataSaudi (SAMA) | JSON API | Grand total |
@@ -91,7 +91,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 
 ## Open points for the KPI owners
 
-- K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one.
+- K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one. The database's quarterly FDI has 2025 only, so K-001 shows "stale". The yearly series by sector and by country come from the same database's yearly FDI reports (9514898 to 9514905). The database's net inflow by country is 0 for most countries before 2024, while GASTAT's published tables have real values, so net inflow by country is inflow minus outflow. That matches GASTAT's published table except for a few cells of three small countries (at most SAR 64 million).
 - K-007: the approved link (9516309) has no capital-goods split; report 9516308 (end use = GFCF) is used.
 - K-026: table 14 has several shares. Which one is the KPI: banks' MSME share of bank credit, or the total including finance companies?
 - K-035: the overview page rounds the total (e.g. 1.9 million), but each bulletin's statistics page prints the exact count (establishments + companies, also the sum of the 13 regions). That exact count is used; Q1 2023's parts do not add up, so its labelled total is taken.
