@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE — Golden List KPIs</title>
+<meta name="description" content="Live view of the PULSE Golden List KPIs extracted daily from public Saudi sources.">
+<style>
+  :root{
+    color-scheme: light;
+    --surface-1:#ffffff; --plane:#f9f9f9;
+    --text-primary:#191919; --text-secondary:#666666;
+    --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+    --series-1:#257de0; --series-2:#f47230; --series-3:#00b894;
+    --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+    --delta-up:#006c10; --delta-down:#dc3c3d;
+    --chip:#f1f1f1;
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --surface-1:#191919; --plane:#0b0b0b;
+      --text-primary:#efefef; --text-secondary:#9c9c9c;
+      --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+      --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+      --delta-up:#53c556;
+      --chip:#232323;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --surface-1:#191919; --plane:#0b0b0b;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+    --delta-up:#53c556;
+    --chip:#232323;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--text-primary);font-family:var(--font);
+       -webkit-font-smoothing:antialiased;line-height:1.45}
+  a{color:var(--series-1)}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 72px}
+
+  header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:-0.01em}
+  .sub{color:var(--text-secondary);font-size:13px;margin:0}
+  .sub code{font-size:12px;background:var(--chip);padding:1px 5px;border-radius:4px}
+  .topacts{display:flex;gap:8px;align-items:center}
+  button.btn{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;
+    background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border)}
+  button.btn:hover{background:var(--chip)}
+
+  .runbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 10px;
+    border-radius:999px;background:var(--surface-1);border:1px solid var(--border);
+    color:var(--text-primary);cursor:pointer;white-space:nowrap}
+  .chip[aria-pressed="true"]{outline:2px solid var(--series-1);outline-offset:-2px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .ic{font-size:11px;line-height:1;flex:none}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 20px}
+  .filters input[type=search], .filters select{font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;
+    border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+  .filters input[type=search]{min-width:230px}
+  .count{color:var(--text-secondary);font-size:12.5px;margin-left:auto}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 16px 14px;
+    display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .12s}
+  .card:hover{border-color:var(--axis)}
+  .card:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
+  .cid{font-size:11.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .cname{font-size:14px;font-weight:600;margin:0;line-height:1.3}
+  .hero{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .heroval{font-size:28px;font-weight:650;letter-spacing:-0.02em}
+  .herounit{font-size:12.5px;color:var(--text-secondary)}
+  .metaline{font-size:12.5px;color:var(--text-secondary);display:flex;flex-wrap:wrap;gap:4px 12px}
+  .delta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+  .seriesnote{font-size:11.5px;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:8px;margin-top:auto}
+  .nodata{font-size:13px;color:var(--text-secondary);padding:4px 0 2px}
+
+  dialog.sheet{border:none;border-radius:14px;padding:0;max-width:900px;width:calc(100% - 32px);
+    background:var(--surface-1);color:var(--text-primary);box-shadow:0 20px 60px rgba(0,0,0,.28)}
+  dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
+  .sheet-in{padding:20px 22px 22px}
+  .sheet-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+  .sheet-head h2{font-size:17px;margin:0 0 2px;line-height:1.3}
+  .ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}
+  .ctrls select{font:inherit;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);
+    background:var(--surface-1);color:var(--text-primary);max-width:100%}
+  .chartbox{position:relative;margin-top:6px}
+  svg.chart{display:block;width:100%;height:auto;touch-action:none}
+  .tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+    border-radius:8px;padding:7px 9px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.18);
+    white-space:nowrap;opacity:0;transition:opacity .08s;z-index:3}
+  .tip b{font-variant-numeric:tabular-nums}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  table.tbl th,table.tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);
+    font-variant-numeric:tabular-nums}
+  table.tbl th{color:var(--text-secondary);font-weight:600}
+  .scrolly{max-height:330px;overflow:auto;border:1px solid var(--border);border-radius:8px;margin-top:10px}
+  .note{font-size:12.5px;color:var(--text-secondary);margin-top:12px;line-height:1.5}
+  .err{color:var(--critical);font-size:13px}
+  .skel{color:var(--text-secondary);font-size:13px;padding:24px 0}
+  footer{margin-top:34px;font-size:12px;color:var(--text-secondary);line-height:1.6}
+  .axlab{font-size:10.5px;fill:var(--text-secondary);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>PULSE — Golden List KPIs</h1>
+      <p class="sub">Live read of <code id="repolink">ralkhudhayri/pulse-kpi-extractor</code> · data pulled straight from the repo on every page load, no rebuild.</p>
+    </div>
+    <div class="topacts">
+      <button class="btn" id="themebtn" type="button">Dark / light</button>
+      <button class="btn" id="refreshbtn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div class="runbar" id="runbar"></div>
+  <p class="sub" id="runmeta"></p>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search KPI name, id or source…" aria-label="Search KPIs">
+    <select id="freq" aria-label="Filter by frequency"><option value="">All frequencies</option></select>
+    <select id="stat" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="body"><p class="skel">Loading KPIs…</p></div>
+
+  <footer>
+    Values are written by <code>extract_kpis.py</code> from the published sources; money is in SAR million unless the row says otherwise.
+    A KPI marked <b>stale</b> means its source has stopped publishing, not that the run failed.
+    <br>Site serves from the <code>site</code> branch; figures are fetched live from <code>main</code> → <code>data/</code>.
+  </footer>
+</div>
+
+<dialog class="sheet" id="sheet"><div class="sheet-in" id="sheetin"></div></dialog>
+
+<script>
+const REPO = "ralkhudhayri/pulse-kpi-extractor";
+const BRANCH = "main";
+const BASE = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/data/`;
+const bust = () => `?t=${Date.now()}`;
+
+const STATUS_STYLE = {
+  ok:        {c:"var(--good)",     i:"\u25CF", label:"ok"},
+  stale:     {c:"var(--warning)",  i:"\u25B2", label:"stale"},
+  failed:    {c:"var(--critical)", i:"\u2715", label:"failed"},
+  on_hold:   {c:"var(--serious)",  i:"\u23F8", label:"on hold"},
+  pending:   {c:"var(--serious)",  i:"\u2026", label:"pending"},
+  manual:    {c:"var(--text-secondary)", i:"\u270E", label:"manual"},
+  no_source: {c:"var(--text-secondary)", i:"\u2014", label:"no source"},
+  excluded:  {c:"var(--text-secondary)", i:"\u2300", label:"excluded"}
+};
+const styleOf = s => STATUS_STYLE[s] || {c:"var(--text-secondary)", i:"\u25CB", label:s||"unknown"};
+
+let STATE = {kpis:[], report:null, filters:{q:"",freq:"",stat:""}, statusFilter:""};
+
+/* ---------- helpers ---------- */
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text = text.slice(1);
+  const rows=[]; let row=[], cell="", q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; }
+      else cell+=ch;
+    } else if(ch==='"') q=true;
+    else if(ch===','){ row.push(cell); cell=""; }
+    else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=""; }
+    else if(ch!=='\r') cell+=ch;
+  }
+  if(cell.length||row.length){ row.push(cell); rows.push(row); }
+  const head=rows.shift().map(h=>h.trim());
+  return rows.filter(r=>r.length>1&&r.some(c=>c!=="")).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]??"").trim()])));
+}
+function fmtNum(v,unit){
+  if(v===null||v===undefined||Number.isNaN(v)) return "—";
+  const a=Math.abs(v);
+  let d = a>=1000?0 : a>=100?1 : a>=1?2 : 3;
+  if(unit==="percent"||unit==="index points") d = a>=100?1:2;
+  return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function esc(s){ return String(s??"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function isBreakdown(series){ return /:\s/.test(series||""); }
+
+/* ---------- load ---------- */
+async function getJSON(f){ const r=await fetch(BASE+f+bust()); if(!r.ok) throw new Error(f+" HTTP "+r.status); return r.json(); }
+async function getTXT(f){ const r=await fetch(BASE+f+bust()); if(!r.ok) throw new Error(f+" HTTP "+r.status); return r.text(); }
+
+async function load(){
+  document.getElementById("body").innerHTML = '<p class="skel">Loading KPIs…</p>';
+  try{
+    const [latestRaw, report, catRaw] = await Promise.all([
+      getJSON("latest.json"), getJSON("run_report.json"), getTXT("kpi_catalog.csv")
+    ]);
+    const latest = latestRaw.latest || [];
+    const cat = parseCSV(catRaw);
+    const results = new Map((report.results||[]).map(r=>[r.kpi_id,r]));
+    const byKpi = new Map();
+    for(const row of latest){
+      if(!byKpi.has(row.kpi_id)) byKpi.set(row.kpi_id, []);
+      byKpi.get(row.kpi_id).push(row);
+    }
+    STATE.report = report;
+    STATE.kpis = cat.map(c=>{
+      const rows = byKpi.get(c.id) || [];
+      const headline = rows.find(r=>!isBreakdown(r.series)) || rows[0] || null;
+      const res = results.get(c.id);
+      return {
+        id:c.id, name:c.name||(res&&res.kpi_name)||c.id, source:c.source, link:c.link,
+        format:c.data_format, method:c.method, frequency:c.frequency, note:c.note,
+        catalogStatus:c.status, runStatus:(res&&res.status)||c.status||"no_source",
+        error:(res&&(res.error||res.message))||"", obsCount:(res&&res.observations)||0,
+        seriesCount:(res&&res.series&&res.series.length)||rows.length,
+        rows, headline
+      };
+    });
+    render();
+  }catch(e){
+    document.getElementById("body").innerHTML =
+      `<p class="err">Could not read the data: ${esc(e.message)}. If the repo was made private, raw.githubusercontent stops serving it.</p>`;
+  }
+}
+
+/* ---------- render ---------- */
+function render(){
+  const rep = STATE.report || {};
+  const sum = rep.summary || {};
+  const order = ["ok","stale","failed","pending","on_hold","manual","no_source","excluded"];
+  const keys = order.filter(k=>k in sum).concat(Object.keys(sum).filter(k=>!order.includes(k)));
+  document.getElementById("runbar").innerHTML = keys.map(k=>{
+    const st = styleOf(k), on = STATE.statusFilter===k;
+    return `<button class="chip" data-status="${esc(k)}" aria-pressed="${on}" type="button">
+      <span class="dot" style="background:${st.c}"></span><span class="ic" style="color:${st.c}">${st.i}</span>
+      <span>${esc(st.label)}</span><b style="font-variant-numeric:tabular-nums">${sum[k]}</b></button>`;
+  }).join("");
+  document.querySelectorAll("#runbar .chip").forEach(b=>b.onclick=()=>{
+    STATE.statusFilter = STATE.statusFilter===b.dataset.status ? "" : b.dataset.status; render();
+  });
+
+  const started = rep.run_started_at ? new Date(rep.run_started_at) : null;
+  document.getElementById("runmeta").textContent = started
+    ? `Last extraction run: ${started.toLocaleString("en-GB",{timeZone:"Asia/Riyadh",hour12:false})} (Riyadh) · ${Math.round(rep.duration_seconds||0)}s`
+    : "";
+
+  const freqSel = document.getElementById("freq"), statSel = document.getElementById("stat");
+  if(freqSel.options.length===1){
+    [...new Set(STATE.kpis.map(k=>(k.headline&&k.headline.frequency)||k.frequency).filter(Boolean))].sort()
+      .forEach(f=>freqSel.add(new Option(f,f)));
+    [...new Set(STATE.kpis.map(k=>k.runStatus))].sort()
+      .forEach(s=>statSel.add(new Option(styleOf(s).label,s)));
+  }
+
+  const q = STATE.filters.q.toLowerCase().trim();
+  const list = STATE.kpis.filter(k=>{
+    if(STATE.statusFilter && k.runStatus!==STATE.statusFilter) return false;
+    if(STATE.filters.stat && k.runStatus!==STATE.filters.stat) return false;
+    if(STATE.filters.freq && ((k.headline&&k.headline.frequency)||k.frequency)!==STATE.filters.freq) return false;
+    if(q && !(`${k.id} ${k.name} ${k.source} ${k.format}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById("count").textContent = `${list.length} of ${STATE.kpis.length} KPIs`;
+
+  document.getElementById("body").innerHTML = list.length
+    ? `<div class="grid">${list.map(card).join("")}</div>`
+    : `<p class="skel">No KPI matches these filters.</p>`;
+  document.querySelectorAll(".card").forEach(c=>{
+    c.onclick = ()=>openSheet(c.dataset.id);
+    c.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openSheet(c.dataset.id); } };
+  });
+}
+
+function card(k){
+  const st = styleOf(k.runStatus);
+  const h = k.headline;
+  const delta = h && h.yoy_growth_pct!=null
+    ? `<span class="delta" style="color:${h.yoy_growth_pct>=0?"var(--delta-up)":"var(--delta-down)"}">
+         ${h.yoy_growth_pct>=0?"\u25B2":"\u25BC"} ${Math.abs(h.yoy_growth_pct).toFixed(1)}% YoY</span>` : "";
+  const hero = h
+    ? `<div class="hero"><span class="heroval">${esc(fmtNum(h.value,h.unit))}</span>
+         <span class="herounit">${esc(h.unit||"")}</span>${delta}</div>
+       <div class="metaline"><span>Period ${esc(h.period)}</span><span>${esc(h.frequency||"")}</span>
+         ${h.status&&h.status!=="Reported"?`<span>${esc(h.status)}</span>`:""}</div>`
+    : `<div class="nodata">No automated value — ${esc(st.label)}${k.error?": "+esc(k.error):""}</div>`;
+  return `<article class="card" tabindex="0" role="button" data-id="${esc(k.id)}" aria-label="${esc(k.id)} ${esc(k.name)}">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+      <span class="cid">${esc(k.id)}</span>
+      <span class="chip" style="cursor:default"><span class="dot" style="background:${st.c}"></span>
+        <span class="ic" style="color:${st.c}">${st.i}</span><span>${esc(st.label)}</span></span>
+    </div>
+    <h3 class="cname">${esc(k.name)}</h3>
+    ${hero}
+    <div class="seriesnote">${esc(k.source||"—")} · ${esc(k.format||"")}${
+      h&&isBreakdown(h.series)?" · breakdown series":""}${
+      k.seriesCount>1?` · ${k.seriesCount} series`:""}</div>
+  </article>`;
+}
+
+/* ---------- detail sheet ---------- */
+const sheet = document.getElementById("sheet");
+let SHEET = {kpi:null, data:null, series:null, table:false};
+
+async function openSheet(id){
+  const k = STATE.kpis.find(x=>x.id===id); if(!k) return;
+  SHEET = {kpi:k, data:null, series:null, table:false};
+  sheet.showModal();
+  drawSheet(`<p class="skel">Loading history for ${esc(k.id)}…</p>`);
+  if(k.obsCount===0 && !k.headline){ drawSheet(""); return; }
+  try{
+    SHEET.data = await getJSON(`kpi/${k.id}.json`);
+    const names = [...new Set((SHEET.data.observations||[]).map(o=>o.series))];
+    SHEET.series = (k.headline && names.includes(k.headline.series)) ? k.headline.series
+                 : (names.find(n=>!isBreakdown(n)) || names[0] || null);
+  }catch(e){ SHEET.data = {error:e.message}; }
+  drawSheet("");
+}
+
+function drawSheet(loading){
+  const k = SHEET.kpi, st = styleOf(k.runStatus);
+  const head = `<div class="sheet-head">
+      <div>
+        <h2>${esc(k.id)} · ${esc(k.name)}</h2>
+        <p class="sub">${esc(k.source||"")}${k.format?" · "+esc(k.format):""}
+          <span class="chip" style="cursor:default;margin-left:6px"><span class="dot" style="background:${st.c}"></span>
+          <span class="ic" style="color:${st.c}">${st.i}</span><span>${esc(st.label)}</span></span></p>
+      </div>
+      <button class="btn" type="button" id="closebtn">Close</button>
+    </div>`;
+  const facts = `<div class="note">
+      ${k.method?`<b>Method:</b> ${esc(k.method)}<br>`:""}
+      ${k.frequency?`<b>Frequency:</b> ${esc(k.frequency)}<br>`:""}
+      ${k.obsCount?`<b>Observations stored:</b> ${k.obsCount.toLocaleString("en-US")}<br>`:""}
+      ${k.error?`<b>Last error:</b> <span class="err">${esc(k.error)}</span><br>`:""}
+      ${k.note?`<b>Note:</b> ${esc(k.note)}<br>`:""}
+      ${k.link&&/^https?:/.test(k.link)?`<a href="${esc(k.link)}" target="_blank" rel="noopener">Approved source link \u2197</a>`:`<span>Source: ${esc(k.link||"—")}</span>`}
+    </div>`;
+
+  if(loading){ document.getElementById("sheetin").innerHTML = head+loading+facts; wireSheet(); return; }
+
+  const d = SHEET.data;
+  if(!d || d.error || !(d.observations||[]).length){
+    document.getElementById("sheetin").innerHTML = head +
+      `<p class="note">No stored observations for this KPI${d&&d.error?` (${esc(d.error)})`:""}. ` +
+      `Catalogue status: ${esc(k.catalogStatus||"—")}.</p>` + facts;
+    wireSheet(); return;
+  }
+
+  const names = [...new Set(d.observations.map(o=>o.series))];
+  const obs = d.observations.filter(o=>o.series===SHEET.series)
+                 .slice().sort((a,b)=>String(a.period_start||a.period).localeCompare(String(b.period_start||b.period)));
+  const unit = obs.length?obs[0].unit:"";
+  const ctrls = `<div class="ctrls">
+      ${names.length>1?`<select id="seriessel" aria-label="Series">${names.map(n=>
+        `<option value="${esc(n)}"${n===SHEET.series?" selected":""}>${esc(n)}</option>`).join("")}</select>`
+       :`<span class="sub">${esc(SHEET.series||"")}</span>`}
+      <button class="btn" type="button" id="tblbtn">${SHEET.table?"Show chart":"Show table"}</button>
+      <span class="sub">${obs.length} points · ${esc(unit||"")}</span>
+    </div>`;
+
+  const view = SHEET.table ? tableView(obs) :
+    `<div class="chartbox" id="chartbox">${lineChart(obs,unit)}<div class="tip" id="tip"></div></div>`;
+  document.getElementById("sheetin").innerHTML = head + ctrls + view + facts;
+  wireSheet();
+  if(!SHEET.table) wireChart(obs,unit);
+}
+
+function wireSheet(){
+  const c=document.getElementById("closebtn"); if(c) c.onclick=()=>sheet.close();
+  const s=document.getElementById("seriessel"); if(s) s.onchange=()=>{ SHEET.series=s.value; drawSheet(""); };
+  const t=document.getElementById("tblbtn"); if(t) t.onclick=()=>{ SHEET.table=!SHEET.table; drawSheet(""); };
+}
+
+function tableView(obs){
+  return `<div class="scrolly"><table class="tbl"><thead><tr>
+      <th>Period</th><th>Value</th><th>Unit</th><th>Status</th></tr></thead><tbody>
+      ${obs.slice().reverse().map(o=>`<tr><td>${esc(o.period)}</td><td>${esc(fmtNum(o.value,o.unit))}</td>
+        <td>${esc(o.unit||"")}</td><td>${esc(o.status||"")}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+/* ---------- chart ---------- */
+const CH = {w:840,h:300,pad:{t:14,r:16,b:28,l:62}};
+function scales(obs){
+  const vals = obs.map(o=>o.value).filter(v=>typeof v==="number"&&!Number.isNaN(v));
+  let min=Math.min(...vals), max=Math.max(...vals);
+  if(min===max){ const p=Math.abs(min)||1; min-=p*0.1; max+=p*0.1; }
+  const span=max-min; min-=span*0.08; max+=span*0.08;
+  if(vals.every(v=>v>=0) && min<0) min=0;
+  const iw=CH.w-CH.pad.l-CH.pad.r, ih=CH.h-CH.pad.t-CH.pad.b;
+  const x=i=>CH.pad.l+(obs.length<2?iw/2:(i/(obs.length-1))*iw);
+  const y=v=>CH.pad.t+ih-((v-min)/(max-min))*ih;
+  return {x,y,min,max,iw,ih};
+}
+function ticks(min,max,n){
+  const raw=(max-min)/n, mag=Math.pow(10,Math.floor(Math.log10(Math.abs(raw)||1)));
+  const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||mag*10;
+  const out=[]; for(let v=Math.ceil(min/step)*step; v<=max; v+=step) out.push(v);
+  return out;
+}
+function lineChart(obs,unit){
+  if(!obs.length) return "";
+  const s=scales(obs);
+  const pts=obs.map((o,i)=>[s.x(i),s.y(o.value)]);
+  const path=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  const yt=ticks(s.min,s.max,4).map(v=>
+    `<line x1="${CH.pad.l}" x2="${CH.w-CH.pad.r}" y1="${s.y(v).toFixed(1)}" y2="${s.y(v).toFixed(1)}" stroke="var(--grid)" stroke-width="1"/>
+     <text class="axlab" x="${CH.pad.l-8}" y="${(s.y(v)+3.5).toFixed(1)}" text-anchor="end">${esc(fmtNum(v,unit))}</text>`).join("");
+  const every=Math.max(1,Math.ceil(obs.length/7));
+  const xt=obs.map((o,i)=> (i%every===0||i===obs.length-1)
+    ? `<text class="axlab" x="${s.x(i).toFixed(1)}" y="${CH.h-9}" text-anchor="middle">${esc(o.period)}</text>` : "").join("");
+  const last=pts[pts.length-1];
+  return `<svg class="chart" viewBox="0 0 ${CH.w} ${CH.h}" role="img"
+      aria-label="Line chart, ${obs.length} points, ${esc(obs[0].period)} to ${esc(obs[obs.length-1].period)}, in ${esc(unit||"")}">
+    ${yt}
+    <line x1="${CH.pad.l}" x2="${CH.w-CH.pad.r}" y1="${CH.h-CH.pad.b}" y2="${CH.h-CH.pad.b}" stroke="var(--axis)" stroke-width="1"/>
+    <path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="var(--series-1)"
+      stroke="var(--surface-1)" stroke-width="2"/>
+    <line id="cross" x1="0" x2="0" y1="${CH.pad.t}" y2="${CH.h-CH.pad.b}" stroke="var(--axis)" stroke-width="1" opacity="0"/>
+    <circle id="hov" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" opacity="0"/>
+    <rect id="hit" x="${CH.pad.l}" y="0" width="${CH.w-CH.pad.l-CH.pad.r}" height="${CH.h-CH.pad.b}" fill="transparent"/>
+    ${xt}
+  </svg>`;
+}
+function wireChart(obs,unit){
+  const box=document.getElementById("chartbox"); if(!box) return;
+  const svg=box.querySelector("svg"), hit=box.querySelector("#hit"),
+        cross=box.querySelector("#cross"), hov=box.querySelector("#hov"), tip=box.querySelector("#tip");
+  const s=scales(obs);
+  const move=ev=>{
+    const r=svg.getBoundingClientRect(), sx=CH.w/r.width;
+    const px=(ev.clientX-r.left)*sx;
+    let i=0, best=Infinity;
+    obs.forEach((o,j)=>{ const d=Math.abs(s.x(j)-px); if(d<best){best=d;i=j;} });
+    const o=obs[i], X=s.x(i), Y=s.y(o.value);
+    cross.setAttribute("x1",X); cross.setAttribute("x2",X); cross.setAttribute("opacity","1");
+    hov.setAttribute("cx",X); hov.setAttribute("cy",Y); hov.setAttribute("opacity","1");
+    tip.innerHTML=`${esc(o.period)}<br><b>${esc(fmtNum(o.value,o.unit))}</b> ${esc(o.unit||"")}${
+      o.status&&o.status!=="Reported"?`<br>${esc(o.status)}`:""}`;
+    tip.style.opacity="1";
+    const left=Math.min(Math.max(X/sx-tip.offsetWidth/2,0), r.width-tip.offsetWidth);
+    tip.style.left=left+"px"; tip.style.top=Math.max(Y/sx-tip.offsetHeight-12,0)+"px";
+  };
+  hit.addEventListener("pointermove",move);
+  hit.addEventListener("pointerdown",move);
+  box.addEventListener("pointerleave",()=>{ cross.setAttribute("opacity","0"); hov.setAttribute("opacity","0"); tip.style.opacity="0"; });
+}
+
+/* ---------- wiring ---------- */
+document.getElementById("q").oninput = e=>{ STATE.filters.q=e.target.value; render(); };
+document.getElementById("freq").onchange = e=>{ STATE.filters.freq=e.target.value; render(); };
+document.getElementById("stat").onchange = e=>{ STATE.filters.stat=e.target.value; render(); };
+document.getElementById("refreshbtn").onclick = load;
+document.getElementById("themebtn").onclick = ()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  const dark = cur ? cur==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark?"light":"dark");
+  if(SHEET.kpi && sheet.open && !SHEET.table) drawSheet("");
+};
+sheet.addEventListener("click", e=>{ if(e.target===sheet) sheet.close(); });
+load();
+</script>
+</body>
+</html>
