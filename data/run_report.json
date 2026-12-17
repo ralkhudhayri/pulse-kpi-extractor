@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-17T04:33:50+03:00",
- "duration_seconds": 313.3,
+ "run_started_at": "2026-12-17T05:09:10+03:00",
+ "duration_seconds": 244.8,
  "summary": {
   "excluded": 2,
   "failed": 1,
@@ -568,24 +568,20 @@
    "kpi_id": "K-036",
    "kpi_name": "Capital Expenditure Budget Announcement",
    "catalog_status": "automated",
-   "data_format": "Approved link returns 404; the figure is in the MoF Budget Statement (PDF)",
+   "data_format": "JSON",
    "status": "ok",
    "jobs": [
-    "MoF - Budget Statement (CAPEX budget)"
+    "MoF - CAPEX by type"
    ],
-   "observations": 2,
+   "observations": 10,
    "series": [
-    "Budgeted CAPEX (Budget Statement)"
+    "Actual",
+    "Budget",
+    "Estimated"
    ],
    "latest_period": "2027-01-01",
-   "meta": {
-    "files": [
-     "https://www.mof.gov.sa/documents/d/group-328541/bud-ar-2026-final-pdf",
-     "https://www.mof.gov.sa/documents/d/group-328541/bud-2027-ar-final"
-    ],
-    "errors": []
-   },
-   "stored_observations": 2
+   "meta": {},
+   "stored_observations": 11
   },
   {
    "kpi_id": "K-037",
