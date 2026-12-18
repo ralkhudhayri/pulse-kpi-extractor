@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-18T11:45:25+03:00",
- "duration_seconds": 690.1,
+ "run_started_at": "2026-12-18T13:16:20+03:00",
+ "duration_seconds": 351.7,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -621,7 +621,6 @@
      "real": "2.17"
     }
    },
-   "attempts": 2,
    "stored_observations": 134
   },
   {
@@ -744,7 +743,6 @@
     "file": "ITR_Sep2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
    },
-   "attempts": 2,
    "stored_observations": 351
   },
   {
@@ -790,7 +788,6 @@
     "file": "ITR_Sep2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
    },
-   "attempts": 2,
    "stored_observations": 117
   },
   {
@@ -830,7 +827,6 @@
     "file": "STS Sep 2026 (1).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
    },
-   "attempts": 2,
    "stored_observations": 45
   },
   {
@@ -968,7 +964,6 @@
     "file": "Business Confidence Index AR_EN (6).xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
    },
-   "attempts": 2,
    "stored_observations": 372
   },
   {
@@ -1013,7 +1008,6 @@
     "file": "Structural Business Statistics 2025.xlsx",
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
    },
-   "attempts": 2,
    "stored_observations": 7
   },
   {
@@ -1197,7 +1191,6 @@
     "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
     "sheet": "5"
    },
-   "attempts": 2,
    "stored_observations": 16
   },
   {
