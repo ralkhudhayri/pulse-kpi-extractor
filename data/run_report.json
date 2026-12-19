@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-19T23:28:00+03:00",
- "duration_seconds": 415.6,
+ "run_started_at": "2026-12-20T00:58:29+03:00",
+ "duration_seconds": 311.1,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -587,7 +587,7 @@
     "sector_index": "DSD_FDI_Y_ISIC_BIIT_V_MV",
     "country_index": "DSD_FDI_Y_COUNTRY_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 353 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 354 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 5007
   },
   {
@@ -846,7 +846,7 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 21,
+   "observations": 20,
    "series": [
     "TASI close"
    ],
