@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-19T20:24:52+03:00",
- "duration_seconds": 402.9,
+ "run_started_at": "2026-12-19T22:14:15+03:00",
+ "duration_seconds": 424.0,
  "summary": {
   "excluded": 2,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 22,
+  "ok": 21,
   "on_hold": 4,
   "stale": 1
  },
@@ -670,18 +671,11 @@
    "kpi_name": "Total Imports",
    "catalog_status": "automated",
    "data_format": "JSON API (GASTAT database)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT DB - total imports"
    ],
-   "observations": 141,
-   "series": [
-    "Total imports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "index": "DPV_IMP_CP21_EFFT020101"
-   },
+   "message": "SourceError: HTTP 400 for https://database.stats.gov.sa/Build_Reports/flexmonster/select",
    "stored_observations": 141
   },
   {
