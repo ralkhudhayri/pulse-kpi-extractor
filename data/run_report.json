@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-19T02:24:42+03:00",
- "duration_seconds": 468.4,
+ "run_started_at": "2026-12-19T04:33:20+03:00",
+ "duration_seconds": 339.5,
  "summary": {
   "excluded": 2,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 22,
+  "ok": 21,
   "on_hold": 4,
   "stale": 1
  },
@@ -1121,19 +1122,11 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "observations": 15,
-   "series": [
-    "Total active commercial registrations"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "bulletins": 15,
-    "report_errors": []
-   },
+   "message": "SourceError: No quarterly bulletin PDF found on the MC page",
    "stored_observations": 15
   },
   {
