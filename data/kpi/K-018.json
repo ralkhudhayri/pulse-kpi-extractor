@@ -4415,7 +4415,7 @@
    "value": 264850.0,
    "unit": "thousand transactions",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors."
   },
   {
@@ -8887,7 +8887,7 @@
    "value": 15031.617,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors; SAR thousand converted to SAR million."
   },
   {

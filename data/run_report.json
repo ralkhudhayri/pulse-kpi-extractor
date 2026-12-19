@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-19T19:00:08+03:00",
- "duration_seconds": 485.2,
+ "run_started_at": "2026-12-19T20:24:52+03:00",
+ "duration_seconds": 402.9,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -919,13 +919,8 @@
    "meta": {
     "reports": 10,
     "listed": 20,
-    "report_errors": [
-     "Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf: Network error for https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf: ConnectionError: HTTPSConnectionPool(host='www.sama.gov.sa', port=443): Read timed out."
-    ]
+    "report_errors": []
    },
-   "warnings": [
-    "SAMA - weekly POS PDFs: Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf: Network error for https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf: ConnectionError: HTTPSConnectionPool(host='www.sama.gov.sa', port=443): Read timed out."
-   ],
    "stored_observations": 688
   },
   {
