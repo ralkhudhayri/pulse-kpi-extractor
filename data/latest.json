@@ -8585,15 +8585,15 @@
    "kpi_name": "Building Permits Issued",
    "series": "Building permits issued",
    "frequency": "Monthly",
-   "period": "2026-09",
-   "value": 6092.0,
+   "period": "2026-10",
+   "value": 6610.0,
    "unit": "permits",
    "status": "Preliminary",
-   "previous_year_period": "2025-09",
-   "previous_year_value": 5317.0,
-   "yoy_growth_pct": 14.5759,
-   "observations": 45,
-   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
+   "previous_year_period": "2025-10",
+   "previous_year_value": 5476.0,
+   "yoy_growth_pct": 20.7085,
+   "observations": 46,
+   "source_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Oct+2026+%281%29.xlsx/bcfbdbba-777b-243e-d605-a9e340cf37fb?t=1797742229836"
   },
   {
    "kpi_id": "K-015",

@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-20T08:30:31+03:00",
- "duration_seconds": 592.7,
+ "run_started_at": "2026-12-20T10:29:12+03:00",
+ "duration_seconds": 369.7,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -818,16 +818,16 @@
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "observations": 45,
+   "observations": 46,
    "series": [
     "Building permits issued"
    ],
-   "latest_period": "2026-09-01",
+   "latest_period": "2026-10-01",
    "meta": {
-    "file": "STS Sep 2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Sep+2026+%281%29.xlsx/f701c4e3-1aee-5840-e2c1-bca72f611d75?t=1795296165555"
+    "file": "STS Oct 2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Oct+2026+%281%29.xlsx/bcfbdbba-777b-243e-d605-a9e340cf37fb?t=1797742229836"
    },
-   "stored_observations": 45
+   "stored_observations": 46
   },
   {
    "kpi_id": "K-014",
