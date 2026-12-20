@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-20T23:46:21+03:00",
- "duration_seconds": 285.2,
+ "run_started_at": "2026-12-21T01:15:47+03:00",
+ "duration_seconds": 183.2,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -587,7 +587,7 @@
     "sector_index": "DSD_FDI_Y_ISIC_BIIT_V_MV",
     "country_index": "DSD_FDI_Y_COUNTRY_BIIT_V_MV"
    },
-   "message": "Newest period 2025-Q4 ended 354 days ago (limit 300 days for quarterly data): the source has not published newer data.",
+   "message": "Newest period 2025-Q4 ended 355 days ago (limit 300 days for quarterly data): the source has not published newer data.",
    "stored_observations": 5007
   },
   {
