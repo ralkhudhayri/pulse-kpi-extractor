@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-20T14:26:44+03:00",
- "duration_seconds": 252.8,
+ "run_started_at": "2026-12-20T16:22:04+03:00",
+ "duration_seconds": 218.4,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -846,15 +846,15 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 20,
+   "observations": 21,
    "series": [
     "TASI close"
    ],
-   "latest_period": "2026-12-17",
+   "latest_period": "2026-12-20",
    "meta": {
     "report_errors": []
    },
-   "stored_observations": 4982
+   "stored_observations": 4983
   },
   {
    "kpi_id": "K-016",

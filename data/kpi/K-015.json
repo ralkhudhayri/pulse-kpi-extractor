@@ -64776,6 +64776,19 @@
    "status": "Reported",
    "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports",
    "note": "Saudi Exchange historical reports, TASI daily performance summary."
+  },
+  {
+   "kpi_id": "K-015",
+   "series": "TASI close",
+   "period": "2026-12-20",
+   "frequency": "Daily",
+   "period_start": "2026-12-20",
+   "period_end": "2026-12-20",
+   "value": 9957.83,
+   "unit": "index points",
+   "status": "Reported",
+   "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports",
+   "note": "Saudi Exchange historical reports, TASI daily performance summary."
   }
  ]
 }
