@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-21T19:19:00+03:00",
- "duration_seconds": 211.1,
+ "run_started_at": "2026-12-21T20:37:08+03:00",
+ "duration_seconds": 533.9,
  "summary": {
   "excluded": 2,
-  "failed": 7,
+  "failed": 8,
   "manual": 6,
   "no_source": 8,
-  "ok": 15,
+  "ok": 14,
   "on_hold": 4,
   "stale": 1
  },
@@ -624,16 +624,12 @@
    "kpi_name": "Yamama Cement (cement sales)",
    "catalog_status": "automated",
    "data_format": "HTML table",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "Yamama - cement sales"
    ],
-   "observations": 203,
-   "series": [
-    "Cement sales (all companies)"
-   ],
-   "latest_period": "2026-11-01",
-   "meta": {},
+   "message": "SourceError: Network error for https://www.yamamacement.com/ar/Reports/FullReport: ConnectTimeout: HTTPSConnectionPool(host='www.yamamacement.com', port=443): Max retries exceeded with url: /ar/Reports/FullReport?IsRequested=true&FirstYear=2000&FirstMonth=1&SecondYear=2026&SecondMonth=12&ReportType=4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yamamacement.com', port=443) at 0x7f3d32382210>, 'Connection to www.yamamacement.com timed out. (connect timeout=20)'))",
+   "attempts": 2,
    "stored_observations": 203
   },
   {
