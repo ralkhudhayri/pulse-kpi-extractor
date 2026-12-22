@@ -1,5 +1,5 @@
 {
- "count": 15014,
+ "count": 15016,
  "observations": [
   {
    "kpi_id": "K-001",
@@ -173301,7 +173301,7 @@
    "value": 257645.0,
    "unit": "thousand transactions",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors."
   },
   {
@@ -173314,7 +173314,7 @@
    "value": 268886.0,
    "unit": "thousand transactions",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors."
   },
   {
@@ -173327,7 +173327,20 @@
    "value": 254036.0,
    "unit": "thousand transactions",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
+   "note": "SAMA weekly POS report, total of all sectors."
+  },
+  {
+   "kpi_id": "K-018",
+   "series": "Transactions (count)",
+   "period": "2026-12-13/2026-12-19",
+   "frequency": "Weekly",
+   "period_start": "2026-12-13",
+   "period_end": "2026-12-19",
+   "value": 240052.0,
+   "unit": "thousand transactions",
+   "status": "Reported",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors."
   },
   {
@@ -177773,7 +177786,7 @@
    "value": 15653.673,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors; SAR thousand converted to SAR million."
   },
   {
@@ -177786,7 +177799,7 @@
    "value": 15924.134,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors; SAR thousand converted to SAR million."
   },
   {
@@ -177799,7 +177812,20 @@
    "value": 13917.746,
    "unit": "SAR million",
    "status": "Reported",
-   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_12th-Dec-2026.pdf",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
+   "note": "SAMA weekly POS report, total of all sectors; SAR thousand converted to SAR million."
+  },
+  {
+   "kpi_id": "K-018",
+   "series": "Transactions (value)",
+   "period": "2026-12-13/2026-12-19",
+   "frequency": "Weekly",
+   "period_start": "2026-12-13",
+   "period_end": "2026-12-19",
+   "value": 12878.586,
+   "unit": "SAR million",
+   "status": "Reported",
+   "source_url": "https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_19th-Dec-2026.pdf",
    "note": "SAMA weekly POS report, total of all sectors; SAR thousand converted to SAR million."
   },
   {
