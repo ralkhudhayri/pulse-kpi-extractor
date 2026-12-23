@@ -89,26 +89,6 @@ class GastatDb(unittest.TestCase):
     def tearDown(self):
         ek.fetch_json = self._fetch_json
 
-    def test_fdi(self):
-        aggs = [{"keys": {"CL_INDICATORS_BIIT_EN": "INFLOW"}, "values": {"OBS_VALUE": {"sum": 1}}}]
-        data = {("INFLOW", "First Quarter"): 25991127537.6336, ("OUTFLOW", "First Quarter"): 2339000000.0,
-                ("NETINFLOW", "First Quarter"): 23652000000.0, ("NETINFLOW", "Fourth Quarter"): 48381000000.0}
-        for (ind, q), v in data.items():
-            aggs.append({"keys": {"CL_INDICATORS_BIIT_EN": ind, "PERIOD": 2025, "CL_QUARTER_GEN_EN": q},
-                         "values": {"OBS_VALUE": {"sum": v}}})
-        aggs.append({"keys": {"PERIOD": 2025, "CL_QUARTER_GEN_EN": "First Quarter"}, "values": {"OBS_VALUE": {"sum": 9}}})
-
-        def fake(url, **kw):
-            if "reportapi" in url:
-                return {"data": {"dataSource": "DSD_FDI_Q_BIIT_V_MV"}}
-            return {"pageTotal": 1, "aggs": aggs}
-        ek.fetch_json = fake
-        out, meta = ek.job_gastat_fdi()
-        by = {(o.series, o.period): o.value for o in out["K-001"]}
-        self.assertAlmostEqual(by[("Inflow", "2025-Q1")], 25991.1275376336)
-        self.assertAlmostEqual(by[("Net inflow", "2025-Q4")], 48381.0)
-        self.assertEqual(meta["index"], "DSD_FDI_Q_BIIT_V_MV")
-
     def test_monthly_sum_and_gfcf(self):
         aggs = [{"keys": {}, "values": {"OBS_VALUE": {"sum": 0}}},
                 {"keys": {"ENDU_EN": "Gross Fixed Capital Formation", "YEAR_MONTH": "2026 / 09"},
@@ -125,127 +105,6 @@ class GastatDb(unittest.TestCase):
         self.assertEqual([(o.period, round(o.value, 1)) for o in out["K-007"]], [("2026-09", 11332.8)])
         out, _ = ek.job_gastat_exports()
         self.assertEqual([(o.period, round(o.value, 1)) for o in out["K-012"]], [("2026-09", 16332.8)])
-
-
-def fdi_agg(dim, flow, code, name, year, million):
-    return {"keys": {"CL_INDICATORS_BIIT_EN": flow, dim: code, dim + "_EN": name, "PERIOD": year},
-            "values": {"OBS_VALUE": {"sum": None if million is None else million * 1e6}}}
-
-
-class FdiBreakdown(unittest.TestCase):
-    """GASTAT database, yearly FDI by sector (ISIC) and by country, in SAR. Each dataset has a 'TOT' member. The
-    database's net inflow by country is 0 for most countries before 2024, so it is calculated."""
-    SECTORS = {  # code, name: year: (inflow, outflow, net) in SAR million; net as published
-        ("TOT", "All economic activities"): {2023: (35439.8, 2537.9, 32901.9), 2024: (35629.4, 16812.6, 18866.8)},
-        ("A", "Agriculture, forestry and fishing"): {2023: (1000.0, 200.0, 800.0), 2024: (500.0, 100.0, 450.0)},
-        ("C", "Manufacturing"): {2023: (34439.8, 2337.9, 32101.9), 2024: (35129.4, 16712.6, 18416.8)},
-    }
-    COUNTRIES = {
-        ("TOT", "World"): {2023: (22005.2, 3158.8, 18846.4), 2024: (34690.4, 20023.6, 14666.8)},  # found by code
-        ("784", "United Arab Emirates"): {2023: (18463.6, 2158.2, 0.0), 2024: (18381.1, 9149.7, 9231.4)},
-        ("276", "Germany"): {2023: (2500.3, 514.5, 0.0), 2024: (14947.6, 10774.0, 4173.6)},
-        ("NOT_DEFINED", "Not Defined"): {2023: (1041.3, 486.1, 555.2), 2024: (1361.7, 99.9, 1261.8)},
-    }
-    FLOWS = ("INFLOW_Y", "OUTFLOW_Y", "NETINFLOW_Y")
-
-    def aggs(self, dim, table, skip=()):
-        out = [{"keys": {}, "values": {"OBS_VALUE": {"sum": 1}}},  # grand total and sub-totals have fewer keys
-               {"keys": {"CL_INDICATORS_BIIT_EN": "INFLOW_Y", "PERIOD": 2024}, "values": {"OBS_VALUE": {"sum": 1}}}]
-        for (code, name), years in table.items():
-            for year, values in years.items():
-                out += [fdi_agg(dim, flow, code, name, year, v) for flow, v in zip(self.FLOWS, values)
-                        if flow not in skip]
-                out.append(fdi_agg(dim, "Stock", code, name, year, 999999.0))
-        return out
-
-    def run_job(self, sectors=None, countries=None):
-        answers = {"DSD_FDI_Y_ISIC_BIIT_V_MV": sectors or self.aggs("CL_ISIC_FT", self.SECTORS),
-                   "DSD_FDI_Y_COUNTRY_BIIT_V_MV": countries or self.aggs("CL_COUNTRY_ENR", self.COUNTRIES)}
-
-        def fake(url, **kw):
-            if "reportapi" in url:  # report definitions are down: the known datasets are used
-                raise ek.SourceError("HTTP 502 for " + url)
-            return {"pageTotal": 1, "aggs": answers[kw["json_body"]["index"]]}
-        with mock.patch.object(ek, "fetch_json", side_effect=fake):
-            return {(o.series, o.period): o for o in ek.job_gastat_fdi_breakdown()[0]["K-001"]}
-
-    def test_yearly_totals_and_sectors_as_published(self):
-        out = self.run_job()
-        self.assertEqual({k: round(o.value, 1) for k, o in out.items() if "country" not in k[0]}, {
-            ("Inflow (yearly)", "2023"): 35439.8, ("Inflow (yearly)", "2024"): 35629.4,
-            ("Outflow (yearly)", "2023"): 2537.9, ("Outflow (yearly)", "2024"): 16812.6,
-            ("Net inflow (yearly)", "2023"): 32901.9, ("Net inflow (yearly)", "2024"): 18866.8,
-            ("Inflow by sector: Agriculture, forestry and fishing", "2023"): 1000.0,
-            ("Inflow by sector: Agriculture, forestry and fishing", "2024"): 500.0,
-            ("Outflow by sector: Agriculture, forestry and fishing", "2023"): 200.0,
-            ("Outflow by sector: Agriculture, forestry and fishing", "2024"): 100.0,
-            ("Net inflow by sector: Agriculture, forestry and fishing", "2023"): 800.0,
-            ("Net inflow by sector: Agriculture, forestry and fishing", "2024"): 450.0,  # published, not 500 - 100
-            ("Inflow by sector: Manufacturing", "2023"): 34439.8, ("Inflow by sector: Manufacturing", "2024"): 35129.4,
-            ("Outflow by sector: Manufacturing", "2023"): 2337.9, ("Outflow by sector: Manufacturing", "2024"): 16712.6,
-            ("Net inflow by sector: Manufacturing", "2023"): 32101.9,
-            ("Net inflow by sector: Manufacturing", "2024"): 18416.8})
-        self.assertEqual({o.frequency for o in out.values()}, {"Yearly"})
-        self.assertIn("reportData=9514898", out[("Inflow by sector: Manufacturing", "2024")].source_url)
-        self.assertIn("reportData=9514904", out[("Net inflow (yearly)", "2024")].source_url)
-
-    def test_country_net_inflow_is_inflow_minus_outflow(self):
-        out = self.run_job()
-        self.assertEqual({k: round(o.value, 1) for k, o in out.items() if "country" in k[0]}, {
-            ("Inflow by country: United Arab Emirates", "2023"): 18463.6,
-            ("Inflow by country: United Arab Emirates", "2024"): 18381.1,
-            ("Outflow by country: United Arab Emirates", "2023"): 2158.2,
-            ("Outflow by country: United Arab Emirates", "2024"): 9149.7,
-            ("Net inflow by country: United Arab Emirates", "2023"): 16305.4,  # the database says 0
-            ("Net inflow by country: United Arab Emirates", "2024"): 9231.4,
-            ("Inflow by country: Germany", "2023"): 2500.3, ("Inflow by country: Germany", "2024"): 14947.6,
-            ("Outflow by country: Germany", "2023"): 514.5, ("Outflow by country: Germany", "2024"): 10774.0,
-            ("Net inflow by country: Germany", "2023"): 1985.8, ("Net inflow by country: Germany", "2024"): 4173.6,
-            ("Inflow by country: Not Defined", "2023"): 1041.3, ("Inflow by country: Not Defined", "2024"): 1361.7,
-            ("Outflow by country: Not Defined", "2023"): 486.1, ("Outflow by country: Not Defined", "2024"): 99.9,
-            ("Net inflow by country: Not Defined", "2023"): 555.2, ("Net inflow by country: Not Defined", "2024"): 1261.8})
-        net = out[("Net inflow by country: Germany", "2023")]
-        self.assertIn("inflow minus outflow", net.note)
-        self.assertIn("reportData=9514905", net.source_url)
-        self.assertIn("reportData=9514902", out[("Outflow by country: Germany", "2023")].source_url)
-
-    def test_sectors_that_do_not_add_up_to_the_total_are_an_error(self):
-        sectors = {**self.SECTORS, ("C", "Manufacturing"): {**self.SECTORS[("C", "Manufacturing")],
-                                                             2024: (25129.4, 16712.6, 18416.8)}}
-        with self.assertRaisesRegex(ek.SourceError, "Inflow by sector does not add up to the total for 2024"):
-            self.run_job(sectors=self.aggs("CL_ISIC_FT", sectors))
-
-    def test_countries_that_do_not_add_up_to_the_total_are_an_error(self):
-        countries = {**self.COUNTRIES, ("276", "Germany"): {2023: (2500.3, 1514.5, 0.0),
-                                                           2024: self.COUNTRIES[("276", "Germany")][2024]}}
-        with self.assertRaisesRegex(ek.SourceError, "Outflow by country does not add up to the total for 2023"):
-            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
-
-    def test_missing_flow_is_an_error(self):
-        with self.assertRaisesRegex(ek.SourceError, "Outflow by country"):
-            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", self.COUNTRIES, skip=("OUTFLOW_Y",)))
-
-    def test_missing_total_is_an_error(self):
-        sectors = {k: v for k, v in self.SECTORS.items() if k[0] != "TOT"}
-        with self.assertRaisesRegex(ek.SourceError, "no total"):
-            self.run_job(sectors=self.aggs("CL_ISIC_FT", sectors))
-
-    def test_two_members_with_one_name_are_an_error(self):
-        countries = {**self.COUNTRIES, ("785", "Germany"): {2023: (0.0, 0.0, 0.0), 2024: (0.0, 0.0, 0.0)}}
-        with self.assertRaisesRegex(ek.SourceError, "two members named 'Germany'"):
-            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
-
-    def test_country_name_with_a_lost_accent_is_repaired(self):
-        countries = {**self.COUNTRIES, ("384", "C?te d'Ivoire"): {2023: (0.0, 0.0, 0.0), 2024: (0.0, 0.0, 0.0)}}
-        out = self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
-        self.assertIn(("Inflow by country: C\u00f4te d'Ivoire", "2024"), out)
-        self.assertFalse([k for k in out if "?" in k[0]])
-
-    def test_value_missing_is_an_error(self):
-        countries = {**self.COUNTRIES, ("276", "Germany"): {2023: (2500.3, None, 0.0),
-                                                           2024: self.COUNTRIES[("276", "Germany")][2024]}}
-        with self.assertRaisesRegex(ek.SourceError, "without a value"):
-            self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
 
 
 def fdi_quarter_rows(values=None, labels=("Q4 ", "Q1**", "Q2*"), years=(2025, 2026, 2026)):
@@ -275,9 +134,13 @@ def fdi_year_rows(title, members, total, countries=False):
     return rows
 
 
+def quarterly_book(rows):
+    return xlsx_bytes({"المحتوى": [["Contents"]], "نتائج تدفقات الاستثمار الأجنبي ": rows})
+
+
 class FdiWorkbooks(unittest.TestCase):
-    """GASTAT's FDI publications (Excel): quarters from the newest quarterly one, yearly totals, sectors and countries
-    from the newest annual one. Only the periods the database does not have are taken from them."""
+    """K-001 comes from GASTAT's FDI publications (Excel) only: quarters from the newest quarterly workbook, yearly
+    totals, sectors and countries from the newest annual one, whichever files GASTAT has published by then."""
     PAGE = [("CCI-Nov 2026-AR-EN (1).xlsx", "u-cci", 0),  # the page's featured file, another publication
             ("Annual Foreign Direct Investment 2025 EN.pdf", "u-pdf", 1),
             ("Annual foreign direct investment 2025 AR-EN (1).xlsx", "u-annual-2025", 2),
@@ -295,11 +158,11 @@ class FdiWorkbooks(unittest.TestCase):
                "Net inflow": ([("A", "Agriculture, Forestry and Fishing", 129.58, 592.10),
                                ("C", "Manufacturing", 18416.85, 8197.55)], (18546.43, 8789.65))}
     COUNTRIES = {"Inflow": ([("", "United States", 14652.35, 12951.88), ("", "(N/A)", 1361.69, 964.66),
-                             ("", "Cambodia", 0, 0)], (16014.04, 13916.54)),
+                             ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (16014.04, 13916.54)),
                  "Outflow": ([("", "United States", 4076.44, 8195.48), ("", "(N/A)", 99.86, 1456.70),
-                              ("", "Cambodia", 0, 0)], (4176.30, 9652.18)),
+                              ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (4176.30, 9652.18)),
                  "Net inflow": ([("", "United States", 10575.91, 4756.40), ("", "(N/A)", 1261.83, -492.04),
-                                 ("", "Cambodia", 0, 0)], (11837.74, 4264.36))}
+                                 ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (11837.74, 4264.36))}
 
     def annual_book(self, sectors=None, countries=None, drop=()):
         sectors, countries = sectors or self.SECTORS, countries or self.COUNTRIES
@@ -316,12 +179,16 @@ class FdiWorkbooks(unittest.TestCase):
                                           "Net flows": [1.0, 2.0, 3.0]})  # quarters are taken from the quarterly file
         return xlsx_bytes(sheets)
 
-    def run_job(self, quarterly=None, annual=None, stored=(), page=None):
-        files = {"u-q2-2026": xlsx_bytes({"المحتوى": [["Contents"]], "نتائج تدفقات الاستثمار الأجنبي ":
-                                          quarterly or fdi_quarter_rows()}),
-                 "u-annual-2025": annual or self.annual_book()}
+    def run_job(self, quarterly=None, annual=None, stored=(), page=None, files=None):
+        books = {"u-q2-2026": quarterly_book(quarterly or fdi_quarter_rows()),
+                 "u-annual-2025": annual or self.annual_book(), **(files or {})}
+        self.fetched = []
+
+        def fake_fetch(url, **kw):
+            self.fetched.append(url)
+            return FakeResponse(content=books[url])
         with mock.patch.object(ek, "gastat_documents", return_value=("p", page or self.PAGE, "")) as docs, \
-                mock.patch.object(ek, "fetch", side_effect=lambda url, **kw: FakeResponse(content=files[url])), \
+                mock.patch.object(ek, "fetch", side_effect=fake_fetch), \
                 mock.patch.object(ek, "stored_observations", return_value=list(stored)):
             out, meta = ek.job_gastat_fdi_workbooks()
         docs.assert_called_once_with(123583, "en")
@@ -361,26 +228,68 @@ class FdiWorkbooks(unittest.TestCase):
             ("Outflow by country: Not Defined", "2025"): 1456.70,
             ("Net inflow by country: Not Defined", "2025"): -492.04,
             ("Inflow by country: Cambodia", "2025"): 0.0, ("Outflow by country: Cambodia", "2025"): 0.0,
-            ("Net inflow by country: Cambodia", "2025"): 0.0})
+            ("Net inflow by country: Cambodia", "2025"): 0.0,
+            ("Inflow by country: Congo, Republic of", "2025"): 0.0,  # as GASTAT's files name it
+            ("Outflow by country: Congo, Republic of", "2025"): 0.0,
+            ("Net inflow by country: Congo, Republic of", "2025"): 0.0})
         self.assertIn(("Inflow by sector: Manufacturing", "2024"), out)  # 2024 too: nothing of it is stored
         self.assertEqual(out[("Inflow (yearly)", "2025")].source_url, "u-annual-2025")
         self.assertEqual({o.frequency for k, o in out.items() if k[1] in ("2024", "2025")}, {"Yearly"})
 
-    def test_periods_the_database_has_are_left_to_it(self):
-        db, excel = ek.GS_DB.format(9514900), "u-q4-2025"
-        stored = [ek.obs_quarter("K-001", "Inflow", 2025, 4, 50568.07, ek.SAR_MN, db),
-                  ek.obs_year("K-001", "Inflow by sector: Manufacturing", 2024, 35129.43, ek.SAR_MN, ek.GS_DB.format(9514898)),
-                  ek.obs_quarter("K-001", "Outflow", 2025, 4, 5000.0, ek.SAR_MN, excel)]  # from an earlier file
+    def test_every_value_is_taken_even_for_periods_stored_from_the_database(self):
+        stored = [ek.obs_quarter("K-001", "Inflow", 2025, 4, 50568.07, ek.SAR_MN, ek.GASTAT_DB + "/old"),
+                  ek.obs_year("K-001", "Inflow by sector: Manufacturing", 2024, 35129.43, ek.SAR_MN,
+                              ek.GASTAT_DB + "/old")]
         out, meta = self.run_job(stored=stored)
-        self.assertNotIn(("Inflow", "2025-Q4"), out)
-        self.assertNotIn(("Inflow by sector: Manufacturing", "2024"), out)
-        self.assertEqual(out[("Outflow", "2025-Q4")].value, 5169.27)  # the newest file revises its own figures
-        self.assertEqual(meta["left_to_database"], 2)
+        self.assertEqual(out[("Inflow", "2025-Q4")].value, 53137.47)
+        self.assertEqual(out[("Inflow by sector: Manufacturing", "2024")].source_url, "u-annual-2025")
+        self.assertNotIn("left_to_database", meta)
 
-    def test_the_database_wins_a_period_both_give_in_one_run(self):
-        names = [job.name for job in ek.JOBS]
-        self.assertLess(names.index("GASTAT - FDI workbooks"), names.index("GASTAT DB - FDI"))  # later job wins
-        self.assertLess(names.index("GASTAT - FDI workbooks"), names.index("GASTAT DB - FDI by sector and country"))
+    def test_k001_comes_only_from_the_fdi_workbooks(self):
+        self.assertEqual([job.name for job in ek.JOBS if "K-001" in job.kpis], ["GASTAT - FDI workbooks"])
+        k001 = next(k for k in ek.CATALOG if k.id == "K-001")
+        self.assertEqual(k001.link, ek.GS_TAB.format("en", 123583))
+        self.assertNotIn("database", (k001.data_format + k001.method).lower())
+
+    def test_newest_files_are_used_when_gastat_publishes_more(self):
+        q3 = quarterly_book(fdi_quarter_rows(labels=("Q1**", "Q2**", "Q3*"), years=(2026, 2026, 2026)))
+        page = [("Foreign Direct Investment, Q3 of 2026 (1).xlsx", "u-q3-2026-again", 0),  # re-uploaded: listed first
+                ("Annual Foreign Direct Investment 2026 AR-EN.xlsx", "u-annual-2026", 1),
+                ("Foreign Direct Investment, Q3 of 2026.xlsx", "u-q3-2026", 2)] + self.PAGE
+        out, meta = self.run_job(page=page, files={"u-q3-2026-again": q3, "u-annual-2026": self.annual_book()})
+        self.assertEqual((meta["quarterly_file"], meta["annual_file"]), (
+            "Foreign Direct Investment, Q3 of 2026 (1).xlsx", "Annual Foreign Direct Investment 2026 AR-EN.xlsx"))
+        self.assertEqual(out[("Inflow", "2026-Q3")].source_url, "u-q3-2026-again")
+        self.assertEqual(sorted(self.fetched), ["u-annual-2026", "u-q3-2026-again"])  # only the two newest files
+
+    def test_a_workbook_whose_name_gives_no_period_is_read_by_its_contents(self):
+        q3 = quarterly_book(fdi_quarter_rows(labels=("Q1**", "Q2**", "Q3*"), years=(2026, 2026, 2026)))
+        page = [("Quarterly_foreign_direct_investment_2026.xlsx", "u-unnamed", 0)] + self.PAGE
+        out, meta = self.run_job(page=page, files={"u-unnamed": q3})
+        self.assertEqual(meta["quarterly_file"], "Quarterly_foreign_direct_investment_2026.xlsx")
+        self.assertEqual(out[("Inflow", "2026-Q3")].source_url, "u-unnamed")
+        self.assertNotIn("u-q3-2025", self.fetched)  # listed below the newest named files: older, not opened
+
+    def test_an_annual_workbook_whose_name_gives_no_period_is_read_as_annual(self):
+        page = [("Foreign Direct Investment AR-EN (2).xlsx", "u-unnamed", 0)] + self.PAGE  # has a quarterly sheet too
+        out, meta = self.run_job(page=page, files={"u-unnamed": self.annual_book()})
+        self.assertEqual((meta["quarterly_file"], meta["annual_file"]), (
+            "Foreign Direct Investment, Q2 of 2026.xlsx", "Foreign Direct Investment AR-EN (2).xlsx"))
+        self.assertEqual(out[("Inflow by country: Cambodia", "2025")].source_url, "u-unnamed")
+
+    def test_an_older_workbook_whose_name_gives_no_period_is_not_used(self):
+        old = quarterly_book(fdi_quarter_rows(labels=("Q1", "Q2", "Q3"), years=(2025, 2025, 2025)))
+        page = [("Foreign Direct Investment (1).xlsx", "u-unnamed", 0)] + self.PAGE
+        out, meta = self.run_job(page=page, files={"u-unnamed": old})
+        self.assertEqual(meta["quarterly_file"], "Foreign Direct Investment, Q2 of 2026.xlsx")
+        self.assertNotIn(("Inflow", "2025-Q1"), out)
+        self.assertEqual(out[("Inflow", "2025-Q4")].source_url, "u-q2-2026")
+
+    def test_a_workbook_of_neither_kind_is_reported_and_skipped(self):
+        page = [("Foreign Direct Investment methodology.xlsx", "u-unnamed", 0)] + self.PAGE
+        out, meta = self.run_job(page=page, files={"u-unnamed": xlsx_bytes({"Notes": [["Methodology"]]})})
+        self.assertIn("Foreign Direct Investment methodology.xlsx", " ".join(meta["errors"]))
+        self.assertEqual(meta["quarterly_file"], "Foreign Direct Investment, Q2 of 2026.xlsx")
 
     def test_file_periods(self):
         cases = {"Foreign Direct Investment, Q2 of 2026.xlsx": ("quarterly", 2026, 2),
@@ -391,6 +300,14 @@ class FdiWorkbooks(unittest.TestCase):
                  "Annual foreign direct investment 2025 AR-EN (1).xlsx": ("annual", 2025),
                  "Annual_foreign_direct_investment_2024_AR-EN_(2).xlsx_fixed_3699459": ("annual", 2024),
                  "Foreign_Direct_Investment_2023_EN.xlsx_fixed_2496813": ("annual", 2023),
+                 # names GASTAT may use for the next files
+                 "Foreign_Direct_Investment_Q3_2026.xlsx": ("quarterly", 2026, 3),
+                 "Foreign-Direct-Investment-Q1-2027.xlsx": ("quarterly", 2027, 1),
+                 "Foreign Direct Investment 2026 Q3 AR-EN.xlsx": ("quarterly", 2026, 3),
+                 "Foreign Direct Investment, Third Quarter of 2026.xlsx": ("quarterly", 2026, 3),
+                 "FDI Q4 2026.xlsx": ("quarterly", 2026, 4),
+                 "Annual FDI 2026.xlsx": ("annual", 2026),
+                 "Foreign Direct Investment, Q3 of 2026-EN.pdf": None,
                  "CCI-Nov 2026-AR-EN (1).xlsx": None}
         for name, expected in cases.items():
             with self.subTest(name):
@@ -418,7 +335,8 @@ class FdiWorkbooks(unittest.TestCase):
             "Outflows row not found": dict(quarterly=fdi_quarter_rows({
                 "Inflows": [1.0, 2.0, 3.0], "Net flows": [1.0, 2.0, 3.0]})),
             "No FDI quarterly workbook": dict(page=[d for d in self.PAGE if "Q" not in d[0] and "Quarter" not in d[0]]),
-            "No FDI annual workbook": dict(page=[d for d in self.PAGE if "nnual" not in d[0] and "2023" not in d[0]]),
+            "No FDI annual workbook": dict(page=[d for d in self.PAGE if "nnual" not in d[0] and "2023" not in d[0]],
+                                           files={"u-q3-2025": quarterly_book(fdi_quarter_rows())}),  # opened: no period
         }
         for message, kwargs in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ek.SourceError, re.escape(message)):

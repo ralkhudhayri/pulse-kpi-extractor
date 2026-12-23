@@ -100,17 +100,17 @@ GS_DB = GASTAT_DB + "/main/home/build-report?reportData={}&fetchSavedSlice=true"
 GS_TAB = GASTAT + "/{}/statistics-tabs?tab=436312&category={}"
 
 CATALOG: list[Kpi] = [
-    Kpi("K-001", "Foreign Direct Investment (FDI) [Actual]", "GASTAT", GS_DB.format(9514900),
-        "JSON API (GASTAT database) + Excel (GASTAT FDI publications)",
-        "API: flexmonster select on DSD_FDI_Q_BIIT_V_MV; yearly by sector and by country on DSD_FDI_Y_ISIC_BIIT_V_MV "
-        "and DSD_FDI_Y_COUNTRY_BIIT_V_MV. Excel: newest quarterly and annual FDI workbooks (GASTAT category 123583) "
-        "for the periods the database does not have", "Quarterly; yearly by sector and country",
+    Kpi("K-001", "Foreign Direct Investment (FDI) [Actual]", "GASTAT", GS_TAB.format("en", 123583),
+        "Excel (GASTAT FDI publications)",
+        "Newest quarterly FDI workbook: Inflows, Outflows and Net flows by quarter. Newest annual FDI workbook: the "
+        "tables 'FDI Inflow / Outflow / Net inflow by Main Economic Activities' and '... by Countries'. A file's "
+        "period comes from its name, or from its contents when the name gives none", "Quarterly; yearly by sector and country",
         "automated",
-        "Approved report 9514900 is 'Quarterly Outflow'. Per decision, Inflow, Outflow and Net inflow are all extracted. "
-        "Yearly totals and by sector and by country come from the database's yearly FDI reports (9514898 to 9514905). "
-        "Net inflow by country = inflow minus outflow: the database has 0 for most countries before 2024. GASTAT's FDI "
-        "workbooks add the periods the database does not have (quarters from 2023 to the newest, the newest year by "
-        "sector and by country); for a period both have, the database's value is kept."),
+        "Source changed on 2026-12-23 by owner decision from the GASTAT database (report 9514900, 'Quarterly "
+        "Outflow') to GASTAT's FDI publications. Inflow, Outflow and Net inflow are all extracted. The newest files "
+        "are read every run and revise the periods they show; periods a newer file drops stay stored. Sectors and "
+        "countries keep the names their series had (17 countries are spelled differently in the files); GASTAT's "
+        "files count Public administration under Other service activities."),
     Kpi("K-001-B", "Foreign Direct Investment (FDI) [Forecasting]", "MISA (E-Views)", "OneDrive (internal)",
         "Internal Excel", "Manual upload", "Quarterly", "manual"),
     Kpi("K-002", "Gross Fixed Capital Formation (GFCF) [Actual]", "GASTAT",
@@ -737,7 +737,7 @@ def pdf_text_pages(content: bytes, max_pages: int | None = None) -> list[str]:
 
 
 # --------------------------------------------------------------------------------------
-# GASTAT database (flexmonster) - K-001 (quarterly; yearly by sector and country), K-005, K-007, K-012
+# GASTAT database (flexmonster) - K-005, K-007, K-012
 # --------------------------------------------------------------------------------------
 def gastat_report_index(report_id: int, fallback: str) -> str:
     """Resolve the data source (index) behind a saved GASTAT database report."""
@@ -790,108 +790,6 @@ def gastat_monthly(aggs: list[dict], row_field: str | None = None, keep: Callabl
     if not totals:
         raise SourceError("GASTAT response had no monthly observations")
     return totals
-
-
-def job_gastat_fdi():
-    url = GS_DB.format(9514900)
-    index = gastat_report_index(9514900, "DSD_FDI_Q_BIIT_V_MV")
-    aggs = gastat_select(index, {"rows": [{"uniqueName": "CL_INDICATORS_BIIT_EN"}],
-                                 "cols": [{"uniqueName": "PERIOD"}, {"uniqueName": "CL_QUARTER_GEN_EN"}]})
-    names = {"INFLOW": "Inflow", "OUTFLOW": "Outflow", "NETINFLOW": "Net inflow"}
-    out = []
-    for item in aggs:
-        keys = item.get("keys") or {}
-        indicator, year, quarter_label = keys.get("CL_INDICATORS_BIIT_EN"), keys.get("PERIOD"), keys.get("CL_QUARTER_GEN_EN")
-        if not (indicator and year and quarter_label):
-            continue
-        series = names.get(str(indicator).strip().upper())
-        quarter = QUARTER_WORDS.get(str(quarter_label).strip().split()[0].casefold())
-        if series is None:
-            continue
-        if quarter is None:
-            raise SourceError(f"Unknown quarter label {quarter_label!r}")
-        value = _agg_sum(item)
-        out.append(obs_quarter("K-001", series, int(year), quarter, float(value) / 1e6, SAR_MN, url,
-                               note=f"GASTAT {index}; source unit SAR, converted to SAR million."))
-    found = {o.series for o in out}
-    if found != set(names.values()):
-        raise SourceError(f"FDI series missing: expected {sorted(names.values())}, got {sorted(found)}")
-    return {"K-001": out}, {"index": index}
-
-
-FDI_YEARLY_REPORTS = {  # flow: (indicator, report by sector, report by country)
-    "Inflow": ("INFLOW_Y", 9514898, 9514899),
-    "Outflow": ("OUTFLOW_Y", 9514901, 9514902),
-    "Net inflow": ("NETINFLOW_Y", 9514904, 9514905),
-}
-FDI_NAME_REPAIRS = {"C?te d'Ivoire": "C\u00f4te d'Ivoire"}  # the database lost the accent
-
-
-def fdi_yearly(index: str, dim: str) -> dict[str, dict[str, dict[int, float]]]:
-    """Flow -> member name -> year -> SAR million, from a yearly FDI dataset (member 'TOT' is named 'Total')."""
-    aggs = gastat_select(index, {"rows": [{"uniqueName": "CL_INDICATORS_BIIT_EN"}, {"uniqueName": dim},
-                                          {"uniqueName": dim + "_EN"}], "cols": [{"uniqueName": "PERIOD"}]})
-    flows = {indicator: flow for flow, (indicator, *_) in FDI_YEARLY_REPORTS.items()}
-    out: dict[str, dict[str, dict[int, float]]] = {}
-    codes: dict[str, str] = {}
-    for item in aggs:
-        keys = item.get("keys") or {}
-        flow = flows.get(str(keys.get("CL_INDICATORS_BIIT_EN")).strip().upper())
-        code, name, year = keys.get(dim), keys.get(dim + "_EN"), keys.get("PERIOD")
-        if flow is None or code is None or name is None or year is None:
-            continue  # stock, and sub-totals without a member or year
-        name = "Total" if str(code) == "TOT" else " ".join(str(name).split())
-        name = FDI_NAME_REPAIRS.get(name, name)
-        if codes.setdefault(name, str(code)) != str(code):
-            raise SourceError(f"GASTAT {index}: two members named {name!r}")
-        value = _agg_sum(item)
-        if value is None:
-            raise SourceError(f"GASTAT {index}: observation without a value: {keys}")
-        out.setdefault(flow, {}).setdefault(name, {})[int(year)] = float(value) / 1e6
-    return out
-
-
-def _fdi_adds_up(table: dict[str, dict[int, float]], label: str) -> None:
-    total = table.get("Total")
-    if not total:
-        raise SourceError(f"FDI {label}: no total")
-    for year, value in total.items():
-        parts = sum(years.get(year, 0.0) for name, years in table.items() if name != "Total")
-        if abs(parts - value) > 0.01 * abs(value) + 1:  # SAR million
-            raise SourceError(f"{label} does not add up to the total for {year}")
-
-
-def job_gastat_fdi_breakdown():
-    """Yearly FDI flows: totals and by sector as published; by country, net inflow = inflow minus outflow, because
-    the database's net inflow by country is 0 for most countries before 2024 (GASTAT's own tables have the values)."""
-    sector_index = gastat_report_index(9514898, "DSD_FDI_Y_ISIC_BIIT_V_MV")
-    country_index = gastat_report_index(9514899, "DSD_FDI_Y_COUNTRY_BIIT_V_MV")
-    sectors = fdi_yearly(sector_index, "CL_ISIC_FT")
-    countries = fdi_yearly(country_index, "CL_COUNTRY_ENR")
-    for table, what, flows in ((sectors, "sector", ("Inflow", "Outflow", "Net inflow")),
-                               (countries, "country", ("Inflow", "Outflow"))):
-        for flow in flows:
-            if flow not in table:
-                raise SourceError(f"{flow} by {what} missing in the GASTAT database")
-            _fdi_adds_up(table[flow], f"{flow} by {what}")
-    countries["Net inflow"] = {name: {y: v - countries["Outflow"][name][y] for y, v in years.items()
-                                      if y in countries["Outflow"].get(name, {})}
-                               for name, years in countries["Inflow"].items()}
-    out = []
-    for flow, (_, by_sector, by_country) in FDI_YEARLY_REPORTS.items():
-        note = "GASTAT database {}; SAR converted to SAR million."
-        for name, years in sectors[flow].items():
-            series = f"{flow} (yearly)" if name == "Total" else f"{flow} by sector: {name}"
-            out += [obs_year("K-001", series, y, v, SAR_MN, GS_DB.format(by_sector), note=note.format(sector_index))
-                    for y, v in sorted(years.items())]
-        country_note = (f"Calculated: inflow minus outflow (GASTAT database {country_index}, reports "
-                        f"{FDI_YEARLY_REPORTS['Inflow'][2]} and {FDI_YEARLY_REPORTS['Outflow'][2]}); SAR converted to "
-                        "SAR million." if flow == "Net inflow" else note.format(country_index))
-        for name, years in countries[flow].items():
-            if name != "Total":
-                out += [obs_year("K-001", f"{flow} by country: {name}", y, v, SAR_MN, GS_DB.format(by_country),
-                                 note=country_note) for y, v in sorted(years.items())]
-    return {"K-001": out}, {"sector_index": sector_index, "country_index": country_index}
 
 
 def job_gastat_imports_total():
@@ -1472,7 +1370,7 @@ def job_gastat_national_accounts():
 
 
 FDI_CATEGORY = 123583
-ISIC_SECTIONS = {  # the database's sector names (K-001's series) by ISIC letter; the workbooks word some differently
+ISIC_SECTIONS = {  # K-001's sector names by ISIC letter (kept from its first source; the workbooks word some differently)
     "A": "Agriculture, forestry and fishing", "B": "Mining and quarrying", "C": "Manufacturing",
     "D": "Electricity, gas, steam and air conditioning supply",
     "E": "Water supply sewerage, waste management and remediation activities", "F": "Construction",
@@ -1483,9 +1381,8 @@ ISIC_SECTIONS = {  # the database's sector names (K-001's series) by ISIC letter
     "O": "Public administration and defence compulsory social security", "P": "Education",
     "Q": "Human health and social work activities", "R": "Arts, entertainment and recreation",
     "S": "Other service activities"}
-FDI_COUNTRY_NAMES = {  # workbook name -> the database's name (K-001's series); pairs checked on their 2016-2024 values
+FDI_COUNTRY_NAMES = {  # workbook name -> the name K-001's series have had since its first source (checked on values)
     "(N/A)": "Not Defined", "British Virgin Islands": "Virgin Islands (British)",
-    "Congo, Republic of": "Congo (the Democratic Republic of )",  # same figures; GASTAT's two labels disagree
     "Czech Republic": "Czechia", "Korea, Republic of": "Korea (the Republic of)",
     "North Macedonia, Republic of": "Macedonia (the former Yugoslav Republic of)", "Palestine": "Palestine, State of",
     "Serbia, Republic of": "Serbia", "Slovak Republic": "Slovakia", "Tanzania": "Tanzania, United Republic of",
@@ -1494,20 +1391,37 @@ FDI_COUNTRY_NAMES = {  # workbook name -> the database's name (K-001's series); 
     "United States": "United States of America", "Venezuela (Bolivarian Rep. of)": "Venezuela (Bolivarian Republic of)",
     "Vietnam": "VietNam", "Yemen, Republic of": "Yemen"}
 FDI_FLOW_ROWS = {"Inflows": "Inflow", "Outflows": "Outflow", "Net flows": "Net inflow"}
+FDI_WORKBOOK = re.compile(r"\bforeign\s+direct\s+investment\b|\bFDI\b", re.I)
+QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
 FDI_TABLE_TITLE = re.compile(r"\bFDI\s+(Net\s+inflow|Inflow|Outflow)\s+by\s+(Main\s+Economic\s+Activities|Countries)",
                              re.I)
 
 
-def fdi_file_period(name: str):
-    """('quarterly', year, quarter) or ('annual', year) from the name of a GASTAT FDI workbook, else None."""
-    if ".xlsx" not in name.lower() or not re.search(r"foreign[\s_]+direct[\s_]+investment", name, re.I):
+def fdi_workbook_name(name: str) -> str | None:
+    """The name of a GASTAT FDI workbook without its extension, with '_', '-', ',' and brackets as spaces; else None."""
+    if ".xlsx" not in name.lower():
         return None
-    base = re.sub(r"\.xlsx.*", "", name, flags=re.I)
-    m = re.search(r"(?:\bQ|quarter)[\s_,-]*([1-4])(?:[\s_,-]+of)?[\s_,-]+(20\d\d)(?!\d)", base, re.I)
+    base = " ".join(re.sub(r"[_\-,()]", " ", re.sub(r"\.xlsx.*", "", name, flags=re.I)).split())
+    return base if FDI_WORKBOOK.search(base) else None
+
+
+def fdi_file_period(name: str):
+    """('quarterly', year, quarter) or ('annual', year) from the name of a GASTAT FDI workbook, else None: not an FDI
+    workbook, or a name without its period ('Quarterly foreign direct investment 2025')."""
+    base = fdi_workbook_name(name)
+    if base is None:
+        return None
+    m = re.search(r"\b(?:Q|quarter)\s*([1-4])(?:\s+of)?\s+(20\d\d)\b", base, re.I)  # Q2 of 2026, Quarter 1 2026
     if m:
         return "quarterly", int(m.group(2)), int(m.group(1))
-    years = re.findall(r"(?<!\d)(20\d\d)(?!\d)", base)
-    if years and not re.search(r"quarter|\bQ[1-4]", base, re.I):
+    m = re.search(r"\b(first|second|third|fourth|1st|2nd|3rd|4th)\s+quarter(?:\s+of)?\s+(20\d\d)\b", base, re.I)
+    if m:
+        return "quarterly", int(m.group(2)), QUARTER_WORDS[m.group(1).lower()]
+    m = re.search(r"\b(20\d\d)\s+(?:Q|quarter)\s*([1-4])\b", base, re.I)  # 2026 Q3
+    if m:
+        return "quarterly", int(m.group(1)), int(m.group(2))
+    years = re.findall(r"\b(20\d\d)\b", base)
+    if years and not re.search(r"quarter|\bQ[1-4]\b", base, re.I):
         return "annual", int(years[-1])
     return None
 
@@ -1547,6 +1461,16 @@ def parse_fdi_quarters(rows: list[list], url: str, name: str) -> list[Obs]:
         out += [obs_quarter("K-001", series, year, quarter, value, SAR_MN, url, status, f"GASTAT {name}")
                 for series, value in values.items()]
     return out
+
+
+def _fdi_adds_up(table: dict[str, dict[int, float]], label: str) -> None:
+    total = table.get("Total")
+    if not total:
+        raise SourceError(f"FDI {label}: no total")
+    for year, value in total.items():
+        parts = sum(years.get(year, 0.0) for name, years in table.items() if name != "Total")
+        if abs(parts - value) > 0.01 * abs(value) + 1:  # SAR million
+            raise SourceError(f"{label} does not add up to the total for {year}")
 
 
 def _fdi_year_table(rows: list[list], label: str, name: str, sectors: bool) -> dict[str, dict[int, float]]:
@@ -1617,39 +1541,67 @@ def parse_fdi_annual(workbook, url: str, name: str) -> list[Obs]:
     return out
 
 
-def job_gastat_fdi_workbooks():
-    """GASTAT's FDI publications (Excel): quarters from the newest quarterly workbook, and yearly totals, by sector and
-    by country from the newest annual one. The GASTAT database stays K-001's source for every period it has (its jobs
-    run later and win a period both give); the workbooks add the periods it does not have yet."""
-    _, docs, _ = gastat_documents(FDI_CATEGORY, "en")
-    files: dict[str, list] = {"quarterly": [], "annual": []}
-    for doc_name, url, *_ in docs:
-        period = fdi_file_period(doc_name)
-        if period:
-            files[period[0]].append((period[1:], doc_name, url))
-    for kind in files:
-        if not files[kind]:
-            raise SourceError(f"No FDI {kind} workbook on GASTAT category {FDI_CATEGORY}")
-    _, q_name, q_url = max(files["quarterly"])
-    _, a_name, a_url = max(files["annual"])
-    wb = load_xlsx(fetch(q_url).content)
+def read_fdi_workbook(content: bytes, url: str, name: str, kind: str | None = None) -> tuple[str, list[Obs]]:
+    """(kind, observations) of a GASTAT FDI workbook. Without a kind, the tables decide: the annual workbook has the
+    'FDI ... by Countries' tables (and a quarterly sheet too); the quarterly one has only its quarters."""
+    wb = load_xlsx(content)
     try:
+        if kind is None:
+            kind = "annual" if any(FDI_TABLE_TITLE.search(c) for sheet in wb.sheetnames
+                                   for r in sheet_rows(wb, sheet)[:8] for c in _fdi_cells(r)) else "quarterly"
+        if kind == "annual":
+            return kind, parse_fdi_annual(wb, url, name)
         sheet = next((s for s in wb.sheetnames
                       if any(re.search(r"\bQ[1-4]\b", c) for r in sheet_rows(wb, s)[:20] for c in _fdi_cells(r))), None)
         if not sheet:
-            raise SourceError(f"{q_name}: no sheet with quarters ({wb.sheetnames})")
-        quarters = parse_fdi_quarters(sheet_rows(wb, sheet), q_url, q_name)
+            raise SourceError(f"{name}: no sheet with quarters ({wb.sheetnames})")
+        return kind, parse_fdi_quarters(sheet_rows(wb, sheet), url, name)
     finally:
         wb.close()
-    wb = load_xlsx(fetch(a_url).content)
-    try:
-        years = parse_fdi_annual(wb, a_url, a_name)
-    finally:
-        wb.close()
-    from_database = {o.key() for o in stored_observations("K-001") if o.source_url.startswith(GASTAT_DB)}
-    out = [o for o in quarters + years if o.key() not in from_database]
-    return {"K-001": out}, {"quarterly_file": q_name, "annual_file": a_name,
-                            "left_to_database": len(quarters) + len(years) - len(out)}
+
+
+def job_gastat_fdi_workbooks():
+    """K-001 from GASTAT's FDI publications (Excel): quarters from the newest quarterly workbook, and yearly totals,
+    by sector and by country from the newest annual one, whichever GASTAT has published by now. A file's period comes
+    from its name. GASTAT lists the newest files first, so an FDI workbook whose name gives no period is opened when
+    it is listed above the newest named ones, and its contents give its kind and newest period. Two files with the
+    same period: the one listed first (re-uploaded) wins. Periods a newer file no longer shows stay stored."""
+    _, docs, _ = gastat_documents(FDI_CATEGORY, "en")
+    files: dict[str, list] = {"quarterly": [], "annual": []}  # (newest period's end, -place, name, url, observations)
+    unnamed = []
+    for place, (doc_name, url, *_) in enumerate(docs):
+        if fdi_workbook_name(doc_name) is None:
+            continue
+        period = fdi_file_period(doc_name)
+        if period is None:
+            unnamed.append((place, doc_name, url))
+            continue
+        kind, year, *quarter = period
+        end = date(year, 12, 31) if kind == "annual" else _month_end(year, 3 * quarter[0])
+        files[kind].append((end.isoformat(), -place, doc_name, url, None))
+    newest_places = [-max(found)[1] for found in files.values() if found]
+    last = max(newest_places) if len(newest_places) == len(files) else len(docs)
+    errors = []
+    for place, doc_name, url in unnamed:
+        if place < last:
+            try:
+                kind, observations = read_fdi_workbook(fetch(url).content, url, doc_name)
+            except SourceError as error:
+                errors.append(f"{doc_name} (no period in its name) could not be read: {error}")
+                continue
+            files[kind].append((max(o.period_end for o in observations), -place, doc_name, url, observations))
+    out, meta = [], {}
+    for kind, found in files.items():
+        if not found:
+            raise SourceError(f"No FDI {kind} workbook on GASTAT category {FDI_CATEGORY}")
+        _, _, doc_name, url, observations = max(found, key=lambda f: f[:2])
+        if observations is None:
+            observations = read_fdi_workbook(fetch(url).content, url, doc_name, kind)[1]
+        out += observations
+        meta[f"{kind}_file"] = doc_name
+    if errors:
+        meta["errors"] = errors
+    return {"K-001": out}, meta
 
 
 # --------------------------------------------------------------------------------------
@@ -2341,9 +2293,7 @@ class Job:
 
 
 JOBS: list[Job] = [
-    Job("GASTAT - FDI workbooks", ("K-001",), job_gastat_fdi_workbooks),  # before the database: it wins a period
-    Job("GASTAT DB - FDI", ("K-001",), job_gastat_fdi),
-    Job("GASTAT DB - FDI by sector and country", ("K-001",), job_gastat_fdi_breakdown),
+    Job("GASTAT - FDI workbooks", ("K-001",), job_gastat_fdi_workbooks),
     Job("GASTAT DB - total imports", ("K-005",), job_gastat_imports_total),
     Job("GASTAT DB - capital goods imports", ("K-007",), job_gastat_imports_gfcf),
     Job("GASTAT DB - exports", ("K-012",), job_gastat_exports),

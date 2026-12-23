@@ -14,14 +14,12 @@
    "kpi_id": "K-001",
    "kpi_name": "Foreign Direct Investment (FDI) [Actual]",
    "catalog_status": "automated",
-   "data_format": "JSON API (GASTAT database) + Excel (GASTAT FDI publications)",
+   "data_format": "Excel (GASTAT FDI publications)",
    "status": "ok",
    "jobs": [
-    "GASTAT - FDI workbooks",
-    "GASTAT DB - FDI",
-    "GASTAT DB - FDI by sector and country"
+    "GASTAT - FDI workbooks"
    ],
-   "observations": 5679,
+   "observations": 5652,
    "series": [
     "Inflow",
     "Inflow (yearly)",
@@ -61,7 +59,7 @@
     "Inflow by country: China",
     "Inflow by country: China, Hong Kong SAR",
     "Inflow by country: Colombia",
-    "Inflow by country: Congo (the Democratic Republic of )",
+    "Inflow by country: Congo, Republic of",
     "Inflow by country: Costa Rica",
     "Inflow by country: Croatia",
     "Inflow by country: Cuba",
@@ -207,7 +205,6 @@
     "Inflow by sector: Mining and quarrying",
     "Inflow by sector: Other service activities",
     "Inflow by sector: Professional, scientific and technical activities",
-    "Inflow by sector: Public administration and defence compulsory social security",
     "Inflow by sector: Real estate activities",
     "Inflow by sector: Transportation and storage",
     "Inflow by sector: Water supply sewerage, waste management and remediation activities",
@@ -250,7 +247,7 @@
     "Net inflow by country: China",
     "Net inflow by country: China, Hong Kong SAR",
     "Net inflow by country: Colombia",
-    "Net inflow by country: Congo (the Democratic Republic of )",
+    "Net inflow by country: Congo, Republic of",
     "Net inflow by country: Costa Rica",
     "Net inflow by country: Croatia",
     "Net inflow by country: Cuba",
@@ -396,7 +393,6 @@
     "Net inflow by sector: Mining and quarrying",
     "Net inflow by sector: Other service activities",
     "Net inflow by sector: Professional, scientific and technical activities",
-    "Net inflow by sector: Public administration and defence compulsory social security",
     "Net inflow by sector: Real estate activities",
     "Net inflow by sector: Transportation and storage",
     "Net inflow by sector: Water supply sewerage, waste management and remediation activities",
@@ -439,7 +435,7 @@
     "Outflow by country: China",
     "Outflow by country: China, Hong Kong SAR",
     "Outflow by country: Colombia",
-    "Outflow by country: Congo (the Democratic Republic of )",
+    "Outflow by country: Congo, Republic of",
     "Outflow by country: Costa Rica",
     "Outflow by country: Croatia",
     "Outflow by country: Cuba",
@@ -585,7 +581,6 @@
     "Outflow by sector: Mining and quarrying",
     "Outflow by sector: Other service activities",
     "Outflow by sector: Professional, scientific and technical activities",
-    "Outflow by sector: Public administration and defence compulsory social security",
     "Outflow by sector: Real estate activities",
     "Outflow by sector: Transportation and storage",
     "Outflow by sector: Water supply sewerage, waste management and remediation activities",
@@ -594,13 +589,9 @@
    "latest_period": "2026-04-01",
    "meta": {
     "quarterly_file": "Foreign Direct Investment, Q2 of 2026.xlsx",
-    "annual_file": "Annual foreign direct investment 2025 AR-EN (1).xlsx",
-    "left_to_database": 4980,
-    "index": "DSD_FDI_Q_BIIT_V_MV",
-    "sector_index": "DSD_FDI_Y_ISIC_BIIT_V_MV",
-    "country_index": "DSD_FDI_Y_COUNTRY_BIIT_V_MV"
+    "annual_file": "Annual foreign direct investment 2025 AR-EN (1).xlsx"
    },
-   "stored_observations": 5679
+   "stored_observations": 5652
   },
   {
    "kpi_id": "K-001-B",
