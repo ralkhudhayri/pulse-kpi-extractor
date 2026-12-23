@@ -38,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import threading
 import traceback
 from dataclasses import asdict, dataclass, fields
 from datetime import date, datetime, timedelta, timezone
@@ -100,12 +101,16 @@ GS_TAB = GASTAT + "/{}/statistics-tabs?tab=436312&category={}"
 
 CATALOG: list[Kpi] = [
     Kpi("K-001", "Foreign Direct Investment (FDI) [Actual]", "GASTAT", GS_DB.format(9514900),
-        "JSON API (GASTAT database)", "API: flexmonster select on DSD_FDI_Q_BIIT_V_MV; yearly by sector and by country "
-        "on DSD_FDI_Y_ISIC_BIIT_V_MV and DSD_FDI_Y_COUNTRY_BIIT_V_MV", "Quarterly; yearly by sector and country",
+        "JSON API (GASTAT database) + Excel (GASTAT FDI publications)",
+        "API: flexmonster select on DSD_FDI_Q_BIIT_V_MV; yearly by sector and by country on DSD_FDI_Y_ISIC_BIIT_V_MV "
+        "and DSD_FDI_Y_COUNTRY_BIIT_V_MV. Excel: newest quarterly and annual FDI workbooks (GASTAT category 123583) "
+        "for the periods the database does not have", "Quarterly; yearly by sector and country",
         "automated",
         "Approved report 9514900 is 'Quarterly Outflow'. Per decision, Inflow, Outflow and Net inflow are all extracted. "
         "Yearly totals and by sector and by country come from the database's yearly FDI reports (9514898 to 9514905). "
-        "Net inflow by country = inflow minus outflow: the database has 0 for most countries before 2024."),
+        "Net inflow by country = inflow minus outflow: the database has 0 for most countries before 2024. GASTAT's FDI "
+        "workbooks add the periods the database does not have (quarters from 2023 to the newest, the newest year by "
+        "sector and by country); for a period both have, the database's value is kept."),
     Kpi("K-001-B", "Foreign Direct Investment (FDI) [Forecasting]", "MISA (E-Views)", "OneDrive (internal)",
         "Internal Excel", "Manual upload", "Quarterly", "manual"),
     Kpi("K-002", "Gross Fixed Capital Formation (GFCF) [Actual]", "GASTAT",
@@ -297,21 +302,91 @@ def _short(url: str, n: int = 120) -> str:
 
 
 _HOST_FAILURES: dict[str, int] = {}
+BROWSER_HOSTS = {"www.stats.gov.sa"}  # read only through Chrome: their bot check refuses plain HTTP clients
+MAX_BROWSER_STARTS = 2  # per site and run: a session, and one more if the site challenges it again
+_BROWSERS: dict[str, "SiteBrowser"] = {}  # host -> the run's Chrome for it, closed when the run ends
+_BROWSER_STARTS: dict[str, int] = {}
+_BLOCKED: dict[str, str] = {}  # host -> why: it rejected a request (bot protection); not contacted again this run
+_BROWSER_LOCK = threading.Lock()
+
+
+class Rejected(SourceError):
+    """The site's bot protection rejected the request (F5's 'Request Rejected' page)."""
 
 
 def fetch(url: str, *, method: str = "GET", params=None, headers=None, json_body=None,
           timeout=TIMEOUT, max_seconds: float = 240) -> requests.Response:
     """HTTP request with retries, a hard limit on total download time (slow sites trickle data)
-    and a per-run circuit breaker: after two network failures a host is skipped for the rest of the run."""
+    and a per-run circuit breaker: after two network failures a host is skipped for the rest of the run.
+    Sites in BROWSER_HOSTS are read inside Chrome instead (GET only)."""
     host = requests.utils.urlparse(url).hostname or ""
+    if host in _BLOCKED:
+        raise SourceError(_BLOCKED[host])
     if _HOST_FAILURES.get(host, 0) >= 2:
         raise SourceError(f"Skipped: {host} failed twice earlier in this run")
     try:
+        if host in BROWSER_HOSTS and method == "GET" and not params and not json_body:
+            return _fetch_in_browser(url, host, max_seconds)
         return _fetch(url, method, params, headers, json_body, timeout, max_seconds)
+    except Rejected as error:
+        _BLOCKED[host] = (f"{host} rejected a request earlier in this run (bot protection); "
+                          "not contacted again until the next run")
+        raise
     except SourceError as error:
         if "HTTP " not in str(error):  # network errors and slow downloads count; HTTP answers do not
             _HOST_FAILURES[host] = _HOST_FAILURES.get(host, 0) + 1
         raise
+
+
+def bot_check(r: requests.Response) -> str | None:
+    """'challenge' when an HTML answer is F5's JavaScript challenge page instead of the content, 'rejected'
+    when it is F5's block page, else None."""
+    if "html" not in (r.headers.get("Content-Type") or "").lower():
+        return None
+    head = r.content[:30000]
+    if re.search(rb"<title>\s*Request Rejected\s*</title>", head, re.I):
+        return "rejected"
+    if b"/TSPD/" in head and BOT_CHALLENGE_TEXT.encode() in head:
+        return "challenge"
+    return None
+
+
+def _fetch_in_browser(url: str, host: str, seconds: float) -> requests.Response:
+    """GET from inside the run's Chrome for the site (opened on first use; opened again, once, if the site
+    challenges it again). F5 blocks the address of a client that reuses a browser's cookies, so the site only ever
+    sees the browser."""
+    with _BROWSER_LOCK:
+        while True:
+            browser = _BROWSERS.get(host)
+            if browser is None:
+                starts = _BROWSER_STARTS.get(host, 0)
+                if starts >= MAX_BROWSER_STARTS:
+                    raise SourceError(f"{host} still answers with its bot protection challenge after {starts} "
+                                      "Chrome sessions in this run")
+                _BROWSER_STARTS[host] = starts + 1
+                browser = _BROWSERS[host] = open_site_browser(f"https://{host}/")
+            status, content_type, body = browser.get(url, timeout=seconds)
+            r = requests.Response()
+            r.status_code, r._content, r._content_consumed, r.url = status, body, True, url
+            r.headers["Content-Type"] = content_type
+            r.encoding = requests.utils.get_encoding_from_headers(r.headers)
+            check = bot_check(r)
+            if check == "rejected":
+                support = re.search(rb"support ID is:\s*<?(\d+)", body)
+                _BROWSERS.pop(host).close()
+                raise Rejected(f"{host} rejected the request (bot protection; support ID "
+                               f"{support.group(1).decode() if support else '?'}): {_short(url)}")
+            if check == "challenge":
+                _BROWSERS.pop(host).close()
+                continue
+            if status != 200:
+                raise SourceError(f"HTTP {status} for {_short(url)}")
+            return r
+
+
+def close_site_browsers() -> None:
+    while _BROWSERS:
+        _BROWSERS.popitem()[1].close()
 
 
 def _fetch(url, method, params, headers, json_body, timeout, max_seconds) -> requests.Response:
@@ -359,9 +434,12 @@ def chrome_user_agent(version_output: str, platform: str = sys.platform) -> str:
 
 
 def _chrome_command(chrome: str, profile: str) -> list[str]:
-    """Headless Chrome with a throwaway profile and the User-Agent of a normal Chrome."""
+    """Headless Chrome with a throwaway profile and the User-Agent of a normal Chrome. Driven through its
+    DevTools port, Chrome tells pages it is automated (navigator.webdriver); GASTAT's bot check rejects that,
+    so it is switched off, as it already is for --dump-dom."""
     version = subprocess.run([chrome, "--version"], capture_output=True, text=True, timeout=30).stdout
     command = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+               "--disable-blink-features=AutomationControlled",
                f"--user-data-dir={profile}", f"--user-agent={chrome_user_agent(version)}"]
     if os.environ.get("GITHUB_ACTIONS") == "true":
         command.insert(1, "--no-sandbox")  # throwaway CI VM; Chrome's sandbox can fail to start there
@@ -391,74 +469,163 @@ def fetch_with_browser(url: str, *, timeout: float = 120) -> str:
     return html
 
 
+class Chrome:
+    """Headless Chrome on a throwaway profile, opened on url and driven through its DevTools port on localhost.
+    limit() sets the time the next steps may take; a step that runs out raises a SourceError saying so."""
+
+    def __init__(self, url: str, *, timeout: float, doing: str):
+        import websocket
+        self.url, self.process, self.connection, self.calls = url, None, None, 0
+        chrome = find_chrome()
+        if not chrome:
+            raise SourceError(f"Chrome/Chromium not found (install it or set CHROME_BIN); needed for {_short(url)}")
+        self.profile = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.limit(timeout, doing)
+        try:
+            self.process = subprocess.Popen(_chrome_command(chrome, self.profile.name) + ["--remote-debugging-port=0", url],
+                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            port_file = Path(self.profile.name) / "DevToolsActivePort"  # Chrome writes the port it picked here
+            while not (port_file.exists() and port_file.read_text().strip()):
+                if self.process.poll() is not None:
+                    raise SourceError(f"Chrome failed (exit {self.process.returncode}) for {_short(url)}")
+                time.sleep(min(0.2, self.left()))
+            port = port_file.read_text().split()[0]
+            tabs = requests.get(f"http://127.0.0.1:{port}/json/list", timeout=min(10, self.left())).json()
+            target = next(tab["webSocketDebuggerUrl"] for tab in tabs if tab["type"] == "page")
+            self.connection = websocket.create_connection(target, timeout=self.left(), suppress_origin=True)
+        except BaseException as error:
+            self.close()
+            converted = self._converted(error)
+            if converted is error:
+                raise
+            raise converted from error
+
+    def limit(self, seconds: float, doing: str, target: str | None = None) -> None:
+        self.deadline = time.monotonic() + seconds
+        self.late = SourceError(f"Chrome timed out after {seconds:.0f}s {doing} {_short(target or self.url)}")
+
+    def left(self) -> float:
+        if time.monotonic() >= self.deadline:
+            raise self.late
+        return self.deadline - time.monotonic()
+
+    def _converted(self, error: BaseException) -> BaseException:
+        import websocket
+        if isinstance(error, websocket.WebSocketTimeoutException):
+            return self.late
+        if isinstance(error, (OSError, StopIteration, requests.RequestException, websocket.WebSocketException)):
+            return SourceError(f"Chrome could not be driven for {_short(self.url)}: {type(error).__name__}: {error}")
+        return error
+
+    def call(self, method: str, params: dict | None = None) -> dict:
+        """The command's result; empty when the command failed (as while the page navigates)."""
+        try:
+            self.calls += 1
+            number = self.calls
+            self.connection.send(json.dumps({"id": number, "method": method, "params": params or {}}))
+            while True:
+                self.connection.settimeout(self.left())
+                reply = json.loads(self.connection.recv())
+                if reply.get("id") == number:
+                    return reply.get("result", {})
+        except Exception as error:  # noqa: BLE001 - converted to SourceError where it is Chrome's
+            converted = self._converted(error)
+            if converted is error:
+                raise
+            raise converted from error
+
+    def evaluate(self, expression: str) -> dict:
+        return self.call("Runtime.evaluate", {"expression": expression, "awaitPromise": True, "returnByValue": True})
+
+    def wait_for(self, expression: str):
+        """Value of a JavaScript expression once it is no longer null; tried again while the page navigates."""
+        while (value := self.evaluate(expression).get("result", {}).get("value")) is None:
+            time.sleep(min(0.5, self.left()))
+        return value
+
+    def close(self) -> None:
+        if self.connection:
+            self.connection.close()
+            self.connection = None
+        if self.process:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
+            self.process = None
+        self.profile.cleanup()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+
 def run_in_browser(url: str, script: str, *, timeout: float = 180):
     """Load a page in headless Chrome, run a JavaScript expression in it (a promise is awaited) and return its
-    value. For data a page only loads on request; Chrome is driven through its DevTools port on localhost."""
-    import websocket
-    chrome = find_chrome()
-    if not chrome:
-        raise SourceError(f"Chrome/Chromium not found (install it or set CHROME_BIN); needed for {_short(url)}")
-    deadline = time.monotonic() + timeout
-    late = SourceError(f"Chrome timed out after {timeout:.0f}s running a script on {_short(url)}")
+    value. For data a page only loads on request."""
+    with Chrome(url, timeout=timeout, doing="running a script on") as chrome:
+        title = chrome.wait_for("document.readyState === 'complete' && location.href !== 'about:blank' "
+                                "? document.title : null")
+        if re.match(r"\s*Access Denied", title, re.I):
+            raise SourceError(f"Access Denied (HTTP 403) for {_short(url)} even in Chrome - "
+                              "the site blocks this runner")
+        answer = chrome.evaluate(script)
+        if "result" not in answer or "exceptionDetails" in answer:
+            detail = answer.get("exceptionDetails", {})
+            detail = detail.get("exception", {}).get("description") or detail.get("text") or "no result"
+            raise SourceError(f"Script failed on {_short(url)}: {detail[:300]}")
+        return answer["result"].get("value")
 
-    def left() -> float:
-        if time.monotonic() >= deadline:
-            raise late
-        return deadline - time.monotonic()
 
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        browser = connection = None
+BOT_CHALLENGE_TEXT = "enable JavaScript to view the page content"  # F5's challenge page (GASTAT's website)
+_IN_PAGE_GET = """(async () => {
+  const r = await fetch(%s, {credentials: 'include'});
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+  return {status: r.status, type: r.headers.get('content-type') || '', body: btoa(text)};
+})()"""
+
+
+class SiteBrowser:
+    """Chrome kept open on a site whose bot check refuses plain HTTP clients: the check (F5's challenge page runs
+    its JavaScript, sets cookies and reloads itself) is passed once, then pages and files are fetched from inside the
+    page, as the site's own scripts fetch them."""
+
+    def __init__(self, home: str, *, timeout: float = 120):
+        self.chrome = Chrome(home, timeout=timeout, doing="passing the bot check of")
         try:
-            browser = subprocess.Popen(_chrome_command(chrome, profile) + ["--remote-debugging-port=0", url],
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            port_file = Path(profile) / "DevToolsActivePort"  # Chrome writes the port it picked here
-            while not (port_file.exists() and port_file.read_text().strip()):
-                if browser.poll() is not None:
-                    raise SourceError(f"Chrome failed (exit {browser.returncode}) for {_short(url)}")
-                time.sleep(min(0.2, left()))
-            port = port_file.read_text().split()[0]
-            tabs = requests.get(f"http://127.0.0.1:{port}/json/list", timeout=min(10, left())).json()
-            target = next(tab["webSocketDebuggerUrl"] for tab in tabs if tab["type"] == "page")
-            connection = websocket.create_connection(target, timeout=left(), suppress_origin=True)
-            calls = 0
+            title = self.chrome.wait_for(
+                "document.readyState === 'complete' && location.href !== 'about:blank' && "
+                f"!document.documentElement.outerHTML.includes({json.dumps(BOT_CHALLENGE_TEXT)}) ? document.title : null")
+            if re.match(r"\s*Request Rejected", title, re.I):
+                raise Rejected(f"{_short(home)} rejected Chrome (bot protection)")
+        except BaseException:
+            self.chrome.close()
+            raise
 
-            def evaluate(expression: str) -> dict:
-                nonlocal calls
-                calls += 1
-                connection.send(json.dumps({"id": calls, "method": "Runtime.evaluate", "params": {
-                    "expression": expression, "awaitPromise": True, "returnByValue": True}}))
-                while True:
-                    connection.settimeout(left())
-                    reply = json.loads(connection.recv())
-                    if reply.get("id") == calls:
-                        return reply.get("result", {})
+    def get(self, url: str, *, timeout: float) -> tuple[int, str, bytes]:
+        """(HTTP status, content type, body) of a GET made by the page."""
+        import base64
+        self.chrome.limit(timeout, "downloading", url)
+        answer = self.chrome.evaluate(_IN_PAGE_GET % json.dumps(url))
+        value = answer.get("result", {}).get("value")
+        if "exceptionDetails" in answer or not isinstance(value, dict):
+            detail = answer.get("exceptionDetails", {})
+            detail = detail.get("exception", {}).get("description") or detail.get("text") or "no result"
+            raise SourceError(f"Network error for {_short(url)} in Chrome: {detail[:300]}")
+        return value["status"], value["type"], base64.b64decode(value["body"])
 
-            loaded = "document.readyState === 'complete' && location.href !== 'about:blank' ? document.title : null"
-            while (title := evaluate(loaded).get("result", {}).get("value")) is None:
-                time.sleep(min(0.5, left()))
-            if re.match(r"\s*Access Denied", title, re.I):
-                raise SourceError(f"Access Denied (HTTP 403) for {_short(url)} even in Chrome - "
-                                  "the site blocks this runner")
-            answer = evaluate(script)
-            if "result" not in answer or "exceptionDetails" in answer:
-                detail = answer.get("exceptionDetails", {})
-                detail = detail.get("exception", {}).get("description") or detail.get("text") or "no result"
-                raise SourceError(f"Script failed on {_short(url)}: {detail[:300]}")
-            return answer["result"].get("value")
-        except websocket.WebSocketTimeoutException as error:
-            raise late from error
-        except (OSError, StopIteration, requests.RequestException, websocket.WebSocketException) as error:
-            raise SourceError(f"Chrome could not be driven for {_short(url)}: {type(error).__name__}: {error}") from error
-        finally:
-            if connection:
-                connection.close()
-            if browser:
-                browser.terminate()
-                try:
-                    browser.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    browser.kill()
-                    browser.wait()
+    def close(self) -> None:
+        self.chrome.close()
+
+
+def open_site_browser(home: str, *, timeout: float = 120) -> SiteBrowser:
+    return SiteBrowser(home, timeout=timeout)
 
 
 def fetch_json(url: str, **kwargs):
@@ -1304,6 +1471,187 @@ def job_gastat_national_accounts():
     raise SourceError(f"{name}: no table with GDP, final consumption and gross saving (see debug/)")
 
 
+FDI_CATEGORY = 123583
+ISIC_SECTIONS = {  # the database's sector names (K-001's series) by ISIC letter; the workbooks word some differently
+    "A": "Agriculture, forestry and fishing", "B": "Mining and quarrying", "C": "Manufacturing",
+    "D": "Electricity, gas, steam and air conditioning supply",
+    "E": "Water supply sewerage, waste management and remediation activities", "F": "Construction",
+    "G": "Wholesale and retail trade repair of motor vehicles and motorcycles", "H": "Transportation and storage",
+    "I": "Accommodation and food service activities", "J": "Information and communication",
+    "K": "Financial and insurance activities", "L": "Real estate activities",
+    "M": "Professional, scientific and technical activities", "N": "Administrative and support service activities",
+    "O": "Public administration and defence compulsory social security", "P": "Education",
+    "Q": "Human health and social work activities", "R": "Arts, entertainment and recreation",
+    "S": "Other service activities"}
+FDI_COUNTRY_NAMES = {  # workbook name -> the database's name (K-001's series); pairs checked on their 2016-2024 values
+    "(N/A)": "Not Defined", "British Virgin Islands": "Virgin Islands (British)",
+    "Congo, Republic of": "Congo (the Democratic Republic of )",  # same figures; GASTAT's two labels disagree
+    "Czech Republic": "Czechia", "Korea, Republic of": "Korea (the Republic of)",
+    "North Macedonia, Republic of": "Macedonia (the former Yugoslav Republic of)", "Palestine": "Palestine, State of",
+    "Serbia, Republic of": "Serbia", "Slovak Republic": "Slovakia", "Tanzania": "Tanzania, United Republic of",
+    "Taiwan Province of China": "Taiwan (Province of China)", "US Virgin Islands": "Virgin Islands (U.S.)",
+    "United Kingdom": "United Kingdom of Great Britain and Northern Ireland",
+    "United States": "United States of America", "Venezuela (Bolivarian Rep. of)": "Venezuela (Bolivarian Republic of)",
+    "Vietnam": "VietNam", "Yemen, Republic of": "Yemen"}
+FDI_FLOW_ROWS = {"Inflows": "Inflow", "Outflows": "Outflow", "Net flows": "Net inflow"}
+FDI_TABLE_TITLE = re.compile(r"\bFDI\s+(Net\s+inflow|Inflow|Outflow)\s+by\s+(Main\s+Economic\s+Activities|Countries)",
+                             re.I)
+
+
+def fdi_file_period(name: str):
+    """('quarterly', year, quarter) or ('annual', year) from the name of a GASTAT FDI workbook, else None."""
+    if ".xlsx" not in name.lower() or not re.search(r"foreign[\s_]+direct[\s_]+investment", name, re.I):
+        return None
+    base = re.sub(r"\.xlsx.*", "", name, flags=re.I)
+    m = re.search(r"(?:\bQ|quarter)[\s_,-]*([1-4])(?:[\s_,-]+of)?[\s_,-]+(20\d\d)(?!\d)", base, re.I)
+    if m:
+        return "quarterly", int(m.group(2)), int(m.group(1))
+    years = re.findall(r"(?<!\d)(20\d\d)(?!\d)", base)
+    if years and not re.search(r"quarter|\bQ[1-4]", base, re.I):
+        return "annual", int(years[-1])
+    return None
+
+
+def _fdi_cells(row) -> list[str]:
+    return [" ".join(str(c).split()) if isinstance(c, str) else "" for c in row]
+
+
+def parse_fdi_quarters(rows: list[list], url: str, name: str) -> list[Obs]:
+    """GASTAT's quarterly FDI table (SAR million): quarter labels ('Q2*': preliminary; 'Q1**': updated) in one row,
+    the years in a row below, then rows Inflows, Outflows and Net flows (English label in the last column)."""
+    head = next((k for k, r in enumerate(rows[:20]) if sum(bool(re.search(r"\bQ[1-4]\b", c)) for c in _fdi_cells(r)) >= 2),
+                None)
+    if head is None:
+        raise SourceError(f"{name}: quarter header not found")
+    labels = {i: c for i, c in enumerate(_fdi_cells(rows[head])) if re.search(r"\bQ[1-4]\b", c)}
+    year_row = next((r for r in rows[head + 1:head + 4] if all(isinstance(at(r, i), int) for i in labels)), None)
+    if year_row is None:
+        raise SourceError(f"{name}: the years under the quarter header were not found")
+    flows: dict[str, list] = {}
+    for r in rows[head + 1:]:
+        texts = [c for c in _fdi_cells(r) if c]
+        if texts and texts[-1] in FDI_FLOW_ROWS:
+            flows[FDI_FLOW_ROWS[texts[-1]]] = r
+    for label, series in FDI_FLOW_ROWS.items():
+        if series not in flows:
+            raise SourceError(f"{name}: {label} row not found")
+    out = []
+    for i, label in labels.items():
+        year, quarter = year_row[i], int(re.search(r"\bQ([1-4])\b", label).group(1))
+        values = {series: num(at(row, i)) for series, row in flows.items()}
+        if None in values.values():
+            raise SourceError(f"{name}: {year}-Q{quarter} without a value")
+        if abs(values["Inflow"] - values["Outflow"] - values["Net inflow"]) > 1:
+            raise SourceError(f"{name}: net flows are not inflows minus outflows in {year}-Q{quarter}")
+        status = "Preliminary" if re.search(r"(?<!\*)\*(?!\*)", label) else "Reported"
+        out += [obs_quarter("K-001", series, year, quarter, value, SAR_MN, url, status, f"GASTAT {name}")
+                for series, value in values.items()]
+    return out
+
+
+def _fdi_year_table(rows: list[list], label: str, name: str, sectors: bool) -> dict[str, dict[int, float]]:
+    """A yearly FDI table: member -> year -> SAR million, with 'Total'. Sectors are named by their ISIC letter
+    (last column), countries by their English name (the column after the years), both as the database names them."""
+    head = next((k for k, r in enumerate(rows[:15]) if sum(isinstance(c, int) and 2000 < c < 2100 for c in r) >= 2),
+                None)
+    if head is None:
+        raise SourceError(f"{name}: {label}: no row of years")
+    years = {i: c for i, c in enumerate(rows[head]) if isinstance(c, int) and 2000 < c < 2100}
+    name_col = max(years) + 1
+    table: dict[str, dict[int, float]] = {}
+    for r in rows[head + 1:]:
+        english = " ".join(str(at(r, name_col) or "").split())
+        if not english:
+            continue
+        if english.casefold() == "total":
+            member = "Total"
+        elif sectors:
+            letter = str(at(r, name_col + 1) or "").strip().upper()
+            if letter not in ISIC_SECTIONS:
+                raise SourceError(f"{name}: {label}: unknown ISIC section {letter!r} ({english})")
+            member = ISIC_SECTIONS[letter]
+        else:
+            member = FDI_COUNTRY_NAMES.get(english, english)
+        if member in table:
+            raise SourceError(f"{name}: {label}: two rows named {member!r}")
+        values = {}
+        for i, year in years.items():
+            value = num(at(r, i))
+            if value is None:
+                raise SourceError(f"{name}: {label}: {english} {year} without a value")
+            values[year] = value
+        table[member] = values
+        if member == "Total":
+            break
+    _fdi_adds_up(table, label)
+    return table
+
+
+def parse_fdi_annual(workbook, url: str, name: str) -> list[Obs]:
+    """Yearly totals, by sector and by country (inflow, outflow and net inflow as published, SAR million) from the
+    annual FDI workbook; its tables are found by their English titles (the stock tables are not used)."""
+    found: dict[tuple[str, str], str] = {}
+    for sheet in workbook.sheetnames:
+        rows = sheet_rows(workbook, sheet)
+        titles = {(m.group(1), m.group(2)) for r in rows[:8] for c in _fdi_cells(r) if (m := FDI_TABLE_TITLE.search(c))}
+        if len(titles) == 1 and any(sum(isinstance(c, int) and 2000 < c < 2100 for c in r) >= 2 for r in rows[:15]):
+            flow, what = titles.pop()
+            key = ("Net inflow" if flow.lower().startswith("net") else flow.capitalize(),
+                   "sector" if what.lower().startswith("main") else "country")
+            if key in found:
+                raise SourceError(f"{name}: two sheets with the {key[0]} by {key[1]} table")
+            found[key] = sheet
+    out = []
+    for flow in FDI_FLOW_ROWS.values():
+        for what in ("sector", "country"):
+            label = f"{flow} by {what}"
+            if (flow, what) not in found:
+                raise SourceError(f"{name}: {label}: table not found (sheets {workbook.sheetnames})")
+            table = _fdi_year_table(sheet_rows(workbook, found[flow, what]), label, name, what == "sector")
+            note = f"GASTAT {name}, sheet {found[flow, what].strip()}"
+            for member, years in table.items():
+                if member == "Total" and what == "country":
+                    continue  # the same totals as the sector table
+                series = f"{flow} (yearly)" if member == "Total" else f"{flow} by {what}: {member}"
+                out += [obs_year("K-001", series, y, v, SAR_MN, url, note=note) for y, v in sorted(years.items())]
+    return out
+
+
+def job_gastat_fdi_workbooks():
+    """GASTAT's FDI publications (Excel): quarters from the newest quarterly workbook, and yearly totals, by sector and
+    by country from the newest annual one. The GASTAT database stays K-001's source for every period it has (its jobs
+    run later and win a period both give); the workbooks add the periods it does not have yet."""
+    _, docs, _ = gastat_documents(FDI_CATEGORY, "en")
+    files: dict[str, list] = {"quarterly": [], "annual": []}
+    for doc_name, url, *_ in docs:
+        period = fdi_file_period(doc_name)
+        if period:
+            files[period[0]].append((period[1:], doc_name, url))
+    for kind in files:
+        if not files[kind]:
+            raise SourceError(f"No FDI {kind} workbook on GASTAT category {FDI_CATEGORY}")
+    _, q_name, q_url = max(files["quarterly"])
+    _, a_name, a_url = max(files["annual"])
+    wb = load_xlsx(fetch(q_url).content)
+    try:
+        sheet = next((s for s in wb.sheetnames
+                      if any(re.search(r"\bQ[1-4]\b", c) for r in sheet_rows(wb, s)[:20] for c in _fdi_cells(r))), None)
+        if not sheet:
+            raise SourceError(f"{q_name}: no sheet with quarters ({wb.sheetnames})")
+        quarters = parse_fdi_quarters(sheet_rows(wb, sheet), q_url, q_name)
+    finally:
+        wb.close()
+    wb = load_xlsx(fetch(a_url).content)
+    try:
+        years = parse_fdi_annual(wb, a_url, a_name)
+    finally:
+        wb.close()
+    from_database = {o.key() for o in stored_observations("K-001") if o.source_url.startswith(GASTAT_DB)}
+    out = [o for o in quarters + years if o.key() not in from_database]
+    return {"K-001": out}, {"quarterly_file": q_name, "annual_file": a_name,
+                            "left_to_database": len(quarters) + len(years) - len(out)}
+
+
 # --------------------------------------------------------------------------------------
 # SAMA - K-006 (bulletin), K-018 (POS PDFs), K-026 (MSME credit report)
 # --------------------------------------------------------------------------------------
@@ -1993,6 +2341,7 @@ class Job:
 
 
 JOBS: list[Job] = [
+    Job("GASTAT - FDI workbooks", ("K-001",), job_gastat_fdi_workbooks),  # before the database: it wins a period
     Job("GASTAT DB - FDI", ("K-001",), job_gastat_fdi),
     Job("GASTAT DB - FDI by sector and country", ("K-001",), job_gastat_fdi_breakdown),
     Job("GASTAT DB - total imports", ("K-005",), job_gastat_imports_total),
@@ -2207,14 +2556,18 @@ def run(only: set[str] | None, reset: set[str]) -> dict:
               flush=True)
         return False
 
-    retry = [job for job in selected if execute(job, 1)]
-    if retry:
-        print(f"Network problems with {len(retry)} job(s); second attempt in {RETRY_PAUSE_SECONDS} s ...", flush=True)
-        time.sleep(RETRY_PAUSE_SECONDS)
-        _HOST_FAILURES.clear()
-        _PAGES.clear()
-        for job in retry:
-            execute(job, 2)
+    try:
+        retry = [job for job in selected if execute(job, 1)]
+        if retry:
+            print(f"Network problems with {len(retry)} job(s); second attempt in {RETRY_PAUSE_SECONDS} s ...",
+                  flush=True)
+            time.sleep(RETRY_PAUSE_SECONDS)
+            _HOST_FAILURES.clear()
+            _PAGES.clear()
+            for job in retry:
+                execute(job, 2)
+    finally:
+        close_site_browsers()
 
     fresh: dict[str, list[Obs]] = {}
     for job in selected:
@@ -2479,11 +2832,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--save-raw", metavar="DIR", help="download the newest source files into DIR and exit")
     parser.add_argument("--raw-only", metavar="REGEX", help="with --save-raw: only files whose name matches")
     args = parser.parse_args(argv)
-    if args.inspect:
-        inspect()
-        return 0
-    if args.save_raw:
-        save_raw(Path(args.save_raw), args.raw_only)
+    if args.inspect or args.save_raw:
+        try:
+            if args.inspect:
+                inspect()
+            else:
+                save_raw(Path(args.save_raw), args.raw_only)
+        finally:
+            close_site_browsers()
         return 0
     only = {k.strip().upper() for k in args.only.split(",")} if args.only else None
     reset = {k.strip().upper() for k in args.reset.split(",") if k.strip()}

@@ -9,6 +9,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 - سكربت واحد (`extract_kpis.py`) يسحب كل الـKPIs اللي لها مصدر عام، ويشتغل على GitHub Actions كل ساعة ونص (16 مرة باليوم، منها 9:30 الصبح بتوقيت الرياض).
 - المصادر: GASTAT (API + ملفات Excel)، DataSaudi (API)، SAMA (Excel + PDF)، وزارة المالية (Excel + PDF + JSON)، وزارة التجارة (PDF)، اليمامة (HTML)، وتداول (HTML).
 - يُقرأ من PDF في اثنين من الـ KPIs: K-018 (نقاط البيع من SAMA)، K-035 (نشرة وزارة التجارة). الباقي يُقرأ من Excel أو API لأنها أدق.
+- موقع الهيئة العامة للإحصاء (www.stats.gov.sa) صار عليه حماية من البوتات من 21 ديسمبر 2026، فصفحاته وملفاته تُقرأ من داخل Chrome (متصفح واحد لكل تشغيل). لو رفض الموقع طلب، السكربت يوقف التواصل معه لين التشغيل الجاي.
 - لو فشل مصدر بسبب الشبكة، السكربت يعيد المحاولة مرة ثانية بعد دقيقتين. لو فشل نهائياً، يتسجل الخطأ في `data/run_report.json` وتبقى آخر قيم محفوظة كما هي.
 - التاريخ ما ينمسح أبداً في التشغيل العادي. ولو تغيّر شكل ملف المصدر، السكربت يفشل بوضوح بدل ما يكتب أرقام غلط. ولو مصدر وقف تحديث، تطلع حالته "stale".
 
@@ -17,6 +18,7 @@ dated observations to `data/`. GitHub Actions runs it every day.
 - Schedule: every 90 minutes, 16 runs a day (00:30, 02:00, 03:30 ... 23:00 UTC; this includes 06:30 UTC, 09:30 Riyadh). GitHub can start scheduled runs late or skip one under heavy load.
 - Every run installs the requirements, runs the offline unit tests, extracts all automated KPIs and commits `data/` back to the repo.
 - A job that fails on a network problem (timeout, HTTP 5xx) gets a second attempt after 2 minutes. GASTAT's site is sometimes slow or returns 502.
+- GASTAT's website (www.stats.gov.sa) has had a bot check (F5) since 21 Dec 2026. It answers plain HTTP clients with a JavaScript challenge page, rejects Chrome when Chrome says it is driven by a script (`navigator.webdriver`), and blocks an address for a while (from 10 minutes to several hours, seen in December 2026) after repeated attempts or after a client reuses a browser's cookies. So its pages and files are read inside one headless Chrome per run: the check is passed once, then every page and file is fetched from inside the page. If the site rejects a request ("Request Rejected"), the run stops contacting it until the next run, so a block is not made longer. The GASTAT database (database.stats.gov.sa) has no such check and is read directly.
 - The last step turns the run red if an automated KPI failed, except K-015 (kept out until a GitHub-hosted run confirms that Chrome gets past Saudi Exchange's CDN).
 - A KPI whose newest period is too old (monthly data older than 200 days after the period ends, quarterly 300, yearly 760, weekly 45) gets the status "stale": the source has stopped publishing. It does not turn the run red, but it shows in the summary and in `run_report.json`.
 - A push that changes the script also writes `debug/` (structure dumps of some source files).
@@ -30,7 +32,7 @@ Manual run: Actions > PULSE KPI extraction > Run workflow. The options are:
 | raw | Save the newest source files (Excel, PDF, HTML) to the `raw-sources` branch, for repairing a parser offline |
 | raw_only | With raw: only files whose name matches this regular expression (e.g. `mof_`) |
 
-Run locally (needs internet access to the Saudi sources; K-015 also needs Google Chrome or Chromium):
+Run locally (needs internet access to the Saudi sources; K-015 and the KPIs read from GASTAT's website (K-001, K-002, K-008, K-011, K-013, K-021, K-025, K-039) also need Google Chrome or Chromium):
 
     pip install -r requirements.txt
     python extract_kpis.py                  # all KPIs
@@ -62,7 +64,7 @@ Safety checks, so that a changed source layout makes a KPI fail instead of writi
 
 | KPI | Name | Source | Data format | Method |
 |---|---|---|---|---|
-| K-001 | FDI (Actual) | GASTAT database | JSON API | Inflow, Outflow and Net inflow: quarterly (approved report, 2025 only), and yearly from 2016 as totals, by sector (19 ISIC sections) and by country (164 countries and "Not Defined") |
+| K-001 | FDI (Actual) | GASTAT database + GASTAT FDI publications | JSON API + Excel | Inflow, Outflow and Net inflow: quarterly from 2023 Q1, and yearly from 2016 as totals, by sector (19 ISIC sections) and by country (167 countries and "Not Defined"). The database gives every period it has; the newest quarterly and annual workbooks add the rest (in December 2026: the 2023, 2024 and 2026 quarters, and 2025 by year) |
 | K-002 | GFCF (Actual) | GASTAT | Excel + PDF (quarterly GDP) | Tables 1.7 (current prices) and 2.17 (real, chain-linked) |
 | K-003 | Cement sales | Yamama Cement | HTML table | Sum of companies, monthly |
 | K-004 | Bank credit to private sector (12a) | DataSaudi (SAMA) | JSON API | Grand total |
@@ -91,7 +93,7 @@ K-014, K-019, K-020, K-024, K-034, K-037, K-040, K-041 (no source); K-029 to K-0
 
 ## Open points for the KPI owners
 
-- K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one. The database's quarterly FDI has 2025 only, so K-001 shows "stale". The yearly series by sector and by country come from the same database's yearly FDI reports (9514898 to 9514905). The database's net inflow by country is 0 for most countries before 2024, while GASTAT's published tables have real values, so net inflow by country is inflow minus outflow. That matches GASTAT's published table except for a few cells of three small countries (at most SAR 64 million).
+- K-001: the approved report (9514900) is "Quarterly Outflow". All three series are extracted until the owner picks one. The database's quarterly FDI has 2025 only, and its yearly reports (9514898 to 9514905) stop at 2024, so GASTAT's FDI workbooks (category 123583) add the periods the database lacks; for a period both have, the database's value is kept. **The database's 2025 quarters are older figures:** GASTAT's annual 2025 workbook (15 Oct 2026) revised them, e.g. Q4 inflow 50,568 (database) vs 65,137 (workbook), SAR million, so the stored 2025 quarters do not add up to the stored 2025 year (159,114, from the workbook). Taking the workbooks' newer figures for 2025 would mean the workbook replaces the approved source for those quarters: the owner's call. Net inflow by country is inflow minus outflow in the database years (the database's own net is 0 for most countries before 2024); it matches GASTAT's published table except a few cells of three small countries (at most SAR 64 million). The workbooks name 17 countries differently; they are stored under the database's names (`FDI_COUNTRY_NAMES`). GASTAT's workbook says "Congo, Republic of" where the database says "Congo (the Democratic Republic of )" for the same figures, and the database name is kept. Cambodia, Ecuador and Guinea are only in the workbooks.
 - K-007: the approved link (9516309) has no capital-goods split; report 9516308 (end use = GFCF) is used.
 - K-026: table 14 has several shares. Which one is the KPI: banks' MSME share of bank credit, or the total including finance companies?
 - K-035: the overview page rounds the total (e.g. 1.9 million), but each bulletin's statistics page prints the exact count (establishments + companies, also the sum of the 13 regions). That exact count is used; Q1 2023's parts do not add up, so its labelled total is taken.

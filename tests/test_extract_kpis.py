@@ -248,6 +248,183 @@ class FdiBreakdown(unittest.TestCase):
             self.run_job(countries=self.aggs("CL_COUNTRY_ENR", countries))
 
 
+def fdi_quarter_rows(values=None, labels=("Q4 ", "Q1**", "Q2*"), years=(2025, 2026, 2026)):
+    """Like GASTAT's quarterly FDI table (SAR million): quarter labels, the years two rows below, a row per flow."""
+    values = values or {"Inflows": [53137.47, 27136.31, 22260.30], "Outflows": [5169.27, 4449.67, 3164.37],
+                        "Net flows": [47968.20, 22686.64, 19095.93]}
+    n = None
+    return [[n], [n], [" تدفقات الاستثمار الأجنبي المباشر الربعي لعام 2026 * "],
+            ["Quarterly ( in flow , out flow , net inflow ) FDI 2026*"], ["(مليون ريال سعودي)", n, n, n, "(Million SAR)"],
+            ["الاستثمار الأجنبي المباشر  حسب إجمالي التدفقات"] + [f"     الربع       {q}" for q in labels]
+            + ["Quarterly FDI by total flows"], [n], [n, *years, "Expenditure Category"],
+            *[[arabic, *values[english], english] for arabic, english in (
+                ("التدفقات الداخلة", "Inflows"), ("التدفقات الخارجة", "Outflows"), ("صافي التدفقات", "Net flows"))
+              if english in values],
+            ["*بيانات أولية ", n, n, n, "* Prelimenary data"]]
+
+
+def fdi_year_rows(title, members, total, countries=False):
+    """Like GASTAT's annual FDI tables: members: [(code, English name, value 2024, value 2025)]."""
+    n = None
+    head = "Country" if countries else "Economic Activities"
+    rows = [[n], [n], ["عنوان", n, n, n, " " + title + " "], ["(ملايين الريالات السعودية)", n, n, n, "(Million SAR)"],
+            ["#", "الدول" if countries else "الأنشطة الاقتصادية", 2024, 2025, head, "#"]]
+    for rank, (code, name, v24, v25) in enumerate(members, 1):
+        rows.append([rank if countries else "أ", "اسم", v24, v25, name, rank if countries else code])
+    rows += [["الإجمالي", n, *total, "Total"], ["*تم الاحتساب وفق منهجية", n, n, n, "*Calculated according to"]]
+    return rows
+
+
+class FdiWorkbooks(unittest.TestCase):
+    """GASTAT's FDI publications (Excel): quarters from the newest quarterly one, yearly totals, sectors and countries
+    from the newest annual one. Only the periods the database does not have are taken from them."""
+    PAGE = [("CCI-Nov 2026-AR-EN (1).xlsx", "u-cci", 0),  # the page's featured file, another publication
+            ("Annual Foreign Direct Investment 2025 EN.pdf", "u-pdf", 1),
+            ("Annual foreign direct investment 2025 AR-EN (1).xlsx", "u-annual-2025", 2),
+            ("Foreign Direct Investment, Q2 of 2026-EN.pdf", "u-pdf2", 3),
+            ("Foreign Direct Investment, Q2 of 2026.xlsx", "u-q2-2026", 4),
+            ("Foreign Direct Investment, Quarter 1 2026.xlsx", "u-q1-2026", 5),
+            ("Foreign_Direct_Investment,_Quarter_4_2025_AR-EN.xlsx_fixed_12987313", "u-q4-2025", 6),
+            ("Quarterly_foreign_direct_investment_2025_(1).xlsx_fixed_10330188", "u-q3-2025", 7),
+            ("Annual_foreign_direct_investment_2024_AR-EN_(2).xlsx_fixed_3699459", "u-annual-2024", 8),
+            ("Foreign_Direct_Investment_2023_EN.xlsx_fixed_2496813", "u-annual-2023", 9)]
+    SECTORS = {"Inflow": ([("A", "Agriculture, Forestry and Fishing", 151.36, 726.96),
+                           ("C", "Manufacturing", 35129.43, 33362.48)], (35280.79, 34089.44)),
+               "Outflow": ([("A", "Agriculture, Forestry and Fishing", 21.78, 134.86),
+                            ("C", "Manufacturing", 16712.58, 25164.93)], (16734.36, 25299.79)),
+               "Net inflow": ([("A", "Agriculture, Forestry and Fishing", 129.58, 592.10),
+                               ("C", "Manufacturing", 18416.85, 8197.55)], (18546.43, 8789.65))}
+    COUNTRIES = {"Inflow": ([("", "United States", 14652.35, 12951.88), ("", "(N/A)", 1361.69, 964.66),
+                             ("", "Cambodia", 0, 0)], (16014.04, 13916.54)),
+                 "Outflow": ([("", "United States", 4076.44, 8195.48), ("", "(N/A)", 99.86, 1456.70),
+                              ("", "Cambodia", 0, 0)], (4176.30, 9652.18)),
+                 "Net inflow": ([("", "United States", 10575.91, 4756.40), ("", "(N/A)", 1261.83, -492.04),
+                                 ("", "Cambodia", 0, 0)], (11837.74, 4264.36))}
+
+    def annual_book(self, sectors=None, countries=None, drop=()):
+        sectors, countries = sectors or self.SECTORS, countries or self.COUNTRIES
+        sheets = {"المحتوى": [["FDI by Economic activities"], ["FDI Inflow by Main Economic Activities"],
+                              ["FDI Outflow by Countries' Economy"]],  # the contents sheet lists the titles
+                  "1.1": fdi_year_rows("FDI Stock by Main Economic Activities", sectors["Inflow"][0], (9e5, 9e5))}
+        for number, flow in ((2, "Net inflow"), (3, "Inflow"), (4, "Outflow")):
+            if ("sector", flow) not in drop:
+                sheets[f"1.{number}"] = fdi_year_rows(f"FDI {flow} by Main Economic Activities", *sectors[flow])
+            if ("country", flow) not in drop:
+                sheets[f"2.{number}  "] = fdi_year_rows(f"FDI {flow} by Countries' Economy", *countries[flow],
+                                                        countries=True)
+        sheets["3.1"] = fdi_quarter_rows({"Inflows": [1.0, 2.0, 3.0], "Outflows": [0, 0, 0],
+                                          "Net flows": [1.0, 2.0, 3.0]})  # quarters are taken from the quarterly file
+        return xlsx_bytes(sheets)
+
+    def run_job(self, quarterly=None, annual=None, stored=(), page=None):
+        files = {"u-q2-2026": xlsx_bytes({"المحتوى": [["Contents"]], "نتائج تدفقات الاستثمار الأجنبي ":
+                                          quarterly or fdi_quarter_rows()}),
+                 "u-annual-2025": annual or self.annual_book()}
+        with mock.patch.object(ek, "gastat_documents", return_value=("p", page or self.PAGE, "")) as docs, \
+                mock.patch.object(ek, "fetch", side_effect=lambda url, **kw: FakeResponse(content=files[url])), \
+                mock.patch.object(ek, "stored_observations", return_value=list(stored)):
+            out, meta = ek.job_gastat_fdi_workbooks()
+        docs.assert_called_once_with(123583, "en")
+        return {(o.series, o.period): o for o in out["K-001"]}, meta
+
+    def test_quarters_come_from_the_newest_quarterly_file(self):
+        out, meta = self.run_job()
+        quarters = {k: (o.value, o.status) for k, o in out.items() if o.frequency == "Quarterly"}
+        self.assertEqual(quarters, {
+            ("Inflow", "2025-Q4"): (53137.47, "Reported"), ("Inflow", "2026-Q1"): (27136.31, "Reported"),
+            ("Inflow", "2026-Q2"): (22260.30, "Preliminary"),  # "Q2*"; "Q1**" means updated, not preliminary
+            ("Outflow", "2025-Q4"): (5169.27, "Reported"), ("Outflow", "2026-Q1"): (4449.67, "Reported"),
+            ("Outflow", "2026-Q2"): (3164.37, "Preliminary"),
+            ("Net inflow", "2025-Q4"): (47968.20, "Reported"), ("Net inflow", "2026-Q1"): (22686.64, "Reported"),
+            ("Net inflow", "2026-Q2"): (19095.93, "Preliminary")})
+        self.assertEqual(out[("Inflow", "2026-Q2")].source_url, "u-q2-2026")
+        self.assertEqual(out[("Inflow", "2026-Q2")].unit, ek.SAR_MN)
+        self.assertEqual((meta["quarterly_file"], meta["annual_file"]), (
+            "Foreign Direct Investment, Q2 of 2026.xlsx", "Annual foreign direct investment 2025 AR-EN (1).xlsx"))
+
+    def test_yearly_totals_sectors_and_countries_from_the_newest_annual_file(self):
+        out, _ = self.run_job()
+        yearly = {k: o.value for k, o in out.items() if k[1] == "2025"}
+        self.assertEqual(yearly, {
+            ("Inflow (yearly)", "2025"): 34089.44, ("Outflow (yearly)", "2025"): 25299.79,
+            ("Net inflow (yearly)", "2025"): 8789.65,
+            ("Inflow by sector: Agriculture, forestry and fishing", "2025"): 726.96,  # the database's name, by letter
+            ("Outflow by sector: Agriculture, forestry and fishing", "2025"): 134.86,
+            ("Net inflow by sector: Agriculture, forestry and fishing", "2025"): 592.10,
+            ("Inflow by sector: Manufacturing", "2025"): 33362.48,
+            ("Outflow by sector: Manufacturing", "2025"): 25164.93,
+            ("Net inflow by sector: Manufacturing", "2025"): 8197.55,
+            ("Inflow by country: United States of America", "2025"): 12951.88,  # the database's name
+            ("Outflow by country: United States of America", "2025"): 8195.48,
+            ("Net inflow by country: United States of America", "2025"): 4756.40,
+            ("Inflow by country: Not Defined", "2025"): 964.66,
+            ("Outflow by country: Not Defined", "2025"): 1456.70,
+            ("Net inflow by country: Not Defined", "2025"): -492.04,
+            ("Inflow by country: Cambodia", "2025"): 0.0, ("Outflow by country: Cambodia", "2025"): 0.0,
+            ("Net inflow by country: Cambodia", "2025"): 0.0})
+        self.assertIn(("Inflow by sector: Manufacturing", "2024"), out)  # 2024 too: nothing of it is stored
+        self.assertEqual(out[("Inflow (yearly)", "2025")].source_url, "u-annual-2025")
+        self.assertEqual({o.frequency for k, o in out.items() if k[1] in ("2024", "2025")}, {"Yearly"})
+
+    def test_periods_the_database_has_are_left_to_it(self):
+        db, excel = ek.GS_DB.format(9514900), "u-q4-2025"
+        stored = [ek.obs_quarter("K-001", "Inflow", 2025, 4, 50568.07, ek.SAR_MN, db),
+                  ek.obs_year("K-001", "Inflow by sector: Manufacturing", 2024, 35129.43, ek.SAR_MN, ek.GS_DB.format(9514898)),
+                  ek.obs_quarter("K-001", "Outflow", 2025, 4, 5000.0, ek.SAR_MN, excel)]  # from an earlier file
+        out, meta = self.run_job(stored=stored)
+        self.assertNotIn(("Inflow", "2025-Q4"), out)
+        self.assertNotIn(("Inflow by sector: Manufacturing", "2024"), out)
+        self.assertEqual(out[("Outflow", "2025-Q4")].value, 5169.27)  # the newest file revises its own figures
+        self.assertEqual(meta["left_to_database"], 2)
+
+    def test_the_database_wins_a_period_both_give_in_one_run(self):
+        names = [job.name for job in ek.JOBS]
+        self.assertLess(names.index("GASTAT - FDI workbooks"), names.index("GASTAT DB - FDI"))  # later job wins
+        self.assertLess(names.index("GASTAT - FDI workbooks"), names.index("GASTAT DB - FDI by sector and country"))
+
+    def test_file_periods(self):
+        cases = {"Foreign Direct Investment, Q2 of 2026.xlsx": ("quarterly", 2026, 2),
+                 "Foreign Direct Investment, Quarter 1 2026.xlsx": ("quarterly", 2026, 1),
+                 "Foreign_Direct_Investment,_Quarter_4_2025_AR-EN.xlsx_fixed_12987313": ("quarterly", 2025, 4),
+                 "Foreign_Direct_Investment,_Quarter_2_-_2025_(1).xlsx_fixed_3783386": ("quarterly", 2025, 2),
+                 "Quarterly_foreign_direct_investment_2025_(1).xlsx_fixed_10330188": None,  # no quarter in the name
+                 "Annual foreign direct investment 2025 AR-EN (1).xlsx": ("annual", 2025),
+                 "Annual_foreign_direct_investment_2024_AR-EN_(2).xlsx_fixed_3699459": ("annual", 2024),
+                 "Foreign_Direct_Investment_2023_EN.xlsx_fixed_2496813": ("annual", 2023),
+                 "CCI-Nov 2026-AR-EN (1).xlsx": None}
+        for name, expected in cases.items():
+            with self.subTest(name):
+                self.assertEqual(ek.fdi_file_period(name), expected)
+
+    def test_errors(self):
+        broken_sectors = {**self.SECTORS, "Inflow": ([("A", "Agriculture, Forestry and Fishing", 151.36, 726.96),
+                                                      ("C", "Manufacturing", 35129.43, 23362.48)], (35280.79, 34089.44))}
+        unknown_letter = {**self.SECTORS, "Outflow": ([("Z", "Something new", 21.78, 134.86),
+                                                       ("C", "Manufacturing", 16712.58, 25164.93)], (16734.36, 25299.79))}
+        twice = {**self.COUNTRIES, "Inflow": ([("", "United States", 14652.35, 12951.88),
+                                               ("", "United States of America", 1361.69, 964.66),
+                                               ("", "Cambodia", 0, 0)], (16014.04, 13916.54))}
+        blank = {**self.COUNTRIES, "Outflow": ([("", "United States", 4076.44, None), ("", "(N/A)", 99.86, 1456.70),
+                                                ("", "Cambodia", 0, 0)], (4176.30, 9652.18))}
+        cases = {
+            "Inflow by sector does not add up to the total for 2025": dict(annual=self.annual_book(sectors=broken_sectors)),
+            "unknown ISIC section 'Z'": dict(annual=self.annual_book(sectors=unknown_letter)),
+            "Outflow by country: table not found": dict(annual=self.annual_book(drop={("country", "Outflow")})),
+            "two rows named 'United States of America'": dict(annual=self.annual_book(countries=twice)),
+            "United States 2025 without a value": dict(annual=self.annual_book(countries=blank)),
+            "net flows are not inflows minus outflows in 2026-Q2": dict(quarterly=fdi_quarter_rows({
+                "Inflows": [53137.47, 27136.31, 22260.30], "Outflows": [5169.27, 4449.67, 3164.37],
+                "Net flows": [47968.20, 22686.64, 29095.93]})),
+            "Outflows row not found": dict(quarterly=fdi_quarter_rows({
+                "Inflows": [1.0, 2.0, 3.0], "Net flows": [1.0, 2.0, 3.0]})),
+            "No FDI quarterly workbook": dict(page=[d for d in self.PAGE if "Q" not in d[0] and "Quarter" not in d[0]]),
+            "No FDI annual workbook": dict(page=[d for d in self.PAGE if "nnual" not in d[0] and "2023" not in d[0]]),
+        }
+        for message, kwargs in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ek.SourceError, re.escape(message)):
+                self.run_job(**kwargs)
+
+
 class DataSaudi(unittest.TestCase):
     def setUp(self):
         self._fetch_json = ek.fetch_json
@@ -440,6 +617,196 @@ class Browser(unittest.TestCase):
             value = ek.run_in_browser(page.as_uri(), script, timeout=60)
         self.assertEqual(value["n"], 42)
         self.assertNotIn("Headless", value["ua"])
+
+    @unittest.skipIf(not ek.find_chrome() or os.environ.get("GITHUB_ACTIONS"), "drives a real Chrome: local runs only")
+    def test_chrome_driven_by_script_does_not_announce_automation(self):
+        """GASTAT's bot check rejects a browser whose navigator.webdriver is true; Chrome sets it when driven
+        through its DevTools port, but not for --dump-dom, which the site accepts."""
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "page.html"
+            page.write_text("<title>t</title>", encoding="utf-8")
+            value = ek.run_in_browser(page.as_uri(), "navigator.webdriver", timeout=60)
+        self.assertIs(value, False)
+
+    @unittest.skipIf(not ek.find_chrome() or os.environ.get("GITHUB_ACTIONS"), "drives a real Chrome: local runs only")
+    def test_site_browser_waits_through_the_challenge_then_fetches_inside_the_page(self):
+        import http.server
+        import threading
+        seen = []
+
+        class Site(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                passed = "TS01=ok" in (self.headers.get("Cookie") or "")
+                seen.append((self.path, passed))
+                kind = "text/html; charset=utf-8"
+                if self.path == "/rejected/":
+                    body = REJECTED.encode()
+                elif not passed:  # like F5's page: set the cookie in JavaScript, then reload
+                    body = CHALLENGE.replace('window["bobcmn"] = "1011";', 'document.cookie = "TS01=ok; path=/"; '
+                                             'setTimeout(() => location.reload(), 700);').encode()
+                elif self.path.startswith("/documents/"):
+                    body, kind = b"PK\x03\x04\xff\x00\x80binary", "application/vnd.ms-excel"
+                else:
+                    body = "<html><head><title>Statistics</title></head><body>جدول</body></html>".encode()
+                self.send_response(200)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        base = f"http://127.0.0.1:{server.server_port}"
+        browser = ek.open_site_browser(base + "/", timeout=60)
+        try:
+            self.assertEqual(browser.get(base + "/documents/1/2/x.xlsx/u?t=1", timeout=30),
+                             (200, "application/vnd.ms-excel", b"PK\x03\x04\xff\x00\x80binary"))
+            status, kind, body = browser.get(base + "/en/statistics-tabs?tab=1", timeout=30)
+            self.assertIn("جدول", body.decode("utf-8"))
+        finally:
+            browser.close()
+        self.assertIn(("/documents/1/2/x.xlsx/u?t=1", True), seen)  # sent with the browser's cookie
+        with self.assertRaisesRegex(ek.Rejected, "rejected"):
+            ek.open_site_browser(base + "/rejected/", timeout=60).close()  # closed if it wrongly opens
+
+
+CHALLENGE = ('<!DOCTYPE html>\n<html><head><script type="text/javascript">window["bobcmn"] = "1011";</script>'
+             '<script type="text/javascript" src="/TSPD/0883c1?type=11"></script>'
+             '<noscript>Please enable JavaScript to view the page content.<br/>Your support ID is: 447042.</noscript>'
+             '</head><body>\n</body></html>')
+REJECTED = ("<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult "
+            "with your administrator.<br><br>Your support ID is: <4470429610330977186><br><br>"
+            "<a href='javascript:history.back();'>[Go Back]</body></html>")
+
+
+def http_answer(body, content_type="text/html; charset=utf-8"):
+    r = ek.requests.Response()
+    r.status_code, r._content, r._content_consumed = 200, body.encode() if isinstance(body, str) else body, True
+    r.headers["Content-Type"] = content_type
+    return r
+
+
+class FakeSiteBrowser:
+    def __init__(self, answers):
+        self.answers, self.asked, self.closed = answers, [], False
+
+    def get(self, url, timeout):
+        self.asked.append(url)
+        answer = self.answers(url) if callable(self.answers) else self.answers.pop(0)
+        return answer if isinstance(answer, tuple) else (200, "text/html; charset=utf-8", answer.encode())
+
+    def close(self):
+        self.closed = True
+
+
+class SiteBrowserFetch(unittest.TestCase):
+    """GASTAT's website (F5) refuses plain HTTP clients, and blocks the address of one that reuses a browser's
+    cookies. Its pages and files are fetched inside one Chrome for the run; other sites keep using requests."""
+    PAGE = "https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123583"
+    FILE = "https://www.stats.gov.sa/documents/20117/2435267/FDI.xlsx/58cc?t=1"
+    XLSX = (200, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", b"PK\x03\x04xlsx")
+
+    def setUp(self):
+        for patch in (mock.patch.dict(ek._HOST_FAILURES, clear=True), mock.patch.dict(ek._BROWSERS, clear=True),
+                      mock.patch.dict(ek._BROWSER_STARTS, clear=True), mock.patch.dict(ek._BLOCKED, clear=True)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.requests = mock.patch.object(ek.SESSION, "request", side_effect=AssertionError("requests used")).start()
+        self.addCleanup(mock.patch.stopall)
+        self.opened = []
+
+    def chrome(self, *browsers):
+        def open_site(home, **kwargs):
+            self.opened.append(home)
+            browser = browsers[len(self.opened) - 1]
+            if isinstance(browser, Exception):
+                raise browser
+            return browser
+        return mock.patch.object(ek, "open_site_browser", side_effect=open_site)
+
+    def test_pages_and_files_come_from_one_chrome_for_the_run(self):
+        browser = FakeSiteBrowser(lambda url: self.XLSX if url == self.FILE else "<title>Statistics</title>جدول")
+        with self.chrome(browser):
+            page = ek.fetch(self.PAGE)
+            content = ek.fetch(self.FILE).content
+        self.assertIn("Statistics", page.text)
+        self.assertIn("جدول", page.text)
+        self.assertEqual(content, b"PK\x03\x04xlsx")
+        self.assertEqual(self.opened, ["https://www.stats.gov.sa/"])  # the bot check is passed once, on the home page
+        self.assertEqual(browser.asked, [self.PAGE, self.FILE])
+        self.requests.assert_not_called()
+
+    def test_other_sites_use_requests(self):
+        self.requests.side_effect = lambda method, url, **kw: http_answer("<title>other</title>")
+        with self.chrome():
+            self.assertIn("other", ek.fetch("https://other.example/x").text)
+        self.assertEqual(self.opened, [])
+
+    def test_a_rejection_stops_contact_with_the_site_for_the_run(self):
+        browser = FakeSiteBrowser([REJECTED, "<title>Statistics</title>"])
+        with self.chrome(browser):
+            with self.assertRaisesRegex(ek.SourceError, r"rejected.*bot protection.*support ID 4470429610330977186"):
+                ek.fetch(self.PAGE)
+            ek._HOST_FAILURES.clear()  # what the run does before its second attempt
+            ek._PAGES.clear()
+            with self.assertRaises(ek.SourceError) as caught:
+                ek.fetch(self.FILE)
+        self.assertIn("not contacted again", str(caught.exception))
+        self.assertNotRegex(str(caught.exception), ek.TRANSIENT_ERROR)  # no second attempt after the pause
+        self.assertEqual(browser.asked, [self.PAGE])
+        self.assertTrue(browser.closed)
+
+    def test_a_rejected_chrome_stops_contact_too(self):
+        with self.chrome(ek.Rejected("www.stats.gov.sa rejected Chrome (bot protection)")):
+            with self.assertRaisesRegex(ek.SourceError, "rejected Chrome"):
+                ek.fetch(self.PAGE)
+            with self.assertRaisesRegex(ek.SourceError, "not contacted again"):
+                ek.fetch(self.PAGE)
+        self.assertEqual(len(self.opened), 1)
+
+    def test_challenge_inside_chrome_reopens_it_once_then_stops(self):
+        first, second = FakeSiteBrowser([CHALLENGE]), FakeSiteBrowser([self.XLSX, CHALLENGE])
+        with self.chrome(first, second):
+            self.assertEqual(ek.fetch(self.FILE).content, b"PK\x03\x04xlsx")
+            with self.assertRaisesRegex(ek.SourceError, "bot protection challenge"):
+                ek.fetch(self.FILE)
+        self.assertEqual(len(self.opened), 2)  # at most two Chrome sessions per site and run
+        self.assertTrue(first.closed and second.closed)
+
+    def test_error_status_inside_chrome_is_an_http_error(self):
+        with self.chrome(FakeSiteBrowser([(404, "text/html", b"<title>Not found</title>")])):
+            with self.assertRaisesRegex(ek.SourceError, "HTTP 404 for"):
+                ek.fetch(self.FILE)
+        self.assertEqual(ek._HOST_FAILURES, {})  # an HTTP answer is not a network failure
+
+    def test_chrome_failure_keeps_its_message(self):
+        late = ek.SourceError("Chrome timed out after 120s passing the bot check of https://www.stats.gov.sa/")
+        with self.chrome(late):
+            with self.assertRaises(ek.SourceError) as caught:
+                ek.fetch(self.PAGE)
+        self.assertRegex(str(caught.exception), ek.TRANSIENT_ERROR)  # retried after the pause like a network error
+
+    def test_chrome_is_closed_when_the_run_ends(self):
+        browser = FakeSiteBrowser(lambda url: "<title>Statistics</title>")
+
+        def job():
+            ek.fetch(self.PAGE)
+            return {"K-001": [ek.obs_year("K-001", "Inflow (yearly)", 2025, 1.0, ek.SAR_MN, self.PAGE)]}, {}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ek, "DATA_DIR", Path(tmp)), self.chrome(browser):
+            run_jobs([ek.Job("GASTAT - test", ("K-001",), job)], reset={"K-001"})
+        self.assertTrue(browser.closed)
+        self.assertEqual(ek._BROWSERS, {})
+
+    def test_files_and_json_are_not_mistaken_for_the_challenge(self):
+        self.assertIsNone(ek.bot_check(http_answer(b"PK\x03\x04" + CHALLENGE.encode(), "application/octet-stream")))
+        self.assertIsNone(ek.bot_check(http_answer('{"a": "enable JavaScript"}', "application/json")))
+        self.assertEqual(ek.bot_check(http_answer(CHALLENGE)), "challenge")
+        self.assertEqual(ek.bot_check(http_answer(REJECTED)), "rejected")
 
 
 def tasi_close(day: str, value=10000.0):
