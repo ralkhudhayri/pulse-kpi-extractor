@@ -1,23 +1,14 @@
-FILE CCI-Nov 2026-AR-EN (1).xlsx
-sheets (7): ['المحتوى | Content', 'ملخص', '1', '2', '3', '4', '5']
-
-===== sheet '2' =====
-  6|  | الأرقام القياسية ومعدلات التغير لتكالي |  |  |  |  |  |  |  |  | 
-  7|  | Construction Cost Indices and Rates of |  |  |  |  |  |  |  |  | 
-  9|  |  |  |  |  |  |  |  |  | 2023=100 | 
- 10|  | الدرجة | الرقم القياسي العام،والأقسام | الوزن (%) Weight (%) | الأرقام القياسية Index Numbers |  |  | التغيير في نوفمبر 2026 مقارنة مع |  | General Index, Section | Level
- 11|  |  |  |  |  |  |  | Percent Change in November 2026 from |  |  | 
- 12|  |  |  |  | نوفمبر 2025 | أكتوبر 2026 | نوفمبر 2026 | نوفمبر 2025 | أكتوبر 2026 |  | 
- 13|  |  |  |  | 2025-11-01 00:00:00 | 2026-10-01 00:00:00 | 2026-11-01 00:00:00 | 2025-11-01 00:00:00 | 2026-10-01 00:00:00 |  | 
- 14|  | 0 | الرقم القياسي العام | 100 | 101.7512543970437 | 104.1037600183963 | 104.132580329964 | 2.3403406149944184 | 0.027684217709911252 | General Index | 0
- 15|  | 1 | المواد الأساسية | 48.52446450062406 | 98.88528346723957 | 100.75623967383169 | 100.8317644381503 | 1.9684233109930727 | 0.07495790291807136 | Basic Materials | 1
-
-===== sheet '3' =====
-  8|  |  |  | 2 |  | سلسلة الأرقام القياسية لتكاليف البناء  |  |  |  |  |  |  |  |  |  | 
-  9|  |  | Construction Cost Index Series by Sect |  |  |  |  |  |  |  |  |  |  |  |  | 
- 10|  | العام Year | الشهر Month |  | الأرقام القياسية General Index | المواد الأساسية Basic Materials |  |  |  |  |  |  | تكاليف العمالة Labor Costs | استئجار المعدات والآلات Equipment and  |  | 
- 11|  |  |  |  |  | المواد الأساسية Basic Materials | المواد الخام Raw Materials | الإسمنت والخرسانة Cement and Concrete | المنتجات المعدنية Metal Products | المنتجات البلاستيكية والزجاجية Plastic | الأخشاب والنجارة Timber and Joinery | مواد بناء أخرى Other Building Material |  | استئجار المعدات والآلات Equipment and  | مع المشغل With Operator | بدون المشغل Without Operator
- 12|  | 2023 | يناير | Jan | 100.5104461502896 | 100.99439117823901 | 98.43518541748915 | 99.34697772978706 | 101.2808735981498 | 102.6518199404026 | 102.1601934124892 | 102.43725456133119 | 99.97751567606659 | 100.18816051856601 | 100.27623013949768 | 99.96566779389157
- 13|  | 2023 | فبراير | Feb | 100.77194752644981 | 101.5264491656903 | 98.76425330017238 | 99.46419542884945 | 103.5152956590367 | 100.6796513137346 | 102.3364818783433 | 101.96028778947239 | 99.97700236184399 | 100.2146399223755 | 100.31320908986142 | 99.96566779389157
- 14|  | 2023 | مارس | Mar | 101.0022365061885 | 102.0777317851727 | 98.76913546659793 | 100.090096343197 | 104.6219169621095 | 101.1497796101096 | 102.19868377376571 | 101.89470830501351 | 99.99737453256157 | 100.0008204736915 | 100.1424807480936 | 99.64327911782918
- 15|  | 2023 | أبريل | Apr | 100.6878257795569 | 101.3710311229252 | 98.8186458214862 | 100.1817298343009 | 102.5008955448863 | 99.93228892227908 | 101.49139343183539 | 102.3643742195095 | 100.1026942092885 | 99.96838420131375 | 100.0971638700581 | 99.64327911782918
+ERROR SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run
+Traceback (most recent call last):
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2642, in save
+    text = producer()
+           ^^^^^^^^^^
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2661, in bci
+    _, docs, html = gastat_documents(1340144, "en")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 928, in gastat_documents
+    _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 324, in fetch
+    raise SourceError(_BLOCKED[host])
+SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run
