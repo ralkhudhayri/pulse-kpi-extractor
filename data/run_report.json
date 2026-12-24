@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-24T17:44:17+03:00",
- "duration_seconds": 566.2,
+ "run_started_at": "2026-12-24T19:18:53+03:00",
+ "duration_seconds": 275.9,
  "summary": {
   "excluded": 2,
-  "failed": 2,
   "manual": 6,
   "no_source": 8,
-  "ok": 21,
+  "ok": 23,
   "on_hold": 4
  },
  "results": [
@@ -639,12 +638,16 @@
    "kpi_name": "Yamama Cement (cement sales)",
    "catalog_status": "automated",
    "data_format": "HTML table",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "Yamama - cement sales"
    ],
-   "message": "SourceError: Network error for https://www.yamamacement.com/ar/Reports/FullReport: ConnectTimeout: HTTPSConnectionPool(host='www.yamamacement.com', port=443): Max retries exceeded with url: /ar/Reports/FullReport?IsRequested=true&FirstYear=2000&FirstMonth=1&SecondYear=2026&SecondMonth=12&ReportType=4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yamamacement.com', port=443) at 0x7f3dc17c5c40>, 'Connection to www.yamamacement.com timed out. (connect timeout=20)'))",
-   "attempts": 2,
+   "observations": 203,
+   "series": [
+    "Cement sales (all companies)"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {},
    "stored_observations": 203
   },
   {
@@ -841,11 +844,18 @@
    "kpi_name": "Stock Market Index Performance (TASI)",
    "catalog_status": "automated",
    "data_format": "HTML page with embedded JSON",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "message": "SourceError: Access Denied (HTTP 403) for https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports?locale=en even in Chrome - the site blocks this runner",
+   "observations": 23,
+   "series": [
+    "TASI close"
+   ],
+   "latest_period": "2026-12-24",
+   "meta": {
+    "report_errors": []
+   },
    "stored_observations": 4987
   },
   {
