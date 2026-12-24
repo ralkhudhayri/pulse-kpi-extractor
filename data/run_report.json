@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-24T13:19:31+03:00",
- "duration_seconds": 283.1,
+ "run_started_at": "2026-12-24T14:41:06+03:00",
+ "duration_seconds": 891.2,
  "summary": {
   "excluded": 2,
+  "failed": 2,
   "manual": 6,
   "no_source": 8,
-  "ok": 23,
+  "ok": 21,
   "on_hold": 4
  },
  "results": [
@@ -672,18 +673,11 @@
    "kpi_name": "Total Imports",
    "catalog_status": "automated",
    "data_format": "JSON API (GASTAT database)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT DB - total imports"
    ],
-   "observations": 141,
-   "series": [
-    "Total imports"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "index": "DPV_IMP_CP21_EFFT020101"
-   },
+   "message": "SourceError: HTTP 400 for https://database.stats.gov.sa/Build_Reports/flexmonster/select",
    "stored_observations": 141
   },
   {
@@ -711,18 +705,11 @@
    "kpi_name": "Capital Goods Imports",
    "catalog_status": "automated",
    "data_format": "JSON API (GASTAT database)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT DB - capital goods imports"
    ],
-   "observations": 141,
-   "series": [
-    "Capital goods imports (end use GFCF)"
-   ],
-   "latest_period": "2026-09-01",
-   "meta": {
-    "index": "DPV_IMP_ENDU_EFFT020101"
-   },
+   "message": "SourceError: HTTP 400 for https://database.stats.gov.sa/Build_Reports/flexmonster/select",
    "stored_observations": 141
   },
   {
@@ -801,15 +788,15 @@
    "jobs": [
     "GASTAT DB - exports"
    ],
-   "observations": 141,
+   "observations": 142,
    "series": [
     "Total exports"
    ],
-   "latest_period": "2026-09-01",
+   "latest_period": "2026-10-01",
    "meta": {
     "index": "DPV_EXP_ENDU_EFFT010101"
    },
-   "stored_observations": 141
+   "stored_observations": 142
   },
   {
    "kpi_id": "K-013",
