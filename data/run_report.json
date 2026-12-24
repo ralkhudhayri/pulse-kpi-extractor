@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-24T07:25:45+03:00",
- "duration_seconds": 260.5,
+ "run_started_at": "2026-12-24T08:45:14+03:00",
+ "duration_seconds": 235.7,
  "summary": {
   "excluded": 2,
-  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 22,
+  "ok": 23,
   "on_hold": 4
  },
  "results": [
@@ -735,18 +734,18 @@
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 351,
+   "observations": 354,
    "series": [
     "National non-oil exports",
     "Non-oil exports incl. re-exports",
     "Re-exports"
    ],
-   "latest_period": "2026-09-01",
+   "latest_period": "2026-10-01",
    "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
    },
-   "stored_observations": 351
+   "stored_observations": 354
   },
   {
    "kpi_id": "K-009",
@@ -782,16 +781,16 @@
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 117,
+   "observations": 118,
    "series": [
     "Oil exports"
    ],
-   "latest_period": "2026-09-01",
+   "latest_period": "2026-10-01",
    "meta": {
-    "file": "ITR_Sep2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Sep2026+%281%29.xlsx/07c720b6-eeac-d5d8-0ade-398251014e53?t=1795537636952"
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
    },
-   "stored_observations": 117
+   "stored_observations": 118
   },
   {
    "kpi_id": "K-012",
@@ -947,11 +946,26 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: CCI-Nov 2026-AR-EN (1).xlsx: no date header in sheet 3",
+   "observations": 372,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
+   },
    "stored_observations": 372
   },
   {
