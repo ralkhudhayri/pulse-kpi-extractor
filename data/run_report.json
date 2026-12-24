@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-24T23:33:43+03:00",
- "duration_seconds": 245.1,
+ "run_started_at": "2026-12-25T01:08:57+03:00",
+ "duration_seconds": 286.1,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -848,7 +848,7 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 23,
+   "observations": 22,
    "series": [
     "TASI close"
    ],
