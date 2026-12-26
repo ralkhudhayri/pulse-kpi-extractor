@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-26T22:14:16+03:00",
- "duration_seconds": 558.4,
+ "run_started_at": "2026-12-26T23:28:01+03:00",
+ "duration_seconds": 276.8,
  "summary": {
   "excluded": 2,
-  "failed": 8,
   "manual": 6,
   "no_source": 8,
-  "ok": 15,
+  "ok": 23,
   "on_hold": 4
  },
  "results": [
@@ -606,12 +605,24 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "attempts": 2,
+   "observations": 134,
+   "series": [
+    "GFCF (current prices)",
+    "GFCF (real, chain-linked 2023 prices)"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "file": "GDP_Q3_2026_EN (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+    "tables": {
+     "nominal": "1.7",
+     "real": "2.17"
+    }
+   },
    "stored_observations": 134
   },
   {
@@ -627,12 +638,16 @@
    "kpi_name": "Yamama Cement (cement sales)",
    "catalog_status": "automated",
    "data_format": "HTML table",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "Yamama - cement sales"
    ],
-   "message": "SourceError: Network error for https://www.yamamacement.com/ar/Reports/FullReport: ConnectTimeout: HTTPSConnectionPool(host='www.yamamacement.com', port=443): Max retries exceeded with url: /ar/Reports/FullReport?IsRequested=true&FirstYear=2000&FirstMonth=1&SecondYear=2026&SecondMonth=12&ReportType=4 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.yamamacement.com', port=443) at 0x7f90f5f2d010>, 'Connection to www.yamamacement.com timed out. (connect timeout=20)'))",
-   "attempts": 2,
+   "observations": 203,
+   "series": [
+    "Cement sales (all companies)"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {},
    "stored_observations": 203
   },
   {
@@ -715,11 +730,21 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 354,
+   "series": [
+    "National non-oil exports",
+    "Non-oil exports incl. re-exports",
+    "Re-exports"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
+   },
    "stored_observations": 354
   },
   {
@@ -752,11 +777,19 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 118,
+   "series": [
+    "Oil exports"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
+   },
    "stored_observations": 118
   },
   {
@@ -783,11 +816,19 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 46,
+   "series": [
+    "Building permits issued"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "STS Oct 2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Oct+2026+%281%29.xlsx/bcfbdbba-777b-243e-d605-a9e340cf37fb?t=1797742229836"
+   },
    "stored_observations": 46
   },
   {
@@ -905,12 +946,26 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
-   "attempts": 2,
+   "observations": 372,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
+   },
    "stored_observations": 372
   },
   {
@@ -942,12 +997,19 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
-   "attempts": 2,
+   "observations": 7,
+   "series": [
+    "Total operating surplus"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Structural Business Statistics 2025.xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
+   },
    "stored_observations": 7
   },
   {
@@ -1116,12 +1178,21 @@
    "kpi_name": "Gross Domestic Savings Rate",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (annual national accounts)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "attempts": 2,
+   "observations": 16,
+   "series": [
+    "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+    "Gross saving rate (gross saving, % of GDP)"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Annual National Accounts Publication 2025_EN (3).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
+    "sheet": "5"
+   },
    "stored_observations": 16
   },
   {
