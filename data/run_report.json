@@ -1,6 +1,6 @@
 {
- "run_started_at": "2026-12-26T04:36:03+03:00",
- "duration_seconds": 292.3,
+ "run_started_at": "2026-12-26T05:41:23+03:00",
+ "duration_seconds": 589.4,
  "summary": {
   "excluded": 2,
   "manual": 6,
@@ -1136,6 +1136,7 @@
     "bulletins": 15,
     "report_errors": []
    },
+   "attempts": 2,
    "stored_observations": 15
   },
   {
