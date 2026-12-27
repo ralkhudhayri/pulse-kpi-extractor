@@ -156,20 +156,23 @@ class FdiWorkbooks(unittest.TestCase):
                "Outflow": ([("A", "Agriculture, Forestry and Fishing", 21.78, 134.86),
                             ("C", "Manufacturing", 16712.58, 25164.93)], (16734.36, 25299.79)),
                "Net inflow": ([("A", "Agriculture, Forestry and Fishing", 129.58, 592.10),
-                               ("C", "Manufacturing", 18416.85, 8197.55)], (18546.43, 8789.65))}
+                               ("C", "Manufacturing", 18416.85, 8197.55)], (18546.43, 8789.65)),
+               "Stock": ([("A", "Agriculture, Forestry and Fishing", 2305.64, 2897.73),
+                          ("C", "Manufacturing", 277154.04, 285351.58)], (279459.68, 288249.31))}
     COUNTRIES = {"Inflow": ([("", "United States", 14652.35, 12951.88), ("", "(N/A)", 1361.69, 964.66),
                              ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (16014.04, 13916.54)),
                  "Outflow": ([("", "United States", 4076.44, 8195.48), ("", "(N/A)", 99.86, 1456.70),
                               ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (4176.30, 9652.18)),
                  "Net inflow": ([("", "United States", 10575.91, 4756.40), ("", "(N/A)", 1261.83, -492.04),
-                                 ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (11837.74, 4264.36))}
+                                 ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (11837.74, 4264.36)),
+                 "Stock": ([("", "United States", 68270.23, 73026.62), ("", "(N/A)", 1000.00, -500.00),
+                            ("", "Cambodia", 0, 0), ("", "Congo, Republic of", 0, 0)], (69270.23, 72526.62))}
 
     def annual_book(self, sectors=None, countries=None, drop=()):
         sectors, countries = sectors or self.SECTORS, countries or self.COUNTRIES
         sheets = {"المحتوى": [["FDI by Economic activities"], ["FDI Inflow by Main Economic Activities"],
-                              ["FDI Outflow by Countries' Economy"]],  # the contents sheet lists the titles
-                  "1.1": fdi_year_rows("FDI Stock by Main Economic Activities", sectors["Inflow"][0], (9e5, 9e5))}
-        for number, flow in ((2, "Net inflow"), (3, "Inflow"), (4, "Outflow")):
+                              ["FDI Outflow by Countries' Economy"]]}  # the contents sheet lists the titles
+        for number, flow in ((1, "Stock"), (2, "Net inflow"), (3, "Inflow"), (4, "Outflow")):
             if ("sector", flow) not in drop:
                 sheets[f"1.{number}"] = fdi_year_rows(f"FDI {flow} by Main Economic Activities", *sectors[flow])
             if ("country", flow) not in drop:
@@ -231,7 +234,13 @@ class FdiWorkbooks(unittest.TestCase):
             ("Net inflow by country: Cambodia", "2025"): 0.0,
             ("Inflow by country: Congo, Republic of", "2025"): 0.0,  # as GASTAT's files name it
             ("Outflow by country: Congo, Republic of", "2025"): 0.0,
-            ("Net inflow by country: Congo, Republic of", "2025"): 0.0})
+            ("Net inflow by country: Congo, Republic of", "2025"): 0.0,
+            ("Stock (yearly)", "2025"): 288249.31,  # FDI stock at the end of the year
+            ("Stock by sector: Agriculture, forestry and fishing", "2025"): 2897.73,
+            ("Stock by sector: Manufacturing", "2025"): 285351.58,
+            ("Stock by country: United States of America", "2025"): 73026.62,
+            ("Stock by country: Not Defined", "2025"): -500.0,  # negative stock is published, and kept
+            ("Stock by country: Cambodia", "2025"): 0.0, ("Stock by country: Congo, Republic of", "2025"): 0.0})
         self.assertIn(("Inflow by sector: Manufacturing", "2024"), out)  # 2024 too: nothing of it is stored
         self.assertEqual(out[("Inflow (yearly)", "2025")].source_url, "u-annual-2025")
         self.assertEqual({o.frequency for k, o in out.items() if k[1] in ("2024", "2025")}, {"Yearly"})
@@ -327,6 +336,7 @@ class FdiWorkbooks(unittest.TestCase):
             "Inflow by sector does not add up to the total for 2025": dict(annual=self.annual_book(sectors=broken_sectors)),
             "unknown ISIC section 'Z'": dict(annual=self.annual_book(sectors=unknown_letter)),
             "Outflow by country: table not found": dict(annual=self.annual_book(drop={("country", "Outflow")})),
+            "Stock by sector: table not found": dict(annual=self.annual_book(drop={("sector", "Stock")})),
             "two rows named 'United States of America'": dict(annual=self.annual_book(countries=twice)),
             "United States 2025 without a value": dict(annual=self.annual_book(countries=blank)),
             "net flows are not inflows minus outflows in 2026-Q2": dict(quarterly=fdi_quarter_rows({

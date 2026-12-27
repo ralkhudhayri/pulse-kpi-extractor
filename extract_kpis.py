@@ -103,11 +103,12 @@ CATALOG: list[Kpi] = [
     Kpi("K-001", "Foreign Direct Investment (FDI) [Actual]", "GASTAT", GS_TAB.format("en", 123583),
         "Excel (GASTAT FDI publications)",
         "Newest quarterly FDI workbook: Inflows, Outflows and Net flows by quarter. Newest annual FDI workbook: the "
-        "tables 'FDI Inflow / Outflow / Net inflow by Main Economic Activities' and '... by Countries'. A file's "
+        "tables 'FDI Inflow / Outflow / Net inflow / Stock by Main Economic Activities' and '... by Countries'. A file's "
         "period comes from its name, or from its contents when the name gives none", "Quarterly; yearly by sector and country",
         "automated",
         "Source changed on 2026-12-23 by owner decision from the GASTAT database (report 9514900, 'Quarterly "
-        "Outflow') to GASTAT's FDI publications. Inflow, Outflow and Net inflow are all extracted. The newest files "
+        "Outflow') to GASTAT's FDI publications. Inflow, Outflow and Net inflow are all extracted, and FDI stock "
+        "(end of year) from the annual workbook. The newest files "
         "are read every run and revise the periods they show; periods a newer file drops stay stored. Sectors and "
         "countries keep the names their series had (17 countries are spelled differently in the files); GASTAT's "
         "files count Public administration under Other service activities."),
@@ -1393,7 +1394,8 @@ FDI_COUNTRY_NAMES = {  # workbook name -> the name K-001's series have had since
 FDI_FLOW_ROWS = {"Inflows": "Inflow", "Outflows": "Outflow", "Net flows": "Net inflow"}
 FDI_WORKBOOK = re.compile(r"\bforeign\s+direct\s+investment\b|\bFDI\b", re.I)
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
-FDI_TABLE_TITLE = re.compile(r"\bFDI\s+(Net\s+inflow|Inflow|Outflow)\s+by\s+(Main\s+Economic\s+Activities|Countries)",
+FDI_ANNUAL_MEASURES = (*FDI_FLOW_ROWS.values(), "Stock")  # Stock: FDI position at the end of the year
+FDI_TABLE_TITLE = re.compile(r"\bFDI\s+(Net\s+inflow|Inflow|Outflow|Stock)\s+by\s+(Main\s+Economic\s+Activities|Countries)",
                              re.I)
 
 
@@ -1513,7 +1515,7 @@ def _fdi_year_table(rows: list[list], label: str, name: str, sectors: bool) -> d
 
 def parse_fdi_annual(workbook, url: str, name: str) -> list[Obs]:
     """Yearly totals, by sector and by country (inflow, outflow and net inflow as published, SAR million) from the
-    annual FDI workbook; its tables are found by their English titles (the stock tables are not used)."""
+    annual FDI workbook, and the FDI stock at the end of each year; its tables are found by their English titles."""
     found: dict[tuple[str, str], str] = {}
     for sheet in workbook.sheetnames:
         rows = sheet_rows(workbook, sheet)
@@ -1526,7 +1528,7 @@ def parse_fdi_annual(workbook, url: str, name: str) -> list[Obs]:
                 raise SourceError(f"{name}: two sheets with the {key[0]} by {key[1]} table")
             found[key] = sheet
     out = []
-    for flow in FDI_FLOW_ROWS.values():
+    for flow in FDI_ANNUAL_MEASURES:
         for what in ("sector", "country"):
             label = f"{flow} by {what}"
             if (flow, what) not in found:
