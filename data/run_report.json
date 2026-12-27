@@ -1,12 +1,11 @@
 {
- "run_started_at": "2026-12-27T04:35:49+03:00",
- "duration_seconds": 423.8,
+ "run_started_at": "2026-12-27T05:42:42+03:00",
+ "duration_seconds": 233.7,
  "summary": {
   "excluded": 2,
-  "failed": 3,
   "manual": 6,
   "no_source": 8,
-  "ok": 20,
+  "ok": 23,
   "on_hold": 4
  },
  "results": [
@@ -606,11 +605,24 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)",
+   "observations": 134,
+   "series": [
+    "GFCF (current prices)",
+    "GFCF (real, chain-linked 2023 prices)"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "file": "GDP_Q3_2026_EN (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
+    "tables": {
+     "nominal": "1.7",
+     "real": "2.17"
+    }
+   },
    "stored_observations": 134
   },
   {
@@ -1111,12 +1123,19 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "message": "SourceError: Network error for https://mc.gov.sa/ar/mediacenter/Pages/newslettes.aspx: ConnectTimeout: HTTPSConnectionPool(host='mc.gov.sa', port=443): Max retries exceeded with url: /ar/mediacenter/Pages/newslettes.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='mc.gov.sa', port=443) at 0x7fcee55a6000>, 'Connection to mc.gov.sa timed out. (connect timeout=20)'))",
-   "attempts": 2,
+   "observations": 15,
+   "series": [
+    "Total active commercial registrations"
+   ],
+   "latest_period": "2026-07-01",
+   "meta": {
+    "bulletins": 15,
+    "report_errors": []
+   },
    "stored_observations": 15
   },
   {
@@ -1159,11 +1178,21 @@
    "kpi_name": "Gross Domestic Savings Rate",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (annual national accounts)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
+   "observations": 16,
+   "series": [
+    "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
+    "Gross saving rate (gross saving, % of GDP)"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Annual National Accounts Publication 2025_EN (3).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
+    "sheet": "5"
+   },
    "stored_observations": 16
   },
   {
