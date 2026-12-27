@@ -1,12 +1,12 @@
 {
- "run_started_at": "2026-12-27T02:26:19+03:00",
- "duration_seconds": 309.6,
+ "run_started_at": "2026-12-27T04:35:49+03:00",
+ "duration_seconds": 423.8,
  "summary": {
   "excluded": 2,
-  "failed": 7,
+  "failed": 3,
   "manual": 6,
   "no_source": 8,
-  "ok": 16,
+  "ok": 20,
   "on_hold": 4
  },
  "results": [
@@ -610,8 +610,7 @@
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "attempts": 2,
+   "message": "Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)",
    "stored_observations": 134
   },
   {
@@ -719,11 +718,21 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 354,
+   "series": [
+    "National non-oil exports",
+    "Non-oil exports incl. re-exports",
+    "Re-exports"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
+   },
    "stored_observations": 354
   },
   {
@@ -756,11 +765,19 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 118,
+   "series": [
+    "Oil exports"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "ITR_Oct2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
+   },
    "stored_observations": 118
   },
   {
@@ -787,11 +804,19 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
+   "observations": 46,
+   "series": [
+    "Building permits issued"
+   ],
+   "latest_period": "2026-10-01",
+   "meta": {
+    "file": "STS Oct 2026 (1).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Oct+2026+%281%29.xlsx/bcfbdbba-777b-243e-d605-a9e340cf37fb?t=1797742229836"
+   },
    "stored_observations": 46
   },
   {
@@ -909,12 +934,26 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
-   "attempts": 2,
+   "observations": 372,
+   "series": [
+    "Business Confidence Index for the Construction Sector - Index",
+    "Business Confidence Index for the Construction Sector - Monthly change",
+    "Business Confidence Index for the Industry Sector - Index",
+    "Business Confidence Index for the Industry Sector - Monthly change",
+    "Business Confidence Index for the Services Sector - Index",
+    "Business Confidence Index for the Services Sector - Monthly change",
+    "Overall Business Confidence Index - Index",
+    "Overall Business Confidence Index - Monthly change"
+   ],
+   "latest_period": "2026-11-01",
+   "meta": {
+    "file": "Business Confidence Index AR_EN (6).xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
+   },
    "stored_observations": 372
   },
   {
@@ -946,12 +985,19 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "failed",
+   "status": "ok",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "message": "SourceError: www.stats.gov.sa still answers with its bot protection challenge after 2 Chrome sessions in this run",
-   "attempts": 2,
+   "observations": 7,
+   "series": [
+    "Total operating surplus"
+   ],
+   "latest_period": "2025-01-01",
+   "meta": {
+    "file": "Structural Business Statistics 2025.xlsx",
+    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
+   },
    "stored_observations": 7
   },
   {
@@ -1065,19 +1111,12 @@
    "kpi_name": "Total Number of Commercial Registrations",
    "catalog_status": "automated",
    "data_format": "PDF only (quarterly business-sector bulletin)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MC - quarterly bulletin PDF"
    ],
-   "observations": 15,
-   "series": [
-    "Total active commercial registrations"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "bulletins": 15,
-    "report_errors": []
-   },
+   "message": "SourceError: Network error for https://mc.gov.sa/ar/mediacenter/Pages/newslettes.aspx: ConnectTimeout: HTTPSConnectionPool(host='mc.gov.sa', port=443): Max retries exceeded with url: /ar/mediacenter/Pages/newslettes.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='mc.gov.sa', port=443) at 0x7fcee55a6000>, 'Connection to mc.gov.sa timed out. (connect timeout=20)'))",
+   "attempts": 2,
    "stored_observations": 15
   },
   {
@@ -1124,8 +1163,7 @@
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "message": "SourceError: Skipped: www.stats.gov.sa failed twice earlier in this run",
-   "attempts": 2,
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 16
   },
   {
