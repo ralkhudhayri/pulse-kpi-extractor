@@ -1,17 +1,23 @@
-ERROR Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610364742591): https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
+ERROR Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)
 Traceback (most recent call last):
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2642, in save
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2644, in save
     text = producer()
            ^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2649, in gdp_quarterly
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2651, in gdp_quarterly
     _, docs, _ = gastat_documents(120038, "en")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 928, in gastat_documents
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 929, in gastat_documents
     _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 329, in fetch
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 330, in fetch
     return _fetch_in_browser(url, host, max_seconds)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 377, in _fetch_in_browser
-    raise Rejected(f"{host} rejected the request (bot protection; support ID "
-Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610364742591): https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=120038
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 368, in _fetch_in_browser
+    browser = _BROWSERS[host] = open_site_browser(f"https://{host}/")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 629, in open_site_browser
+    return SiteBrowser(home, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 607, in __init__
+    raise Rejected(f"{_short(home)} rejected Chrome (bot protection)")
+Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)

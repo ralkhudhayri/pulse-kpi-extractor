@@ -1,14 +1,14 @@
 ERROR SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run
 Traceback (most recent call last):
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2642, in save
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2644, in save
     text = producer()
            ^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2654, in national_accounts
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 2656, in national_accounts
     _, docs, _ = gastat_documents(120038, "en")
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 928, in gastat_documents
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 929, in gastat_documents
     _PAGES[page] = unescape(fetch(page, timeout=(20, 60), max_seconds=150).text)
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 324, in fetch
+  File "/home/runner/work/pulse-kpi-extractor/pulse-kpi-extractor/extract_kpis.py", line 325, in fetch
     raise SourceError(_BLOCKED[host])
 SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run
