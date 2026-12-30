@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-30T20:39:14+03:00",
- "duration_seconds": 239.0,
+ "run_started_at": "2026-12-30T22:27:37+03:00",
+ "duration_seconds": 349.8,
  "summary": {
   "excluded": 2,
+  "failed": 1,
   "manual": 6,
   "no_source": 8,
-  "ok": 23,
+  "ok": 22,
   "on_hold": 4
  },
  "results": [
@@ -1330,18 +1331,11 @@
    "kpi_name": "Capital Expenditure Budget Announcement",
    "catalog_status": "automated",
    "data_format": "JSON",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "MoF - CAPEX by type"
    ],
-   "observations": 10,
-   "series": [
-    "Actual",
-    "Budget",
-    "Estimated"
-   ],
-   "latest_period": "2027-01-01",
-   "meta": {},
+   "message": "SourceError: HTTP 404 for https://ncgrintegration-ncgr-prod.lfr.cloud/dashboard-data/en_US/expenditures/operational-capital",
    "stored_observations": 11
   },
   {
