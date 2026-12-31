@@ -1,5 +1,5 @@
 {
- "count": 17736,
+ "count": 17737,
  "observations": [
   {
    "kpi_id": "K-001",
@@ -200716,6 +200716,19 @@
    "period_start": "2026-12-30",
    "period_end": "2026-12-30",
    "value": 9765.54,
+   "unit": "index points",
+   "status": "Reported",
+   "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports",
+   "note": "Saudi Exchange historical reports, TASI daily performance summary."
+  },
+  {
+   "kpi_id": "K-015",
+   "series": "TASI close",
+   "period": "2026-12-31",
+   "frequency": "Daily",
+   "period_start": "2026-12-31",
+   "period_end": "2026-12-31",
+   "value": 9781.99,
    "unit": "index points",
    "status": "Reported",
    "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/reports-publications/historical-reports",
