@@ -1,11 +1,12 @@
 {
- "run_started_at": "2026-12-31T17:47:26+03:00",
- "duration_seconds": 266.8,
+ "run_started_at": "2027-01-01T00:30:00+03:00",
+ "duration_seconds": 1195.5,
  "summary": {
   "excluded": 2,
+  "failed": 14,
   "manual": 6,
   "no_source": 8,
-  "ok": 23,
+  "ok": 9,
   "on_hold": 4
  },
  "results": [
@@ -792,24 +793,11 @@
    "kpi_name": "Gross Fixed Capital Formation (GFCF) [Actual]",
    "catalog_status": "automated",
    "data_format": "Landing page; data in the quarterly GDP publication (Excel + PDF)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - quarterly GDP workbook"
    ],
-   "observations": 134,
-   "series": [
-    "GFCF (current prices)",
-    "GFCF (real, chain-linked 2023 prices)"
-   ],
-   "latest_period": "2026-07-01",
-   "meta": {
-    "file": "GDP_Q3_2026_EN (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/GDP_Q3_2026_EN+%281%29.xlsx/5c3e4aa6-4607-1601-4d43-34da3fae4623?t=1796704925752",
-    "tables": {
-     "nominal": "1.7",
-     "real": "2.17"
-    }
-   },
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 134
   },
   {
@@ -842,16 +830,12 @@
    "kpi_name": "Bank Credit to the Private Sector (12a)",
    "catalog_status": "automated",
    "data_format": "JSON API (DataSaudi)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "DataSaudi - private-sector lending"
    ],
-   "observations": 406,
-   "series": [
-    "Grand total"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {},
+   "message": "SourceError: HTTP 500 for https://api.datasaudi.sa/tesseract/data.jsonrecords",
+   "attempts": 2,
    "stored_observations": 406
   },
   {
@@ -878,19 +862,11 @@
    "kpi_name": "Private Sector Imports",
    "catalog_status": "automated",
    "data_format": "Excel (Monthly Statistical Bulletin)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "SAMA - monthly bulletin"
    ],
-   "observations": 812,
-   "series": [
-    "LCs settled and bills received",
-    "New LCs opened"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {
-    "file_url": "https://www.sama.gov.sa/ar-sa/Statistics/MonthlyStatistics/Monthly_Statistical_Bulletin__Oct2026.xlsx"
-   },
+   "message": "SourceError: No Monthly Statistical Bulletin workbook link found on SAMA pages",
    "stored_observations": 812
   },
   {
@@ -917,21 +893,11 @@
    "kpi_name": "Non-oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 354,
-   "series": [
-    "National non-oil exports",
-    "Non-oil exports incl. re-exports",
-    "Re-exports"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {
-    "file": "ITR_Oct2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
-   },
+   "message": "Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)",
    "stored_observations": 354
   },
   {
@@ -939,16 +905,12 @@
    "kpi_name": "Monthly Average SAIBOR Interest Rate",
    "catalog_status": "automated",
    "data_format": "JSON API (DataSaudi)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "DataSaudi - SAIBOR"
    ],
-   "observations": 238,
-   "series": [
-    "SAIBOR monthly average"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {},
+   "message": "SourceError: HTTP 500 for https://api.datasaudi.sa/tesseract/data.jsonrecords",
+   "attempts": 2,
    "stored_observations": 238
   },
   {
@@ -964,19 +926,11 @@
    "kpi_name": "Oil Exports",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly ITR)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "observations": 118,
-   "series": [
-    "Oil exports"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {
-    "file": "ITR_Oct2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/ITR_Oct2026+%281%29.xlsx/2ce825db-c4b8-7fd3-f501-3edfa8bac663?t=1798090476451"
-   },
+   "message": "Rejected: https://www.stats.gov.sa/ rejected Chrome (bot protection)",
    "stored_observations": 118
   },
   {
@@ -1003,19 +957,11 @@
    "kpi_name": "Building Permits Issued",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly STS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - STS workbook"
    ],
-   "observations": 46,
-   "series": [
-    "Building permits issued"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {
-    "file": "STS Oct 2026 (1).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/STS+Oct+2026+%281%29.xlsx/bcfbdbba-777b-243e-d605-a9e340cf37fb?t=1797742229836"
-   },
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 46
   },
   {
@@ -1035,7 +981,7 @@
    "jobs": [
     "Saudi Exchange - TASI"
    ],
-   "observations": 24,
+   "observations": 23,
    "series": [
     "TASI close"
    ],
@@ -1052,12 +998,10 @@
    "data_format": "MoF: Excel + PDF quarterly reports; DataSaudi: JSON API",
    "status": "ok",
    "jobs": [
-    "DataSaudi - capital expenditures",
     "MoF - budget performance workbooks"
    ],
-   "observations": 58,
+   "observations": 19,
    "series": [
-    "DataSaudi (MoF)",
     "MoF actual"
    ],
    "latest_period": "2026-07-01",
@@ -1071,6 +1015,9 @@
     ],
     "errors": []
    },
+   "warnings": [
+    "DataSaudi - capital expenditures: SourceError: HTTP 500 for https://api.datasaudi.sa/tesseract/data.jsonrecords"
+   ],
    "stored_observations": 59
   },
   {
@@ -1078,16 +1025,12 @@
    "kpi_name": "Purchasing Managers Index (Non-oil)",
    "catalog_status": "automated",
    "data_format": "JSON API (DataSaudi)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "DataSaudi - PMI"
    ],
-   "observations": 208,
-   "series": [
-    "PMI"
-   ],
-   "latest_period": "2026-11-01",
-   "meta": {},
+   "message": "SourceError: HTTP 500 for https://api.datasaudi.sa/tesseract/data.jsonrecords",
+   "attempts": 2,
    "stored_observations": 208
   },
   {
@@ -1095,21 +1038,11 @@
    "kpi_name": "Point of Sale (POS)",
    "catalog_status": "automated",
    "data_format": "PDF only (weekly reports)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "SAMA - weekly POS PDFs"
    ],
-   "observations": 26,
-   "series": [
-    "Transactions (count)",
-    "Transactions (value)"
-   ],
-   "latest_period": "2026-12-20",
-   "meta": {
-    "reports": 10,
-    "listed": 20,
-    "report_errors": []
-   },
+   "message": "SourceError: No weekly POS PDF links on SAMA page (title='Weekly Point of Sale Transactions')",
    "stored_observations": 692
   },
   {
@@ -1133,26 +1066,11 @@
    "kpi_name": "Business Confidence Index",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (monthly BCI)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - BCI workbook"
    ],
-   "observations": 372,
-   "series": [
-    "Business Confidence Index for the Construction Sector - Index",
-    "Business Confidence Index for the Construction Sector - Monthly change",
-    "Business Confidence Index for the Industry Sector - Index",
-    "Business Confidence Index for the Industry Sector - Monthly change",
-    "Business Confidence Index for the Services Sector - Index",
-    "Business Confidence Index for the Services Sector - Monthly change",
-    "Overall Business Confidence Index - Index",
-    "Overall Business Confidence Index - Monthly change"
-   ],
-   "latest_period": "2026-11-01",
-   "meta": {
-    "file": "Business Confidence Index AR_EN (6).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Business+Confidence+Index+AR_EN+%286%29.xlsx/e6f45c80-08cc-f77a-a805-e401bae64516?t=1796717366093"
-   },
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 372
   },
   {
@@ -1184,19 +1102,11 @@
    "kpi_name": "Operating Surplus Value",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (yearly SBS)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - SBS workbook"
    ],
-   "observations": 7,
-   "series": [
-    "Total operating surplus"
-   ],
-   "latest_period": "2025-01-01",
-   "meta": {
-    "file": "Structural Business Statistics 2025.xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/%E2%80%8F%E2%80%8FStructural+Business+Statistics+2025.xlsx/6c6609ae-b647-f9e5-1020-2ac83f62eb12?t=1793201777881"
-   },
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 7
   },
   {
@@ -1204,32 +1114,11 @@
    "kpi_name": "Credit Facilities to SMEs (% Share)",
    "catalog_status": "automated",
    "data_format": "Interactive report (ASP.NET); the same table is in the SAMA monthly bulletin (Excel, table 14)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "SAMA - bulletin table 14 (MSME credit)"
    ],
-   "observations": 510,
-   "series": [
-    "Credit Facilities Provided by Banks | Medium",
-    "Credit Facilities Provided by Banks | Micro",
-    "Credit Facilities Provided by Banks | Percentage of Total Banks' Credit Facilities",
-    "Credit Facilities Provided by Banks | Small",
-    "Credit Facilities Provided by Banks | Total",
-    "Credit Facilities Provided by Finance Companies | Medium",
-    "Credit Facilities Provided by Finance Companies | Micro",
-    "Credit Facilities Provided by Finance Companies | Percentage of Total Finance Companies' Credit Facilities",
-    "Credit Facilities Provided by Finance Companies | Small",
-    "Credit Facilities Provided by Finance Companies | Total",
-    "Total Credit Facilities | Medium",
-    "Total Credit Facilities | Micro",
-    "Total Credit Facilities | Percentage of Total Credit Facilities",
-    "Total Credit Facilities | Small",
-    "Total Credit Facilities | Total"
-   ],
-   "latest_period": "2026-04-01",
-   "meta": {
-    "file_url": "https://www.sama.gov.sa/ar-sa/Statistics/MonthlyStatistics/Monthly_Statistical_Bulletin__Oct2026.xlsx"
-   },
+   "message": "SourceError: No Monthly Statistical Bulletin workbook link found on SAMA pages",
    "stored_observations": 510
   },
   {
@@ -1237,16 +1126,12 @@
    "kpi_name": "Bank Lending to Private Sector",
    "catalog_status": "automated",
    "data_format": "JSON API (DataSaudi)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "DataSaudi - private-sector lending"
    ],
-   "observations": 406,
-   "series": [
-    "Grand total"
-   ],
-   "latest_period": "2026-10-01",
-   "meta": {},
+   "message": "SourceError: HTTP 500 for https://api.datasaudi.sa/tesseract/data.jsonrecords",
+   "attempts": 2,
    "stored_observations": 406
   },
   {
@@ -1365,21 +1250,11 @@
    "kpi_name": "Gross Domestic Savings Rate",
    "catalog_status": "automated",
    "data_format": "Excel + PDF (annual national accounts)",
-   "status": "ok",
+   "status": "failed",
    "jobs": [
     "GASTAT - annual national accounts"
    ],
-   "observations": 16,
-   "series": [
-    "Gross domestic savings rate (GDP minus final consumption, % of GDP)",
-    "Gross saving rate (gross saving, % of GDP)"
-   ],
-   "latest_period": "2025-01-01",
-   "meta": {
-    "file": "Annual National Accounts Publication 2025_EN (3).xlsx",
-    "file_url": "https://www.stats.gov.sa/documents/20117/2435267/Annual+National+Accounts+Publication+2025_EN+%283%29.xlsx/c97f8f40-6694-304a-1fe6-913fbadc7e75?t=1797237344992",
-    "sheet": "5"
-   },
+   "message": "SourceError: www.stats.gov.sa rejected a request earlier in this run (bot protection); not contacted again until the next run",
    "stored_observations": 16
   },
   {
