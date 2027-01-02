@@ -1,6 +1,6 @@
 {
- "run_started_at": "2027-01-02T00:13:07+03:00",
- "duration_seconds": 1157.2,
+ "run_started_at": "2027-01-02T05:10:04+03:00",
+ "duration_seconds": 1553.9,
  "summary": {
   "excluded": 2,
   "failed": 11,
@@ -905,7 +905,7 @@
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610572205094): https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481",
+   "message": "Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610533465108): https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481",
    "stored_observations": 354
   },
   {
@@ -938,7 +938,7 @@
    "jobs": [
     "GASTAT - ITR workbook"
    ],
-   "message": "Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610572205094): https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481",
+   "message": "Rejected: www.stats.gov.sa rejected the request (bot protection; support ID 4470429610533465108): https://www.stats.gov.sa/ar/statistics-tabs?tab=436312&category=123481",
    "stored_observations": 118
   },
   {
